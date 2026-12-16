@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stock Stack Gizlilik Politikası | Sand.Code</title>
-<meta name="description" content="Stock Stack stok yönetimi uygulamasının gizlilik politikası: hangi veriler işlenir, nerede saklanır.">
+<meta name="description" content="Stock Stack stok yönetimi uygulamasının gizlilik politikası: hangi veriler işlenir, nerede saklanır; giriş, cihaz ve konum kayıtları, KVKK.">
 <link rel="canonical" href="https://sandcodetr.com/stock-stack/gizlilik.html">
 <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
 <style>
@@ -19,7 +19,7 @@
 <body>
 <main>
 <h1>Stock Stack Gizlilik Politikası</h1>
-<p class="tarih">Yürürlük: 29 Ekim 2026 · Yayıncı: Sand Code</p>
+<p class="tarih">Yürürlük: 29 Ekim 2026 · Güncelleme: 16 Aralık 2026 · Yayıncı: Sand.Code</p>
 
 <p>Stock Stack, halı depolarının stok kayıtlarını tutan bir iş uygulamasıdır. Bu sayfa uygulamanın hangi bilgileri
 işlediğini ve bunları nasıl koruduğunu açıklar.</p>
@@ -30,6 +30,36 @@ işlediğini ve bunları nasıl koruduğunu açıklar.</p>
   <li>Ürün bilgileri, stok giriş ve çıkış kayıtları, işlemi yapan kullanıcı ve zamanı.</li>
   <li>Kullanıcıların isteğe bağlı olarak eklediği ürün ve sevkiyat fotoğrafları.</li>
 </ul>
+
+<h2>Giriş ve cihaz kayıtları</h2>
+<p>Hesap güvenliği için her girişte tarih ve saat, kullanıcı, giriş yapılan cihazın türü (ör. "Android · Chrome",
+"Windows · bilgisayar adı"), uygulamanın o cihaz için oluşturduğu rastgele cihaz kimliği ve bağlantının IP adresi kaydedilir.
+Bu kayıtları yalnızca firma yöneticisi görür; amaç yetkisiz girişleri fark etmek ve yeni cihazları onaylamaktır.
+Kayıtlar firmanın kendi sunucusunda tutulur ve 180 günden eski giriş kayıtları silinir. Cihaz kimliği konum, telefon
+numarası veya cihazdaki başka bir bilgiden üretilmez.</p>
+
+<h2>Konum</h2>
+<p>Girişte, kullanıcı "Konumumu paylaş" düğmesine bastığında cihazın konumu <b>bir kez</b> alınır; uygulama açılır açılmaz
+konum alınmaz ve arka planda konum izlenmez (yalnızca "uygulamayı kullanırken" izni). Konum, kişinin tam yerini değil
+yaklaşık bölgesini gösterecek şekilde yaklaşık 100 metreye yuvarlanarak, doğruluk değeriyle birlikte kaydedilir.
+Kullanıcı konum paylaşmak istemezse bulunduğu yeri (ör. depo adı) elle seçebilir; bu "elle seçildi" olarak kaydedilir.
+Konum yalnızca giriş kayıtlarının bir parçasıdır: yalnızca firma yöneticisi görür, başka bir servise gönderilmez,
+180 gün sonra silinir. Yönetici bir kaydı haritada açarsa konum o anda OpenStreetMap'te gösterilir.</p>
+
+<h2>Kişisel verilerin korunması (KVKK)</h2>
+<p>Giriş, cihaz ve konum kayıtları 6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında, bilgi güvenliğinin
+sağlanması ve yetkisiz erişimin önlenmesi amacıyla, veri sorumlusunun (kullanıcının çalıştığı firma) meşru menfaati
+ve hukuki yükümlülükleri çerçevesinde işlenir. Kanunun 11. maddesindeki haklarınızı (bilgi talep etme, düzeltme,
+silme, itiraz vb.) kullanmak için firma yöneticinize veya aşağıdaki adrese başvurabilirsiniz.</p>
+
+<h2>Telefon uygulaması</h2>
+<p>Telefon uygulaması tarayıcıda çalışır. Oturum bilgisi ve cihaz kimliği yalnızca o telefonun tarayıcısında saklanır;
+"Çıkış yap" ile oturum silinir. Kamerayla çekilen fotoğraflar küçültülerek yalnızca firmanın sunucusuna gönderilir.</p>
+
+<h2>Google ile giriş</h2>
+<p>Kullanıcı "Google ile giriş" seçeneğini kullanırsa uygulama Google'dan yalnızca adını, e-posta adresini ve
+profil fotoğrafı bağlantısını alır. Bu bilgiler yalnızca kullanıcının kimliğini doğrulamak ve hesabını firma
+yöneticisinin açtığı hesapla eşleştirmek için kullanılır. Gmail, Drive veya başka Google verilerine erişilmez.</p>
 
 <h2>Saklama yeri</h2>
 <p>Bilgiler her firmanın kendi bulut sunucusunda (Supabase) ve çevrim dışı çalışabilmek için kullanıcının
@@ -46,6 +76,7 @@ bilgisayarda oluşturulan örnek veriyi kullanır ve hiçbir bilgi göndermez.</
 <h2>Silme ve iletişim</h2>
 <p>Hesabınızın veya verilerinizin silinmesi için firma yöneticinize ya da
 <a href="mailto:yusufsecilmiscarpet@gmail.com">yusufsecilmiscarpet@gmail.com</a> adresine yazın.</p>
+<p style="margin-top:32px"><a href="./">Stock Stack</a> · <a href="../">Sand.Code ana sayfası</a></p>
 </main>
 </body>
 </html>

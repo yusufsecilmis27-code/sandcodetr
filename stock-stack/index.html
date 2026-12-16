@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stock Stack · Halı deposu stok yönetimi | Sand.Code</title>
+  <meta name="description" content="Stock Stack: halı depoları için stok yönetimi. Windows bilgisayarda ve telefonda aynı hesapla; firma kodu, e-posta ve parolayla giriş, onaylı cihazlar, raporlar.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0b0a09">
+  <link rel="canonical" href="https://sandcodetr.com/stock-stack/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:site_name" content="Sand.Code">
+  <meta property="og:title" content="Stock Stack · Halı deposu stok yönetimi">
+  <meta property="og:description" content="Bilgisayarda ve telefonda aynı stok. Firma kodu, e-posta ve parolanızla girin.">
+  <meta property="og:url" content="https://sandcodetr.com/stock-stack/">
+  <meta property="og:image" content="https://sandcodetr.com/images/stock-stack-ana.jpg">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../images/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Stock Stack",
+    "url": "https://sandcodetr.com/stock-stack/",
+    "downloadUrl": "https://apps.microsoft.com/detail/9NHC2FMXFNWK",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Windows 10, Windows 11, Android, iOS (web)",
+    "inLanguage": "tr",
+    "description": "Halı depoları için stok yönetimi: ürün ve ebat stoğu, fotoğraflı stok giriş/çıkış, birden çok depo, raporlar, rol bazlı yetki ve onaylı cihazlar.",
+    "image": "https://sandcodetr.com/images/stock-stack-ana.jpg",
+    "author": {"@id": "https://sandcodetr.com/#isletme"}
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Onest:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .ss-hero{padding:56px 0 24px}
+    .ss-hero .app-title{font-size:clamp(46px,6.4vw,84px);margin-bottom:18px}
+    .ss-hero .app-title img{width:72px;height:72px;border-radius:18px}
+    .shot-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+    .shot-row figure{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+    .shot-row img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:left top}
+    .shot-row figcaption{padding:14px 18px;color:var(--muted);font-size:15px}
+    .creds{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 8px;list-style:none;padding:0}
+    .creds li{padding:12px 20px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-weight:600}
+    .creds li:nth-child(1){border-color:rgba(243,111,33,.6)} .creds li:nth-child(2){border-color:rgba(255,138,61,.6)} .creds li:nth-child(3){border-color:rgba(255,217,90,.6)}
+    .how{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}
+    .how .card ol{padding-left:20px;display:grid;gap:8px;color:var(--muted)}
+    .how .card ol b{color:var(--fg)}
+    .url{font-family:ui-monospace,Consolas,monospace;font-size:15px;background:var(--bg);border:1px solid var(--line);padding:2px 8px;border-radius:8px;color:var(--y);word-break:break-all}
+    .roles{width:100%;border-collapse:collapse;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+    .roles th,.roles td{text-align:left;padding:16px 20px;border-bottom:1px solid var(--line);vertical-align:top}
+    .roles th{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;background:var(--bg2)}
+    .roles td:first-child{font-weight:600;white-space:nowrap}
+    .roles td:last-child{color:var(--muted)}
+    .roles tr:last-child td{border-bottom:0}
+    .secure{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+    .secure .muted+.muted{margin-top:14px}
+    @media (max-width:980px){.shot-row,.secure{grid-template-columns:1fr}.how{grid-template-columns:1fr}}
+    @media (max-width:620px){.roles td:first-child{white-space:normal}.roles th,.roles td{padding:12px 14px}}
+  </style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap bar">
+    <a class="brand" href="../" aria-label="Sand.Code ana sayfa">
+      <svg class="dots" viewBox="0 0 120 64" aria-hidden="true"><circle cx="30" cy="32" r="26" fill="#F36F21"/><circle cx="46" cy="32" r="26" fill="#FF8A3D"/><circle cx="68" cy="32" r="26" fill="#FFD95A"/></svg>
+      <span>sand<b>code</b><small>.tr</small></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Menüyü aç">
+      <span></span><span></span>
+    </button>
+    <nav id="nav" class="nav">
+      <a href="#ozellikler">Özellikler</a>
+      <a href="#giris">Nasıl girilir?</a>
+      <a href="#guvenlik">Güvenlik</a>
+      <a href="#sss">SSS</a>
+      <a href="mobil/" class="btn btn-sm">Telefondan aç</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="ss-hero">
+    <div class="wrap study-grid">
+      <div class="study-copy">
+        <p class="eyebrow">Bir Sand.Code uygulaması · Stok yönetimi</p>
+        <h1 class="app-title"><img src="../images/stock-stack-logo.png" alt="" width="72" height="72">Stock Stack</h1>
+        <p class="lead">Halı depoları için stok yönetimi. Bilgisayarda ve telefonda aynı stok; firma kodu, e-posta ve parolanızla girin.</p>
+        <div class="row">
+          <a class="btn" href="https://apps.microsoft.com/detail/9NHC2FMXFNWK" target="_blank" rel="noopener">Windows için indir</a>
+          <a class="btn btn-ghost" href="mobil/">Telefondan aç</a>
+        </div>
+      </div>
+      <figure class="shots">
+        <img class="s1" src="../images/stock-stack-ana.jpg" width="1280" height="774" alt="Stock Stack ana sayfa ekranı">
+        <img class="s2" src="../images/stock-stack-urunler.jpg" width="1280" height="774" alt="Stock Stack ürünler ekranı">
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec" id="ozellikler">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">Neler yapar?</p><h2>Deponun bütün işi tek yerde</h2></div>
+      <div class="cards">
+        <article class="card"><span class="ic">Ürünler</span><h3>Ürünler ve ebatlar</h3><p>Ürün kartları, ebat ebat stok ve ürün başına 10 fotoğraflık galeri; hızlı arama.</p></article>
+        <article class="card"><span class="ic">Hareket</span><h3>Stok giriş ve çıkış</h3><p>Neden, ebat ve adetle kayıt; kamyon veya irsaliye fotoğrafı; düzeltme ve geçmiş.</p></article>
+        <article class="card"><span class="ic">Depolar</span><h3>Birden çok depo</h3><p>Her deponun stoğu ayrı; firma yöneticisi bütün depoları tek ekranda görür.</p></article>
+        <article class="card"><span class="ic">Rapor</span><h3>Raporlar</h3><p>Ay sonu raporu ve stok listesi; PDF veya resim olarak paylaşın.</p></article>
+        <article class="card"><span class="ic">Roller</span><h3>Herkes kendi ekranında</h3><p>Firma yöneticisi, depo yöneticisi ve depo personeli yalnızca kendi işini görür.</p></article>
+        <article class="card"><span class="ic">Güvenlik</span><h3>Onaylı cihazlar</h3><p>Yeni hesaplar ve yeni cihazlar firma sahibinin onayıyla girer; giriş kayıtları tutulur.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec tight">
+    <div class="wrap">
+      <div class="shot-row">
+        <figure><img src="../images/stock-stack-ana.jpg" width="1280" height="774" alt="" loading="lazy"><figcaption>Ana sayfa: günün özeti ve azalan ürünler</figcaption></figure>
+        <figure><img src="../images/stock-stack-cikis.jpg" width="1400" height="810" alt="" loading="lazy"><figcaption>Stok çıkış: ürün, ebat, adet ve neden</figcaption></figure>
+        <figure><img src="../images/stock-stack-kullanicilar.jpg" width="1400" height="810" alt="" loading="lazy"><figcaption>Kullanıcılar: roller, depolar ve onaylar</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec why" id="giris">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">Nasıl girilir?</p><h2>Aynı üç bilgiyle, her yerden</h2>
+        <p class="muted">Bilgisayarda da telefonda da aynı bilgilerle girersiniz. Bilgilerinizi firma yöneticinizden alın. İsterseniz e-postanızla aynı Google hesabıyla da girebilirsiniz.</p>
+        <ul class="creds"><li>1 · Firma kodu</li><li>2 · E-posta</li><li>3 · Parola</li></ul>
+      </div>
+      <div class="how">
+        <article class="card"><span class="ic">Bilgisayar</span><h3>Windows</h3>
+          <ol>
+            <li>Microsoft Store'dan <b>Stock Stack</b>'i yükleyin.</li>
+            <li>Açılışta firma kodunu yazın.</li>
+            <li>E-posta ve parolanızla girin.</li>
+          </ol>
+          <a class="store-link" href="https://apps.microsoft.com/detail/9NHC2FMXFNWK" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9.5" height="9.5" fill="#F36F21"/><rect x="12.5" y="2" width="9.5" height="9.5" fill="#FF8A3D"/><rect x="2" y="12.5" width="9.5" height="9.5" fill="#FFD95A"/><rect x="12.5" y="12.5" width="9.5" height="9.5" fill="#f6f1ea"/></svg>Microsoft Store'da aç</a>
+        </article>
+        <article class="card"><span class="ic">Telefon</span><h3>Android ve iPhone</h3>
+          <ol>
+            <li>Telefonda <a class="url" href="mobil/">sandcodetr.com/stock-stack/mobil</a> adresini açın.</li>
+            <li><b>Android (Chrome):</b> ⋮ menü → Ana ekrana ekle. <b>iPhone (Safari):</b> Paylaş → Ana Ekrana Ekle.</li>
+            <li>Ana ekrandaki Stock Stack simgesinden açın; firma kodu, e-posta ve parolanızla girin.</li>
+          </ol>
+          <a class="store-link" href="mobil/">Telefon uygulamasını aç →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="guvenlik">
+    <div class="wrap secure">
+      <div>
+        <p class="eyebrow">Güvenlik</p>
+        <h2>Yeni hesap ve yeni cihaz onayı</h2>
+      </div>
+      <div>
+        <p class="muted">Uygulamadan kendiniz kaydolduysanız hesabınız firma yöneticisi onaylayınca açılır. Yeni bir telefon veya bilgisayardan ilk kez girdiğinizde o cihaz da firma yöneticisinin onayını bekleyebilir; onaydan sonra aynı cihazda yeniden sorulmaz.</p>
+        <p class="muted">Güvenlik için girişlerin tarihi, cihazı ve IP adresi kaydedilir. Girişte konumunuz da istenir: "Konumumu paylaş"a bastığınızda bir kez alınır, yaklaşık 100 metreye yuvarlanır ve arka planda izlenmez. İstemezseniz bulunduğunuz yeri elle seçebilirsiniz.</p>
+        <p class="muted">Bu kayıtları yalnızca firma yöneticisi görür ve 180 gün sonra silinir. Ayrıntılar: <a href="gizlilik.html">Gizlilik politikası</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec tight">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">Roller</p><h2>Kim ne görür?</h2></div>
+      <table class="roles">
+        <thead><tr><th>Rol</th><th>Görür ve yapar</th></tr></thead>
+        <tbody>
+          <tr><td>Depo personeli</td><td>Kendi deposunda stok giriş ve çıkış, fotoğraf ekleme.</td></tr>
+          <tr><td>Depo yöneticisi</td><td>Personelin yaptığı her şey; ayrıca ana sayfa, ürünler, ürün açma ve düzenleme, stok düzeltme, hareketler ve raporlar (kendi deposunda).</td></tr>
+          <tr><td>Firma yöneticisi</td><td>Her şey: bütün depolar, kullanıcılar, hesap ve cihaz onayları, giriş kayıtları, ayarlar.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec" id="sss">
+    <div class="wrap faq-grid">
+      <div><p class="eyebrow">SSS</p><h2>Sık sorulanlar</h2></div>
+      <div class="faq">
+        <details><summary>Firma kodumu nereden öğrenirim?</summary><p>Firma yöneticinizden. Firmanız henüz Stock Stack kullanmıyorsa bize yazın.</p></details>
+        <details><summary>Parolamı unuttum.</summary><p>Firma yöneticiniz Kullanıcılar ekranından size yeni geçici parola verebilir.</p></details>
+        <details><summary>Telefonumu değiştirdim, giremiyorum.</summary><p>Yeni telefon yeni cihaz sayılır. Girişten sonra firma yöneticiniz cihazı onaylayınca kullanabilirsiniz. Eski telefonunuzu da listeden kaldırmasını isteyin.</p></details>
+        <details><summary>Konum vermek zorunda mıyım?</summary><p>Firmanız girişte konum istiyorsa ya konumunuzu paylaşırsınız ya da bulunduğunuz yeri listeden elle seçersiniz. Konum yalnızca girişte bir kez alınır.</p></details>
+        <details><summary>İnternet olmadan çalışır mı?</summary><p>Bilgisayar uygulaması kısa kesintilerde çalışmaya devam eder ve bağlantı gelince eşitler. Telefon uygulaması internet bağlantısı ister.</p></details>
+        <details><summary>Verilerim nerede saklanıyor?</summary><p>Her firmanın verisi kendi ayrı sunucu projesinde tutulur. Ayrıntılar için <a href="gizlilik.html">gizlilik politikası</a>.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec tight">
+    <div class="wrap">
+      <div class="cta-band">
+        <p>Stock Stack'i firmanızda kullanmak ister misiniz? Kurulum ve firma kodu için yazın.</p>
+        <a class="btn" href="https://wa.me/905445452967?text=Merhaba%2C%20Stock%20Stack%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp'tan yazın</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <a class="brand" href="../"><svg class="dots" viewBox="0 0 120 64" aria-hidden="true"><circle cx="30" cy="32" r="26" fill="#F36F21"/><circle cx="46" cy="32" r="26" fill="#FF8A3D"/><circle cx="68" cy="32" r="26" fill="#FFD95A"/></svg><span>sand<b>code</b><small>.tr</small></span></a>
+      <p class="muted">Web siteleri, e-ticaret, Windows uygulamaları ve özel yazılımlarla işletmelerin dijitalde büyümesini sağlıyoruz.</p>
+    </div>
+    <nav aria-label="Alt menü"><h4>Stock Stack</h4><a href="#ozellikler">Özellikler</a><a href="#giris">Nasıl girilir?</a><a href="mobil/">Telefon uygulaması</a><a href="gizlilik.html">Gizlilik politikası</a><a href="../">Sand.Code ana sayfa</a></nav>
+    <div><h4>İletişim</h4><p>+90 544 545 29 67<br>info@sandcodetr.com<br>Gaziantep / Türkiye</p></div>
+  </div>
+  <div class="wrap legal"><span>© 2026 Sand.Code · Tüm hakları saklıdır.</span><span class="legal-links"><a href="gizlilik.html">Stock Stack gizlilik</a></span></div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

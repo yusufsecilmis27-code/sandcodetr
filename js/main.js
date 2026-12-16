@@ -63,7 +63,7 @@
   // Quote form -> WhatsApp with the message prefilled
   const form = document.getElementById("teklif");
   const err = document.getElementById("f-err");
-  form.addEventListener("submit", e => {
+  if (form) form.addEventListener("submit", e => {
     e.preventDefault();
     const ad = document.getElementById("f-ad").value.trim();
     if (!ad) { err.hidden = false; document.getElementById("f-ad").focus(); return; }
@@ -73,7 +73,7 @@
     const text = `Merhaba, ben ${ad}. ${hizmet} için teklif almak istiyorum.${mesaj ? "\n\n" + mesaj : ""}`;
     window.open("https://wa.me/905445452967?text=" + encodeURIComponent(text), "_blank", "noopener");
   });
-  document.getElementById("f-ad").addEventListener("input", () => { err.hidden = true; });
+  if (form) document.getElementById("f-ad").addEventListener("input", () => { err.hidden = true; });
 
   const y = document.getElementById("yil");
   if (y) y.textContent = new Date().getFullYear();
