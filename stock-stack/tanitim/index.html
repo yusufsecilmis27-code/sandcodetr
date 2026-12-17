@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stock Stack Tanıtım Kitapçığı | Sand.Code</title>
+  <meta name="description" content="Stock Stack tanıtım kitapçığı: halı depoları için bilgisayarda ve telefonda çalışan stok yönetimi. Özellikler, güvenlik, roller ve nasıl başlanır.">
+  <meta name="theme-color" content="#0b0a09">
+  <link rel="canonical" href="https://sandcodetr.com/stock-stack/tanitim/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:site_name" content="Sand.Code">
+  <meta property="og:title" content="Stock Stack · Tanıtım kitapçığı">
+  <meta property="og:description" content="Halı depoları için stok yönetimi: bilgisayarda ve telefonda aynı stok.">
+  <meta property="og:url" content="https://sandcodetr.com/stock-stack/tanitim/">
+  <meta property="og:image" content="https://sandcodetr.com/images/stock-stack-ana.jpg">
+  <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Onest:wght@400;500;600&display=swap">
+  <style>
+    :root{
+      --bg:#0b0a09; --bg2:#141210; --line:#2b2621; --fg:#f6f1ea; --muted:#b3a99c;
+      --o1:#F36F21; --o2:#FF8A3D; --y:#FFD95A; --ink:#140d05;
+      --paper:#fbf8f3; --paper2:#f2ece3; --pline:#e4dccf; --ptext:#1d1813; --pmuted:#6e6458;
+      --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+      --body:"Onest",ui-sans-serif,system-ui,sans-serif;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    body{background:#1e1b18;font-family:var(--body);color:var(--ptext)}
+    img{display:block;max-width:100%}
+
+    /* ekran üst çubuğu */
+    .bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(16px,env(safe-area-inset-left));background:rgba(11,10,9,.9);backdrop-filter:blur(10px);color:var(--fg)}
+    .bar a{color:var(--fg);text-decoration:none;font-size:15px}
+    .bar .pdf{background:var(--y);color:var(--ink);font-weight:600;padding:10px 18px;border-radius:999px}
+    .book{display:grid;justify-items:center;gap:28px;padding:28px 14px 60px}
+
+    /* sayfa: bütün ölçüler sayfa genişliğine göre (cqw), böylece ekranda ve A5 baskıda aynı görünür */
+    .page{width:min(560px,100%);aspect-ratio:148/210;container-type:inline-size;position:relative;overflow:hidden;background:var(--paper);box-shadow:0 20px 50px rgba(0,0,0,.45);border-radius:6px}
+    .in{position:absolute;inset:0;padding:8.5cqw 8cqw 10cqw;display:flex;flex-direction:column;gap:3.2cqw;font-size:2.55cqw;line-height:1.5}
+    .num{position:absolute;bottom:3.6cqw;left:8cqw;right:8cqw;display:flex;justify-content:space-between;font-size:1.9cqw;color:var(--pmuted)}
+    h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;line-height:1.05}
+    h2{font-size:7.2cqw;font-weight:800}
+    h3{font-size:3.2cqw;font-weight:700}
+    .eyebrow{font-size:1.9cqw;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--o1)}
+    .lead{font-size:3cqw;line-height:1.45;color:var(--ptext)}
+    .muted{color:var(--pmuted)}
+    .dots{display:inline-block;width:6.4cqw;height:3.4cqw;vertical-align:middle}
+    .shot{border-radius:1.6cqw;border:.25cqw solid var(--pline);box-shadow:0 1.4cqw 3.4cqw rgba(40,25,10,.16);overflow:hidden;background:#fff}
+    .shot img{width:100%}
+    .cap{font-size:1.95cqw;color:var(--pmuted);margin-top:1.2cqw}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:2.6cqw}
+    .card{background:#fff;border:.25cqw solid var(--pline);border-radius:2cqw;padding:3cqw;display:grid;gap:1cqw;align-content:start}
+    .card p{color:var(--pmuted);font-size:2.3cqw;line-height:1.45}
+    .tag{font-size:1.75cqw;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--o1)}
+    .ticks{list-style:none;display:grid;gap:1.5cqw}
+    .ticks li{position:relative;padding-left:5cqw}
+    .ticks li::before{content:"";position:absolute;left:2.2cqw;top:.55em;width:2cqw;height:2cqw;border-radius:50%;background:var(--y);box-shadow:-.9cqw 0 0 var(--o2),-1.8cqw 0 0 var(--o1)}
+    .mt-auto{margin-top:auto}
+
+    /* koyu sayfalar */
+    .dark{background:var(--bg);color:var(--fg)}
+    .dark .num{color:var(--muted)}
+    .dark .muted{color:var(--muted)}
+    .glow{position:absolute;inset:0;background:radial-gradient(circle at 85% 18%,rgba(255,217,90,.16),transparent 45%),radial-gradient(circle at 10% 90%,rgba(243,111,33,.18),transparent 45%)}
+    .orb{position:absolute;border-radius:50%}
+
+    /* 1 kapak */
+    .cover .in{padding-top:9cqw;gap:0}
+    .brand{display:flex;align-items:center;gap:2cqw;font-family:var(--display);font-size:3.2cqw;font-weight:500}
+    .brand b{font-weight:800}.brand small{color:var(--muted);font-size:2.2cqw}
+    .cover .logo{width:14cqw;height:14cqw;border-radius:3.6cqw;margin-top:7cqw;box-shadow:0 2cqw 5cqw rgba(0,0,0,.5)}
+    .cover h1{font-size:12.5cqw;font-weight:800;margin-top:4cqw;line-height:.95;white-space:nowrap}
+    .cover .sub{font-size:3.8cqw;margin-top:3cqw;max-width:30ch;line-height:1.35}
+    .hl{background:linear-gradient(90deg,var(--o1),var(--o2) 45%,var(--y));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .cover .shot{position:absolute;left:8cqw;right:-14cqw;top:80cqw;border:.3cqw solid var(--line);box-shadow:0 3cqw 7cqw rgba(0,0,0,.6)}
+    .pills{display:flex;flex-wrap:wrap;gap:1.6cqw;margin-top:4cqw}
+    .pills span{border:.25cqw solid var(--line);border-radius:999px;padding:1.2cqw 2.8cqw;font-size:2.2cqw;font-weight:500}
+    .pills span:nth-child(1){border-color:rgba(243,111,33,.6)}.pills span:nth-child(2){border-color:rgba(255,138,61,.6)}.pills span:nth-child(3){border-color:rgba(255,217,90,.6)}
+
+    /* 2 sorun / çözüm */
+    .vs{display:grid;gap:2.4cqw}
+    .vs .row{display:grid;grid-template-columns:1fr 1fr;border:.25cqw solid var(--pline);border-radius:2cqw;overflow:hidden;background:#fff}
+    .vs .row>div{padding:2.6cqw 3cqw;font-size:2.35cqw;line-height:1.4}
+    .vs .row>div:first-child{background:var(--paper2);color:var(--pmuted)}
+    .vs .head{border:0;background:none}
+    .vs .head>div{padding:0 3cqw;font-family:var(--display);font-weight:700;font-size:2.8cqw;background:none!important}
+    .vs .head>div:first-child{color:var(--pmuted)}
+    .vs .head>div:last-child{color:var(--o1)}
+
+    /* 5 bilgisayar + telefon */
+    .devices{position:relative;height:62cqw}
+    .devices .shot{position:absolute;left:0;top:0;width:82%}
+    .phone{position:absolute;right:0;bottom:0;width:30%;border-radius:4.4cqw;background:#141210;padding:1.4cqw;box-shadow:0 2cqw 5cqw rgba(0,0,0,.35)}
+    .phone img{border-radius:3.2cqw;width:100%}
+
+    /* 7 roller ve adımlar */
+    .roles{display:grid;gap:1.8cqw}
+    .role{display:grid;grid-template-columns:23cqw 1fr;gap:2.4cqw;align-items:start;padding-bottom:1.8cqw;border-bottom:.25cqw solid var(--pline)}
+    .role b{font-family:var(--display);font-size:2.7cqw}
+    .role span{color:var(--pmuted);font-size:2.3cqw;line-height:1.45}
+    .steps{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:2.4cqw;counter-reset:s}
+    .steps li{border-top:.5cqw solid var(--o1);padding-top:1.8cqw;font-size:2.3cqw;line-height:1.4;color:var(--pmuted)}
+    .steps li:nth-child(2){border-color:var(--o2)}.steps li:nth-child(3){border-color:var(--y)}.steps li:nth-child(4){border-color:var(--ptext)}
+    .steps li b{display:block;color:var(--ptext);font-family:var(--display);font-size:2.8cqw;margin-bottom:.6cqw}
+    .steps li b::before{counter-increment:s;content:counter(s) " · ";color:var(--o1)}
+
+    /* 8 arka kapak */
+    .back .in{justify-content:space-between}
+    .back h2{font-size:10cqw}
+    .price{display:inline-block;margin-top:4cqw;background:var(--y);color:var(--ink);font-family:var(--display);font-weight:800;font-size:5.4cqw;padding:2.6cqw 5cqw;border-radius:999px}
+    .contact{display:grid;gap:2.4cqw;font-size:3cqw}
+    .contact dt{font-size:1.9cqw;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+    .contact dd{font-weight:600;font-size:3.4cqw}
+    .contact a{color:var(--fg);text-decoration:none}
+    .qrrow{display:flex;align-items:center;gap:4cqw}
+    .qr{width:24cqw;height:24cqw;background:#fff;border-radius:2cqw;padding:1.2cqw;flex:none}
+    .qr img{width:100%;height:100%}
+
+    @media print{
+      @page{size:148mm 210mm;margin:0}
+      body{background:none}
+      .bar{display:none}
+      .hl{background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--o2)}
+      .book{display:block;padding:0}
+      .page{width:148mm;height:210mm;aspect-ratio:auto;border-radius:0;box-shadow:none;break-after:page;page-break-after:always}
+      .page:last-child{break-after:auto;page-break-after:auto}
+    }
+  </style>
+</head>
+<body>
+
+<div class="bar">
+  <a href="../">← Stock Stack</a>
+  <a class="pdf" href="stock-stack-tanitim.pdf" download>PDF indir</a>
+</div>
+
+<main class="book">
+
+  <!-- 1 · Kapak -->
+  <section class="page dark cover" aria-label="Kapak">
+    <div class="glow"></div>
+    <div class="in">
+      <div class="brand"><svg class="dots" viewBox="0 0 120 64" aria-hidden="true"><circle cx="30" cy="32" r="26" fill="#F36F21"/><circle cx="46" cy="32" r="26" fill="#FF8A3D"/><circle cx="68" cy="32" r="26" fill="#FFD95A"/></svg><span>sand<b>code</b><small>.tr</small></span></div>
+      <img class="logo" src="../../images/stock-stack-logo.png" alt="Stock Stack simgesi">
+      <h1>Stock Stack</h1>
+      <p class="sub">Halı depoları için <span class="hl">stok yönetimi</span>. Bilgisayarda ve telefonda aynı stok.</p>
+      <div class="pills"><span>Windows</span><span>Android</span><span>iPhone</span></div>
+    </div>
+    <figure class="shot"><img src="img/01-ana-sayfa.jpg" alt="Stock Stack ana sayfa ekranı"></figure>
+  </section>
+
+  <!-- 2 · Sorun ve çözüm -->
+  <section class="page" aria-label="Neden Stock Stack">
+    <div class="in">
+      <p class="eyebrow">Neden Stock Stack?</p>
+      <h2>Hangi halıdan, hangi ebatta, kaç adet var?</h2>
+      <p class="lead">Defter, Excel ve telefon mesajlarıyla tutulan stok bir süre sonra kimsenin güvenmediği bir listeye döner. Stock Stack, deponun bütün hareketini tek yerde ve anında tutar.</p>
+      <div class="vs">
+        <div class="row head"><div>Bugün</div><div>Stock Stack ile</div></div>
+        <div class="row"><div>Stok, işi yapan kişinin aklında veya defterinde.</div><div>Her giriş ve çıkış, kimin ne zaman yaptığıyla kayıtlı.</div></div>
+        <div class="row"><div>Aynı ürünün farklı ebatları karışıyor.</div><div>Stok ebat ebat tutulur; m² otomatik hesaplanır.</div></div>
+        <div class="row"><div>Hangi halının gittiğini görmek için depoya gitmek gerekiyor.</div><div>Ürün başına fotoğraf galerisi; sevkiyata kamyon fotoğrafı.</div></div>
+        <div class="row"><div>Ay sonu sayımı ve raporu günler sürüyor.</div><div>Stok listesi ve hareket raporu tek tuşla PDF veya Excel.</div></div>
+        <div class="row"><div>Depodaki personel ile büro aynı bilgiyi görmüyor.</div><div>Bilgisayar ve telefon aynı stoğu anında görür.</div></div>
+      </div>
+    </div>
+    <div class="num"><span>Stock Stack</span><span>2</span></div>
+  </section>
+
+  <!-- 3 · Özellikler -->
+  <section class="page" aria-label="Özellikler">
+    <div class="in">
+      <p class="eyebrow">Neler yapar?</p>
+      <h2>Deponun bütün işi tek yerde</h2>
+      <div class="grid2">
+        <article class="card"><span class="tag">Ürünler</span><h3>Ebat ebat stok</h3><p>Ürün kartı, ebatlar, m² hesabı ve ürün başına 10 fotoğraflık galeri. Koda, ada, renge göre hızlı arama.</p></article>
+        <article class="card"><span class="tag">Hareket</span><h3>Giriş ve çıkış</h3><p>Neden, ebat ve adetle kayıt; irsaliye veya kamyon fotoğrafı; stok düzeltme ve geçmiş.</p></article>
+        <article class="card"><span class="tag">Depolar</span><h3>Birden çok depo</h3><p>Her deponun stoğu ayrı; firma yöneticisi bütün depoları tek ekranda görür.</p></article>
+        <article class="card"><span class="tag">Uyarı</span><h3>Kritik stok</h3><p>Ürün için en az stok belirlenir; azalan ürünler ana sayfada listelenir.</p></article>
+        <article class="card"><span class="tag">Rapor</span><h3>Raporlar</h3><p>Güncel stok listesi, hareket ve ay sonu raporu; PDF, resim, Excel veya CSV.</p></article>
+        <article class="card"><span class="tag">Kesinti</span><h3>İnternetsiz de çalışır</h3><p>Bilgisayar uygulaması kesintide çalışmaya devam eder, bağlantı gelince eşitler.</p></article>
+      </div>
+      <figure class="mt-auto"><div class="shot"><img src="img/02-urunler.jpg" alt="Ürünler ekranı"></div><figcaption class="cap">Ürünler: ebatlar, m², kritik stok ve hızlı işlemler.</figcaption></figure>
+    </div>
+    <div class="num"><span>Stock Stack</span><span>3</span></div>
+  </section>
+
+  <!-- 4 · Stok hareketi ve raporlar -->
+  <section class="page" aria-label="Stok hareketi ve raporlar">
+    <div class="in">
+      <p class="eyebrow">Günlük iş</p>
+      <h2>Birkaç saniyede stok çıkışı</h2>
+      <p class="lead">Ürünü seçin, ebadı ve adedi yazın, nedeni seçin; isterseniz kamyonun fotoğrafını ekleyin. Stok anında düşer, herkes güncel rakamı görür.</p>
+      <figure><div class="shot"><img src="img/04-stok-cikis.jpg" alt="Stok çıkış ekranı"></div><figcaption class="cap">Stok çıkış: ürün, ebat, adet, neden ve fotoğraf.</figcaption></figure>
+      <div class="grid2 mt-auto" style="align-items:start;grid-template-columns:1.1fr 1fr">
+        <div>
+          <h3>Rapor tek tuşla</h3>
+          <ul class="ticks" style="margin-top:2cqw;font-size:2.4cqw;gap:1.1cqw">
+            <li>Güncel stok listesi</li>
+            <li>Gün, hafta, ay sonu hareketleri</li>
+            <li>PDF, resim, Excel, CSV</li>
+          </ul>
+        </div>
+        <figure><div class="shot"><img src="img/07-pdf-rapor.jpg" alt="PDF stok raporu"></div><figcaption class="cap">PDF stok raporu</figcaption></figure>
+      </div>
+    </div>
+    <div class="num"><span>Stock Stack</span><span>4</span></div>
+  </section>
+
+  <!-- 5 · Bilgisayar ve telefon -->
+  <section class="page" aria-label="Bilgisayar ve telefon">
+    <div class="in">
+      <p class="eyebrow">Her yerden</p>
+      <h2>Büroda bilgisayar, depoda telefon</h2>
+      <p class="lead">Büroda Windows uygulaması, depoda ve yolda telefon. İkisi de aynı stoğu görür; bir yerde yapılan çıkış diğerinde hemen görünür.</p>
+      <div class="devices">
+        <div class="shot"><img src="img/11-personel.jpg" alt="Depo personeli stok giriş ekranı"></div>
+        <div class="phone"><img src="img/telefon-giris.jpg" alt="Telefon uygulaması giriş ekranı"></div>
+      </div>
+      <div class="grid2 mt-auto">
+        <article class="card"><span class="tag">Bilgisayar</span><h3>Windows 10 / 11</h3><p>Microsoft Store'dan yüklenir, güncellemeler kendiliğinden gelir.</p></article>
+        <article class="card"><span class="tag">Telefon</span><h3>Android ve iPhone</h3><p>Kurulum gerekmez: adres açılır, ana ekrana eklenir. Kamerayla fotoğraf eklenir.</p></article>
+      </div>
+      <p class="muted" style="font-size:2.3cqw">Herkes aynı üç bilgiyle girer: <b style="color:var(--ptext)">firma kodu, e-posta, parola</b>. İsteyen Google hesabıyla da girebilir.</p>
+    </div>
+    <div class="num"><span>Stock Stack</span><span>5</span></div>
+  </section>
+
+  <!-- 6 · Güvenlik -->
+  <section class="page" aria-label="Güvenlik">
+    <div class="in">
+      <p class="eyebrow">Güvenlik</p>
+      <h2>Stoğunuz yalnızca sizin ekibinizde</h2>
+      <div class="grid2">
+        <article class="card"><span class="tag">Onay</span><h3>Yeni cihaz onayı</h3><p>Yeni bir telefon veya bilgisayar, firma sahibi onaylamadan giremez. Kaybolan telefon tek tuşla engellenir.</p></article>
+        <article class="card"><span class="tag">Kayıt</span><h3>Giriş kayıtları</h3><p>Kim, ne zaman, hangi cihazdan, hangi IP adresinden ve hangi konumdan girdi: yalnızca firma sahibi görür.</p></article>
+        <article class="card"><span class="tag">Sunucu</span><h3>Firmanıza ayrı sunucu</h3><p>Her firmanın verisi kendi ayrı sunucusunda tutulur; başka firmayla karışmaz.</p></article>
+        <article class="card"><span class="tag">Yetki</span><h3>Rol bazlı ekranlar</h3><p>Personel yalnızca kendi deposunda giriş-çıkış yapar; ayarlar ve kullanıcılar yöneticide.</p></article>
+        <article class="card"><span class="tag">Yedek</span><h3>Yerel yedek</h3><p>Bilgisayarda yedek alınır ve geri yüklenir; gün sonu kapanışı yapılır.</p></article>
+        <article class="card"><span class="tag">KVKK</span><h3>Açık ve ölçülü</h3><p>Konum yalnızca girişte, düğmeye basınca bir kez alınır; arka planda izlenmez. Kayıtlar 180 gün sonra silinir.</p></article>
+      </div>
+      <figure class="mt-auto"><div class="shot"><img src="img/08-kullanicilar.jpg" alt="Kullanıcı yönetimi ekranı"></div><figcaption class="cap">Kullanıcı yönetimi: roller, depolar, onaylar.</figcaption></figure>
+    </div>
+    <div class="num"><span>Stock Stack</span><span>6</span></div>
+  </section>
+
+  <!-- 7 · Roller ve nasıl başlanır -->
+  <section class="page" aria-label="Roller ve nasıl başlanır">
+    <div class="in">
+      <p class="eyebrow">Kim ne görür?</p>
+      <h2>Herkes kendi işini görür</h2>
+      <div class="roles">
+        <div class="role"><b>Depo personeli</b><span>Kendi deposunda stok giriş ve çıkış, fotoğraf ekleme. Telefondan rahatça kullanılır.</span></div>
+        <div class="role"><b>Depo yöneticisi</b><span>Personelin yaptıklarına ek olarak ürünler, stok düzeltme, hareketler ve raporlar; kendi deposunda.</span></div>
+        <div class="role"><b>Firma yöneticisi</b><span>Her şey: bütün depolar, kullanıcılar, hesap ve cihaz onayları, giriş kayıtları, ayarlar ve firma rengi.</span></div>
+      </div>
+      <p class="eyebrow" style="margin-top:3cqw">Nasıl başlanır?</p>
+      <h2 style="font-size:6cqw">Dört adımda kullanıma hazır</h2>
+      <ol class="steps">
+        <li><b>Bizi arayın</b>Deponuzu, depo sayınızı ve çalışma şeklinizi konuşalım.</li>
+        <li><b>Kurulum</b>Firmanıza ayrı sunucu ve firma kodu hazırlanır.</li>
+        <li><b>Depolar ve ürünler</b>Depolar, ürünler ve çalışan hesapları eklenir.</li>
+        <li><b>Kullanım</b>Çalışanlar bilgisayardan ve telefondan girip çalışmaya başlar.</li>
+      </ol>
+      <div class="shot mt-auto"><img src="img/06-raporlar.jpg" alt="Raporlar ekranı"></div>
+    </div>
+    <div class="num"><span>Stock Stack</span><span>7</span></div>
+  </section>
+
+  <!-- 8 · Arka kapak -->
+  <section class="page dark back" aria-label="İletişim">
+    <div class="glow"></div>
+    <div class="in">
+      <div>
+        <p class="eyebrow" style="color:var(--y)">Stock Stack'i firmanızda kullanın</p>
+        <h2 style="margin-top:2cqw">Deponuz için <span class="hl">konuşalım.</span></h2>
+        <span class="price">Fiyat için arayın</span>
+      </div>
+      <dl class="contact">
+        <div><dt>Telefon ve WhatsApp</dt><dd><a href="https://wa.me/905445452967?text=Merhaba%2C%20Stock%20Stack%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.">+90 544 545 29 67</a></dd></div>
+        <div><dt>E-posta</dt><dd><a href="mailto:info@sandcodetr.com">info@sandcodetr.com</a></dd></div>
+        <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/sand.code.tr/">@sand.code.tr</a></dd></div>
+      </dl>
+      <div class="qrrow">
+        <div class="qr"><img src="img/qr.svg" alt="sandcodetr.com/stock-stack adresine giden QR kod"></div>
+        <p style="font-size:2.6cqw;line-height:1.45">Ayrıntılar, ekranlar ve sık sorulanlar:<br><b style="font-size:3.2cqw">sandcodetr.com/stock-stack</b></p>
+      </div>
+      <div class="brand" style="justify-content:space-between"><span style="display:flex;align-items:center;gap:2cqw"><svg class="dots" viewBox="0 0 120 64" aria-hidden="true"><circle cx="30" cy="32" r="26" fill="#F36F21"/><circle cx="46" cy="32" r="26" fill="#FF8A3D"/><circle cx="68" cy="32" r="26" fill="#FFD95A"/></svg><span>sand<b>code</b><small>.tr</small></span></span><small>Gaziantep · Türkiye</small></div>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>
