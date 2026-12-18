@@ -64,6 +64,8 @@ const ICON = {
   user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>',
   users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c.8-3.4 3.4-5 7-5s6.2 1.6 7 5M16 4.5a3.5 3.5 0 0 1 0 7M18 15c2 .6 3.4 2.2 4 5"/></svg>',
   chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+  phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3M10.5 18.5h3"/></svg>',
+  share: '<svg style="width:18px;height:18px;vertical-align:-3px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M8 7l4-4 4 4M5 11v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9"/></svg>',
   logout: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 17l5-5-5-5M15 12H3"/></svg>',
   google: '<svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>',
   cam: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8a2 2 0 0 1 2-2h2l2-2h6l2 2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="4"/></svg>',
@@ -285,17 +287,92 @@ function bindPhotoPicker(root, state, rerender, max = MAX_PHOTOS, existing = 0) 
   };
 }
 
+// ------------------------------------------------------------------ Firma kodu (bir kez girilir, hatırlanır)
+// Firma telefonda iki yerde tutulur: yerel depolama (tam bilgi) ve çerez (yalnızca kod).
+// Çerez, iPhone'da ana ekrana eklenen uygulamanın Safari'den kod devralabilmesi içindir.
+const FIRM_COOKIE = 'ss_firma';
+function firmCookie() { return (document.cookie.match(/(?:^|;\s*)ss_firma=([^;]+)/) || [])[1] || ''; }
+function rememberFirm(f) {
+  S.firm = f; LS.set('firm', f);
+  document.cookie = `${FIRM_COOKIE}=${encodeURIComponent(f.code)}; path=/stock-stack/; max-age=${60 * 60 * 24 * 400}; SameSite=Lax${location.protocol === 'https:' ? '; Secure' : ''}`;
+}
+function forgetFirm() {
+  S.firm = null; LS.set('firm', null);
+  document.cookie = `${FIRM_COOKIE}=; path=/stock-stack/; max-age=0`;
+}
+async function resolveFirm(code) {
+  code = String(code || '').trim();
+  const res = await http(`${CFG.directoryUrl}/rest/v1/rpc/resolve_firm`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ p_code: code }),
+  }, CFG.directoryKey);
+  if (!res.ok) throw mapError(res.status, await res.text());
+  const f = await res.json();
+  if (!f?.found) throw new ApiError('Bu firma kodu bulunamadı.');
+  if (!f.is_active) throw new ApiError('Bu firmanın hesabı şu an kapalı.');
+  rememberFirm({ code: f.code, name: f.display_name, url: f.supabase_url.replace(/\/+$/, ''), key: f.anon_key });
+  return S.firm;
+}
+// Açılışta: ?firma=KOD bağlantısı ya da çerezdeki kod varsa firmayı kendiliğinden yükler.
+async function autoFirm() {
+  const q = new URLSearchParams(location.search);
+  const fromLink = (q.get('firma') || '').trim();
+  if (fromLink) { q.delete('firma'); history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash); }
+  const code = fromLink || (!S.firm ? decodeURIComponent(firmCookie()) : '');
+  const norm = (c) => String(c).toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (!code || (S.firm && norm(S.firm.code) === norm(code))) return null;
+  if (S.firm && S.sess) return null; // oturum açıkken bağlantı firmayı değiştirmez
+  try { await resolveFirm(code); return null; } catch (err) { return fromLink ? err.message : null; }
+}
+
+// ------------------------------------------------------------------ Telefona yükle
+let installEvt = null;
+const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installEvt = e; });
+window.addEventListener('appinstalled', () => {
+  installEvt = null;
+  document.querySelectorAll('[data-install]').forEach((b) => b.remove());
+  toast('Stock Stack ana ekranınıza eklendi.');
+});
+function installButton(cls = '') {
+  if (isStandalone()) return '';
+  return `<button class="btn install ${cls}" type="button" data-install>${ICON.phone}Telefona yükle</button>`;
+}
+function bindInstallButtons() { document.querySelectorAll('[data-install]').forEach((b) => { b.onclick = installApp; }); }
+async function installApp() {
+  if (installEvt) {
+    const e = installEvt; installEvt = null;
+    e.prompt();
+    try { await e.userChoice; } catch { /* kullanıcı vazgeçti */ }
+    return;
+  }
+  const ios = isIOS();
+  const steps = ios
+    ? [['1', `Ekranın altındaki <b>Paylaş</b> ${ICON.share} düğmesine dokunun.`],
+       ['2', 'Listeyi aşağı kaydırıp <b>Ana Ekrana Ekle</b>\'ye dokunun.'],
+       ['3', 'Sağ üstteki <b>Ekle</b>\'ye dokunun.']]
+    : [['1', 'Tarayıcının sağ üstündeki <b>⋮</b> menüsüne dokunun.'],
+       ['2', '<b>Uygulamayı yükle</b> ya da <b>Ana ekrana ekle</b>\'yi seçin.'],
+       ['3', 'Açılan pencerede <b>Yükle</b>\'ye dokunun.']];
+  const bg = sheet(`<h3>Telefona yükle</h3>
+    <p class="muted" style="margin:-6px 0 14px">Stock Stack ana ekranınızda simge olarak durur, uygulama gibi tam ekran açılır.</p>
+    ${ios && /crios|fxios|edgios|opios/i.test(navigator.userAgent) ? '<div class="note">iPhone\'da en kolay yol: bu sayfayı <b>Safari</b> ile açıp aşağıdaki adımları izleyin.</div>' : ''}
+    <ol class="steps">${steps.map(([n, t]) => `<li><span>${n}</span><p>${t}</p></li>`).join('')}</ol>
+    <button class="btn" type="button" id="instOk">Tamam</button>`);
+  bg.querySelector('#instOk').onclick = () => bg.remove();
+}
+
 // ------------------------------------------------------------------ Giriş
 function loginView({ error = '', info = '' } = {}) {
   const firm = S.firm;
   $app.innerHTML = `<div class="login">
-    <div class="login-top"><img src="img/simge-192.png" alt=""><h1>Stock Stack</h1><p>Halı deposu stok yönetimi</p></div>
+    <div class="login-top"><img src="img/simge-192.png" alt=""><h1>Stock Stack</h1><p>Halı deposu, <em>cebinizde</em></p></div>
     <div class="login-body">
       ${error ? `<div class="err">${esc(error)}</div>` : ''}
       ${info ? `<div class="note">${esc(info)}</div>` : ''}
       ${firm ? `
+        <h2>Giriş yapın</h2><p class="lead">Hesabınızla devam edin.</p>
         <div class="firm-chip"><div><div class="muted small">Firma</div><b>${esc(firm.name)}</b></div>
-          <button class="btn ghost sm" id="chgFirm" type="button">Değiştir</button></div>
+          <button class="linkbtn" id="chgFirm" type="button">Başka firma</button></div>
         <form id="f">
           <label class="f"><span>E-posta</span><input class="i" name="email" type="email" autocomplete="username" required value="${esc(LS.get('lastEmail') || '')}"></label>
           <label class="f"><span>Parola</span><input class="i" name="pw" type="password" autocomplete="current-password" required></label>
@@ -304,30 +381,27 @@ function loginView({ error = '', info = '' } = {}) {
         <div class="divider">veya</div>
         <button class="btn google" id="google" type="button">${ICON.google}Google ile giriş yap</button>
       ` : `
+        <h2>Hoş geldiniz</h2><p class="lead">Başlamak için firmanızın kodunu girin.</p>
         <form id="ff">
           <label class="f"><span>Firma kodu</span><input class="i" name="code" autocomplete="organization" autocapitalize="characters" required placeholder="Örn. AKIK"></label>
-          <button class="btn" id="go">Devam</button>
+          <button class="btn" id="go">Devam →</button>
         </form>
-        <p class="muted small">Firma kodunu firma yöneticinizden öğrenebilirsiniz.</p>
-        <p class="muted small" style="margin-top:18px"><a href="/stock-stack/" style="color:inherit">← Stock Stack hakkında</a> · <a href="/" style="color:inherit">sandcodetr.com</a></p>
+        <p class="muted small" style="margin:12px 0 0">Firma kodunu firma yöneticinizden öğrenebilirsiniz.</p>
       `}
-    </div></div>`;
+    </div>
+    ${installButton('login-install')}
+    <p class="login-foot"><a href="/stock-stack/">← Stock Stack hakkında</a> · <a href="/">sandcodetr.com</a></p></div>`;
 
-  document.getElementById('chgFirm')?.addEventListener('click', () => { S.firm = null; LS.set('firm', null); loginView(); });
+  bindInstallButtons();
+  document.getElementById('chgFirm')?.addEventListener('click', () => {
+    if (!confirm(`${S.firm.name} firmasından çıkıp başka bir firma kodu girmek istiyor musunuz?`)) return;
+    forgetFirm(); loginView();
+  });
   document.getElementById('ff')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const btn = document.getElementById('go'); btn.disabled = true; btn.textContent = 'Firma aranıyor…';
     try {
-      const code = new FormData(e.target).get('code');
-      const res = await http(`${CFG.directoryUrl}/rest/v1/rpc/resolve_firm`, {
-        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ p_code: code }),
-      }, CFG.directoryKey);
-      if (!res.ok) throw mapError(res.status, await res.text());
-      const f = await res.json();
-      if (!f?.found) throw new ApiError('Bu firma kodu bulunamadı.');
-      if (!f.is_active) throw new ApiError('Bu firmanın hesabı şu an kapalı.');
-      S.firm = { code: f.code, name: f.display_name, url: f.supabase_url.replace(/\/+$/, ''), key: f.anon_key };
-      LS.set('firm', S.firm);
+      await resolveFirm(new FormData(e.target).get('code'));
       loginView();
     } catch (err) { loginView({ error: err.message }); }
   });
@@ -1293,8 +1367,10 @@ function accountView() {
     </dl></div>
     ${!isMgr() ? '<p class="muted small">Ürün listesi, raporlar ve stok geçmişi depo yöneticisi ve firma yöneticisi hesaplarında görünür.</p>' : ''}
     <p class="muted small">Parolanızı yalnızca firma yöneticisi değiştirebilir.</p>
+    ${installButton('ghost')}${installButton() ? '<div style="height:10px"></div>' : ''}
     <button class="btn ghost" id="lo">${ICON.logout}Çıkış yap</button>`, { back: isMgr() });
   document.getElementById('lo').onclick = signOut;
+  bindInstallButtons();
 }
 
 // ------------------------------------------------------------------ Kullanıcılar (firma yöneticisi)
@@ -1477,8 +1553,10 @@ async function securityView() {
 // ------------------------------------------------------------------ Başlangıç
 (async () => {
   applyTheme(LS.get('theme'));
-  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
   if (!CFG.directoryUrl) { $app.innerHTML = '<div class="center err">config.js eksik.</div>'; return; }
+  const firmErr = await autoFirm();
+  if (firmErr) return loginView({ error: firmErr });
   const oauthErr = await handleOAuthReturn().catch(() => 'Google ile giriş tamamlanamadı.');
   if (oauthErr) return loginView({ error: oauthErr });
   render();
