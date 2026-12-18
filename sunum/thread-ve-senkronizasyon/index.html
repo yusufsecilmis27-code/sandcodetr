@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thread ve Senkronizasyon: Mutex, Semafor, Condition, Event, Barrier (Python) | Sand.Code</title>
+  <meta name="description" content="İş parçacıkları (thread) ve senkronizasyon: süreç ile thread farkı, yarış koşulu (race condition), mutex, semafor, koşul değişkeni, event ve barrier. Python örnekleriyle sunum.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="Yusuf · Sand.Code">
+  <meta name="theme-color" content="#0a1122">
+  <link rel="canonical" href="https://sandcodetr.com/sunum/thread-ve-senkronizasyon/">
+  <link rel="alternate" hreflang="tr" href="https://sandcodetr.com/sunum/thread-ve-senkronizasyon/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:site_name" content="Sand.Code">
+  <meta property="og:title" content="Thread ve Senkronizasyon: Mutex, Semafor, Condition, Event, Barrier">
+  <meta property="og:description" content="Süreç ve thread farkı, yarış koşulu ve çözümleri. Python örnekleriyle sunum.">
+  <meta property="og:url" content="https://sandcodetr.com/sunum/thread-ve-senkronizasyon/">
+  <meta property="og:image" content="https://sandcodetr.com/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="article:published_time" content="2026-12-16">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Thread ve Senkronizasyon: Mutex, Semafor, Condition, Event, Barrier">
+  <meta name="twitter:description" content="Süreç ve thread farkı, yarış koşulu ve çözümleri. Python örnekleriyle sunum.">
+  <meta name="twitter:image" content="https://sandcodetr.com/images/og-image.png">
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/images/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["Article", "LearningResource"],
+      "@id": "https://sandcodetr.com/sunum/thread-ve-senkronizasyon/#makale",
+      "headline": "İş Parçacıkları (Threads) ve Senkronizasyon",
+      "description": "Süreç ile thread farkı, yarış koşulu, mutex, semafor, koşul değişkeni, event ve barrier. Python örnekleriyle sunum.",
+      "inLanguage": "tr",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "learningResourceType": "Sunum",
+      "educationalLevel": "Lisans",
+      "teaches": ["Süreç ve thread", "Yarış koşulu", "Mutex", "Semafor", "Koşul değişkeni", "Event", "Barrier"],
+      "keywords": "thread, iş parçacığı, senkronizasyon, race condition, yarış koşulu, mutex, lock, semafor, condition, event, barrier, python threading",
+      "author": {"@type": "Person", "name": "Yusuf", "url": "https://sandcodetr.com/hakkimda/"},
+      "publisher": {"@type": "Organization", "name": "Sand.Code", "url": "https://sandcodetr.com/", "logo": {"@type": "ImageObject", "url": "https://sandcodetr.com/images/favicon-32.png"}},
+      "image": "https://sandcodetr.com/images/og-image.png",
+      "mainEntityOfPage": "https://sandcodetr.com/sunum/thread-ve-senkronizasyon/"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "Süreç (process) ile iş parçacığı (thread) arasındaki fark nedir?", "acceptedAnswer": {"@type": "Answer", "text": "Süreç, çalışan bir programın kendi izole bellek alanı olan bağımsız örneğidir. Thread ise bir sürecin içinde çalışır ve aynı süreçteki diğer thread'lerle ortak belleği paylaşır. Thread oluşturmak ve thread'ler arasında geçiş yapmak süreçlere göre çok daha hızlıdır."}},
+        {"@type": "Question", "name": "Yarış koşulu (race condition) nedir?", "acceptedAnswer": {"@type": "Answer", "text": "İki thread ortak bir değişkene aynı anda yazmaya çalıştığında verinin bozulmasıdır. sayac = sayac + 1 gibi bir işlem bile oku, değiştir, yaz olmak üzere üç adımdır; araya başka bir thread girerse sonuç yanlış olur."}},
+        {"@type": "Question", "name": "Mutex ile semafor arasındaki fark nedir?", "acceptedAnswer": {"@type": "Answer", "text": "Mutex kritik bölgeye aynı anda yalnızca bir thread alır. Semafor ise belirlenen sayıda thread'in aynı anda girmesine izin verir, sayı dolunca yeni gelenleri bekletir."}},
+        {"@type": "Question", "name": "Event ile Barrier arasındaki fark nedir?", "acceptedAnswer": {"@type": "Answer", "text": "Event'te thread'ler ana programın set() ile vereceği sinyali bekler. Barrier'da ise thread'ler birbirini bekler: belirlenen sayıdaki thread bariyere ulaşınca hepsi birlikte devam eder."}}
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Ana sayfa", "item": "https://sandcodetr.com/"},
+        {"@type": "ListItem", "position": 2, "name": "Thread ve Senkronizasyon", "item": "https://sandcodetr.com/sunum/thread-ve-senkronizasyon/"}
+      ]
+    }
+  ]
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Onest:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/css/style.css?v=20261216l">
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="Sand.Code ana sayfa">
+      <svg class="dots" viewBox="0 0 120 64" aria-hidden="true"><circle cx="30" cy="32" r="26" fill="#F36F21"/><circle cx="46" cy="32" r="26" fill="#FF8A3D"/><circle cx="68" cy="32" r="26" fill="#FFD95A"/></svg>
+      <span>sand<b>code</b><small>.tr</small></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Menüyü aç">
+      <span></span><span></span>
+    </button>
+    <nav id="nav" class="nav" aria-label="Ana menü">
+      <a href="/">Ana sayfa</a>
+      <a href="/hakkimda/">Hakkımda</a>
+      <a href="/hizmetler/">Hizmetler</a>
+      <div class="nav-group"><a href="/projeler/">Projeler</a><div class="sub"><a href="/projeler/#sand-study">Sand Study</a><a href="/stock-stack/">Stock Stack</a><a href="/stock-stack/mobil/">Stock Stack mobil</a></div></div>
+      <a href="/iletisim/#sss">SSS</a>
+      <a href="/iletisim/" class="btn btn-sm">Teklif al</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<article class="art wrap">
+  <nav class="crumbs" aria-label="Konum"><a href="/">Ana sayfa</a> <span aria-hidden="true">/</span> Sunum</nav>
+  <header class="art-head">
+    <p class="eyebrow">Sunum · Python</p>
+    <h1>İş Parçacıkları (Threads) ve <span class="hl">Senkronizasyon</span></h1>
+    <p class="lead">Süreç ile thread farkı, yarış koşulu ve çözümleri: mutex, semafor, koşul değişkeni, olay ve bariyer.</p>
+    <p class="art-actions"><a class="btn" href="https://claude.ai/artifact/VQLz6B2ivrM2xtvpijBcHf" target="_blank" rel="noopener">Slaytları aç ↗</a></p>
+  </header>
+
+  <nav class="toc" aria-label="İçindekiler">
+    <h2>İçindekiler</h2>
+    <ol>
+      <li><a href="#neden">Neden thread?</a></li>
+      <li><a href="#surec-thread">Süreç ve thread</a></li>
+      <li><a href="#yaris">Yarış koşulu</a></li>
+      <li><a href="#mutex">Mutex (Lock)</a></li>
+      <li><a href="#semafor">Semafor</a></li>
+      <li><a href="#kosul">Koşul değişkeni</a></li>
+      <li><a href="#olay">Olay (Event)</a></li>
+      <li><a href="#bariyer">Bariyer</a></li>
+      <li><a href="#ozet">Özet tablo</a></li>
+    </ol>
+  </nav>
+
+  <section id="neden">
+    <h2>1. Neden iş parçacıklarına ihtiyaç var?</h2>
+    <p>Bir program çalıştırıldığında işletim sistemi onun için bir <b>süreç (process)</b> oluşturur. Bugünün uygulamaları ise aynı anda birçok iş yapar: bir yandan dosya indirirken bir yandan ekranda animasyon gösterir. Her iş için yeni süreç açmak yavaş ve maliyetlidir. Burada <b>iş parçacıkları (threads)</b> devreye girer.</p>
+  </section>
+
+  <section id="surec-thread">
+    <h2>2. Süreç ve iş parçacığı</h2>
+    <div class="cmp">
+      <div>
+        <h3>Süreç (Process)</h3>
+        <p>Çalışan bir programın bağımsız örneğidir. İşletim sistemi her sürece kendi izole bellek alanını verir.</p>
+        <ul>
+          <li><b>İzolasyon:</b> Bir süreç çökerse diğerini etkilemez.</li>
+          <li><b>Maliyet:</b> Yeni süreç oluşturmak yavaştır.</li>
+          <li><b>Haberleşme:</b> Süreçler arası veri paylaşımı (IPC) zordur.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>İş parçacığı (Thread)</h3>
+        <p>Sürecin (fabrikanın) içinde çalışan işçilerdir. Aynı süreçteki bütün thread'ler <b>ortak belleği</b> paylaşır.</p>
+        <ul>
+          <li><b>Hız:</b> Oluşturulmaları ve aralarında geçiş çok hızlıdır (hafif süreç).</li>
+          <li><b>Veri paylaşımı:</b> Global değişkenlere doğrudan erişirler.</li>
+          <li><b>Risk:</b> Ortak belleğe aynı anda yazabilirler.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="yaris">
+    <h2>3. Yarış koşulu (Race Condition) nedir?</h2>
+    <p>İki thread ortak bir değişkene <b>aynı anda</b> yazmaya çalışırsa veri bozulur. <code>sayac = sayac + 1</code> işlemci için tek adım değil, üç adımdır (atomik olmayan işlem):</p>
+    <ol class="steps3">
+      <li><b>Oku:</b> Değeri bellekten al.</li>
+      <li><b>Değiştir:</b> Değeri 1 artır.</li>
+      <li><b>Yaz:</b> Yeni değeri belleğe kaydet.</li>
+    </ol>
+    <div class="callout">
+      <p class="eyebrow">Banka hesabı örneği</p>
+      <p>Ortak hesapta 1000 TL var. Biri ATM'den, diğeri telefondan aynı anda 800 TL çekiyor. İki işlem de bakiyeyi 1000 okur, ikisi de onay alır ve banka toplam 1600 TL öder.</p>
+      <p class="big">−600 TL</p>
+    </div>
+<pre class="code"><code><span class="c"># Kilit YOK: iki thread aynı bakiyeyi okur</span>
+import threading, time
+
+bakiye = 1000
+
+def para_cek(isim, miktar):
+    global bakiye
+    if bakiye &gt;= miktar:
+        time.sleep(0.1)          <span class="c"># araya diğer thread girer</span>
+        bakiye -= miktar
+        print(f"{isim} {miktar} TL çekti. Kalan: {bakiye} TL")
+
+for isim in ["Ahmet", "Eşi"]:
+    threading.Thread(target=para_cek, args=(isim, 800)).start()
+<span class="c"># Sonuç: bakiye -600 TL</span></code></pre>
+  </section>
+
+  <section id="mutex">
+    <h2>4. Mutex (Lock / Kilit)</h2>
+    <p>Çözüm <b>karşılıklı dışlama</b>dır (mutual exclusion). Mutex, kritik bölgenin kapısındaki kilittir: içeri giren ilk thread kapıyı kilitler, işi bitene kadar diğerleri kapıda bekler.</p>
+<pre class="code"><code>import threading, time
+
+bakiye = 1000
+<span class="k">kilit = threading.Lock()</span>
+
+def para_cek(isim, miktar):
+    global bakiye
+    <span class="k">with kilit:</span>                   <span class="c"># Kritik bölge: aynı anda tek thread</span>
+        if bakiye &gt;= miktar:
+            time.sleep(0.1)
+            bakiye -= miktar
+            print(f"{isim} {miktar} TL çekti. Kalan: {bakiye} TL")
+        else:
+            print(f"{isim}: Yetersiz bakiye")
+
+for isim in ["Ahmet", "Eşi"]:
+    threading.Thread(target=para_cek, args=(isim, 800)).start()
+<span class="c"># Ahmet 800 TL çeker, kalan 200 TL. Eşi "Yetersiz bakiye" alır.</span></code></pre>
+    <p><b>Nerede kullanılır?</b> Aynı dosyaya veya aynı veritabanı satırına aynı anda yazma ihtimali olan her yerde.</p>
+  </section>
+
+  <section id="semafor">
+    <h2>5. Semafor (Semaphore)</h2>
+    <p>Mutex içeri bir thread alır. Semafor ise <b>belirli sayıda</b> thread alır: sayaç dolana kadar girişe izin verir, dolunca yeni gelenleri bekletir. Kapasitesi sınırlı bir otopark gibi.</p>
+<pre class="code"><code>import threading, time
+
+<span class="k">otopark = threading.Semaphore(2)</span>     <span class="c"># Sadece 2 araçlık otopark</span>
+
+def araba(isim):
+    print(f"[{isim}] yer arıyor...")
+    <span class="k">with otopark:</span>                    <span class="c"># Yer yoksa bekler</span>
+        print(f"[{isim}] PARK ETTİ.")
+        time.sleep(2)
+        print(f"[{isim}] çıktı, yer boşaldı.")
+
+for i in range(1, 6):                   <span class="c"># 5 araba aynı anda geliyor</span>
+    threading.Thread(target=araba, args=(f"Araba {i}",)).start()</code></pre>
+    <p><b>Gerçek hayat:</b> Sunucuya aynı anda bağlanan kullanıcı sayısını sınırlamak; örneğin aynı anda en fazla 100 kişi dosya indirebilir.</p>
+  </section>
+
+  <section id="kosul">
+    <h2>6. Koşul değişkeni (Condition)</h2>
+    <p>Thread bir durumu "oldu mu?" diye sürekli kontrol edip işlemciyi yormaz. <code>wait()</code> ile uyur; diğer thread işini bitirince <code>notify()</code> ile onu uyandırır.</p>
+<pre class="code"><code>import threading, time
+
+<span class="k">mutfak_zili = threading.Condition()</span>
+yemek_hazir = False
+
+def garson():
+    with mutfak_zili:
+        while not yemek_hazir:
+            <span class="k">mutfak_zili.wait()</span>          <span class="c"># Uyur, işlemciyi yormaz</span>
+        print("Garson: Zili duydum, yemeği götürüyorum!")
+
+def asci():
+    global yemek_hazir
+    time.sleep(2)                       <span class="c"># Yemek yapılıyor</span>
+    with mutfak_zili:
+        yemek_hazir = True
+        print("Aşçı: Yemek hazır!")
+        <span class="k">mutfak_zili.notify()</span>            <span class="c"># Zili çal</span>
+
+threading.Thread(target=garson).start()
+threading.Thread(target=asci).start()</code></pre>
+    <p><b>Gerçek hayat:</b> Mesajlaşma uygulamaları sunucuyu sürekli sorgulamaz; yeni mesaj gelene kadar bekler, gelince anında tepki verir.</p>
+  </section>
+
+  <section id="olay">
+    <h2>7. Olay (Event)</h2>
+    <p>Hakem ve koşucular gibi: thread'ler <code>wait()</code> satırında bekletilir. Ana program (hakem) <code>set()</code> ile yeşil ışığı yaktığı anda hepsi <b>aynı anda</b> çalışmaya başlar.</p>
+<pre class="code"><code>import threading, time
+
+<span class="k">baslangic_silahi = threading.Event()</span>
+
+def kosucu(isim):
+    print(f"[{isim}] çizgide bekliyor...")
+    <span class="k">baslangic_silahi.wait()</span>             <span class="c"># Sinyali bekle</span>
+    print(f"[{isim}] KOŞMAYA BAŞLADI!")
+
+for isim in ["Usain", "Tyson", "Justin"]:
+    threading.Thread(target=kosucu, args=(isim,)).start()
+
+time.sleep(2)
+print("Hakem: Başla!")
+<span class="k">baslangic_silahi.set()</span>                  <span class="c"># Hepsi aynı anda başlar</span></code></pre>
+    <p><b>Gerçek hayat:</b> Sistem açılırken veritabanı ve ayarlar yüklenene kadar servisler bekler; sistem hazır olunca hepsi birlikte başlar.</p>
+  </section>
+
+  <section id="bariyer">
+    <h2>8. Bariyer (Barrier)</h2>
+    <p>Belirlenen sayıdaki thread'in ortak buluşma noktasıdır. Erken gelen thread tek başına devam edemez; son thread gelene kadar bariyerde bekler.</p>
+<pre class="code"><code>import threading, time
+
+<span class="k">bariyer = threading.Barrier(4)</span>
+
+def sinema(isim):
+    print(isim, "sinemaya geldi.")
+    time.sleep(2)
+    print(isim, "arkadaşlarını bekliyor.")
+    <span class="k">bariyer.wait()</span>                       <span class="c"># 4 kişi olana kadar bekle</span>
+    print(isim, "sinemaya girdi!")
+
+for isim in ["Ali", "Ayşe", "Mehmet", "Zeynep"]:
+    threading.Thread(target=sinema, args=(isim,)).start()</code></pre>
+    <p><b>Gerçek hayat:</b> Paralel hesaplamalarda (ör. hava durumu simülasyonu) 1. aşama herkes tarafından bitmeden kimse 2. aşamaya geçmez.</p>
+  </section>
+
+  <section id="ozet">
+    <h2>9. Özet tablo</h2>
+    <div class="tbl">
+    <table>
+      <thead><tr><th>Araç</th><th>Ne yapar?</th><th>Python</th><th>Örnek</th></tr></thead>
+      <tbody>
+        <tr><td>Mutex</td><td>Kritik bölgeye aynı anda tek thread</td><td><code>Lock()</code></td><td>Banka hesabı</td></tr>
+        <tr><td>Semafor</td><td>Aynı anda en fazla N thread</td><td><code>Semaphore(n)</code></td><td>Otopark</td></tr>
+        <tr><td>Koşul</td><td>Bir durum gerçekleşene kadar uyur</td><td><code>Condition()</code></td><td>Garson ve aşçı</td></tr>
+        <tr><td>Olay</td><td>Tek sinyalle herkes başlar</td><td><code>Event()</code></td><td>Başlangıç silahı</td></tr>
+        <tr><td>Bariyer</td><td>N thread buluşunca birlikte devam</td><td><code>Barrier(n)</code></td><td>Sinema</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section id="sss" class="faq">
+    <h2>Sık sorulan sorular</h2>
+    <details><summary>Süreç ile thread arasındaki fark nedir?</summary><p>Süreç kendi izole belleği olan bağımsız bir programdır. Thread bir sürecin içinde çalışır ve diğer thread'lerle ortak belleği paylaşır. Thread oluşturmak ve aralarında geçiş yapmak çok daha hızlıdır.</p></details>
+    <details><summary>Yarış koşulu nasıl önlenir?</summary><p>Ortak veriye erişen kod kritik bölge olarak kilitlenir. Python'da bunun en basit yolu <code>threading.Lock()</code> ile <code>with kilit:</code> bloğudur.</p></details>
+    <details><summary>Mutex ile semafor arasındaki fark nedir?</summary><p>Mutex aynı anda tek thread'e izin verir. Semafor belirlenen sayıda thread'e izin verir ve sayı dolunca yeni gelenleri bekletir.</p></details>
+    <details><summary>Event ile Barrier arasındaki fark nedir?</summary><p>Event'te thread'ler ana programın sinyalini bekler. Barrier'da thread'ler birbirini bekler ve belirlenen sayıya ulaşınca birlikte devam eder.</p></details>
+  </section>
+
+  <p class="art-actions end"><a class="btn" href="https://claude.ai/artifact/VQLz6B2ivrM2xtvpijBcHf" target="_blank" rel="noopener">Slaytları aç ↗</a> <a class="btn btn-ghost" href="/">Ana sayfaya dön</a></p>
+</article>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <a class="brand" href="/"><svg class="dots" viewBox="0 0 120 64" aria-hidden="true"><circle cx="30" cy="32" r="26" fill="#F36F21"/><circle cx="46" cy="32" r="26" fill="#FF8A3D"/><circle cx="68" cy="32" r="26" fill="#FFD95A"/></svg><span>sand<b>code</b><small>.tr</small></span></a>
+      <p class="muted">Web siteleri, e-ticaret, Windows uygulamaları ve özel yazılımlarla işletmelerin dijitalde büyümesini sağlıyorum.</p>
+    </div>
+    <nav aria-label="Alt menü"><h4>Sayfalar</h4><a href="/">Ana sayfa</a><a href="/hakkimda/">Hakkımda</a><a href="/hizmetler/">Hizmetler</a><a href="/projeler/">Projeler</a><a href="/projeler/#sand-study">Sand Study</a><a href="/stock-stack/">Stock Stack</a><a href="/sunum/thread-ve-senkronizasyon/">Sunum: Thread</a><a href="/iletisim/">İletişim</a></nav>
+    <div><h4>İletişim</h4><p>+90 544 545 29 67<br>info@sandcodetr.com<br>Gaziantep / Türkiye</p><p class="social"><a href="https://www.instagram.com/sand.code.tr/" target="_blank" rel="noopener" aria-label="Instagram: sand.code.tr"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg>@sand.code.tr</a></p></div>
+  </div>
+  <div class="wrap legal"><span>© <span id="yil">2026</span> Sand.Code · Tüm hakları saklıdır.</span><span class="legal-links"><a href="/sand-study/gizlilik.html">Sand Study gizlilik</a> · <a href="/stock-stack/gizlilik.html">Stock Stack gizlilik</a></span></div>
+</footer>
+
+<script src="/js/main.js?v=20261216l"></script>
+</body>
+</html>

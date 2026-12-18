@@ -40,6 +40,21 @@
     counters.forEach(c => io.observe(c));
   }
 
+  // Hero: rotate the highlighted word
+  const rot = document.getElementById("rot");
+  if (rot && !reduce) {
+    const words = [...rot.children];
+    let i = 0;
+    setInterval(() => {
+      if (document.hidden) return;
+      const cur = words[i], next = words[(i + 1) % words.length];
+      cur.classList.remove("on"); cur.classList.add("out");
+      next.classList.remove("out"); next.classList.add("on");
+      setTimeout(() => cur.classList.remove("out"), 650);
+      i = (i + 1) % words.length;
+    }, 2400);
+  }
+
   // Reveal sections (only below the first screen, so the first frame is complete)
   if (!reduce && "IntersectionObserver" in window) {
     const targets = [...document.querySelectorAll(".sec .sec-head, .card, .steps li, .proj, .study-copy, .shots, .faq details, .form")]
@@ -73,7 +88,8 @@
     const text = `Merhaba, ben ${ad}. ${hizmet} için teklif almak istiyorum.${mesaj ? "\n\n" + mesaj : ""}`;
     window.open("https://wa.me/905445452967?text=" + encodeURIComponent(text), "_blank", "noopener");
   });
-  if (form) document.getElementById("f-ad").addEventListener("input", () => { err.hidden = true; });
+  const fAd = document.getElementById("f-ad");
+  if (fAd) fAd.addEventListener("input", () => { err.hidden = true; });
 
   const y = document.getElementById("yil");
   if (y) y.textContent = new Date().getFullYear();

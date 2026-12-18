@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://sandcodetr.com/sitemap.xml
+Sitemap: https://sandcodetr.com/koleksiyon/sitemap.xml

@@ -309,6 +309,7 @@ function loginView({ error = '', info = '' } = {}) {
           <button class="btn" id="go">Devam</button>
         </form>
         <p class="muted small">Firma kodunu firma yöneticinizden öğrenebilirsiniz.</p>
+        <p class="muted small" style="margin-top:18px"><a href="/stock-stack/" style="color:inherit">← Stock Stack hakkında</a> · <a href="/" style="color:inherit">sandcodetr.com</a></p>
       `}
     </div></div>`;
 

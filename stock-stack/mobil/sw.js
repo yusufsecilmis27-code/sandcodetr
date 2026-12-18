@@ -1,5 +1,5 @@
 // Stock Stack mobil: yalnızca uygulama dosyalarını önbelleğe alır. Sunucu verisi asla önbelleğe alınmaz.
-const SURUM = 'stockstack-mobil-2';
+const SURUM = 'stockstack-mobil-3';
 const DOSYALAR = ['./', 'index.html', 'app.css', 'app.js', 'config.js', 'manifest.webmanifest',
   'img/simge-192.png', 'img/simge-512.png', 'img/simge-180.png'];
 
