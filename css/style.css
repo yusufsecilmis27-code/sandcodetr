@@ -72,7 +72,7 @@ h3{font-size:22px;font-weight:700}
 /* showcase: tilted columns of real project screens */
 .showcase{position:relative;height:600px;margin-right:calc(-1 * max(20px,(100vw - 1180px)/2 + 20px));
   -webkit-mask-image:linear-gradient(to bottom,transparent,#000 14%,#000 86%,transparent),linear-gradient(to right,transparent,#000 12%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent,#000 14%,#000 86%,transparent),linear-gradient(to right,transparent,#000 12%);mask-composite:intersect}
-.sc-tilt{position:absolute;inset:-35% -14% -35% -2%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;transform:rotate(-12deg) skewX(4deg);transform-origin:center}
+.sc-tilt{position:absolute;inset:-35% -16% -35% -26%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;transform:rotate(-12deg) skewX(4deg);transform-origin:center}
 .sc-col{overflow:visible}
 .sc-track{display:flex;flex-direction:column;gap:12px}
 .sc-track img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:9px;border:1px solid rgba(255,255,255,.08);box-shadow:0 16px 32px -10px rgba(0,0,0,.6);background:var(--card)}
@@ -81,7 +81,7 @@ h3{font-size:22px;font-weight:700}
   .sc-col:nth-child(2) .sc-track{animation-name:scroll-down;animation-duration:46s}
   .sc-col:nth-child(3) .sc-track{animation-duration:42s}
   .sc-col:nth-child(4) .sc-track{animation-name:scroll-down;animation-duration:50s}
-  .showcase:hover .sc-track{animation-play-state:paused}
+  .sc-col:nth-child(5) .sc-track{animation-duration:44s}
   @keyframes scroll-up{from{transform:translateY(0)}to{transform:translateY(calc(-50% - 6px))}}
   @keyframes scroll-down{from{transform:translateY(calc(-50% - 6px))}to{transform:translateY(0)}}
 }
