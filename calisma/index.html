@@ -27,6 +27,9 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
+.qrbox{display:grid;justify-items:center;gap:12px;text-align:center}
+.qrbox img,.qrbox video{width:min(100%,300px);aspect-ratio:1;border-radius:16px;background:#fff;object-fit:cover}
+.qrbox img{padding:12px;image-rendering:pixelated}
 .chk{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:center;color:inherit;font-size:15px}
 .chk input{width:24px;min-height:24px;flex:none}
 .chk select{width:auto;min-height:40px;padding:6px 10px}
@@ -264,7 +267,8 @@ body.full{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
       <p class="small">Verilerin, sana ait özel bir GitHub deposunda tek bir dosya olarak tutulur. Her cihazda bir kez aynı depo ve anahtarla bağlanman yeterli.</p>
       <label>Depo (kullanıcı/depo-adı)<input id="g-repo" placeholder="kullanici/calisma-verileri" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
       <label>Erişim anahtarı (token)<input id="g-token" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
-      <div class="row"><button class="pri" id="g-connect">Bağlan</button></div>
+      <div class="row"><button class="pri" id="g-connect">Bağlan</button><button id="g-scan" type="button">QR ile bağlan</button></div>
+      <p class="small">Bilgisayarında zaten bağlıysan, orada "Telefonu bağla"ya bas ve çıkan kodu buradaki "QR ile bağlan" ile okut.</p>
       <details><summary>Depo ve anahtar nasıl hazırlanır?</summary>
         <ol class="small" style="margin:0;padding-inline-start:20px;display:grid;gap:6px">
           <li>GitHub'da <b>özel (private)</b> yeni bir depo aç. Örneğin: calisma-verileri.</li>
@@ -279,7 +283,7 @@ body.full{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
     <div id="g-on" hidden style="display:grid;gap:8px">
       <p><b id="g-repo-t"></b></p>
       <p class="small" id="g-last"></p>
-      <div class="row"><button class="pri" id="g-now">Şimdi eşitle</button><button class="ghost" id="g-out">Bağlantıyı kes</button></div>
+      <div class="row"><button class="pri" id="g-now">Şimdi eşitle</button><button id="g-qr">Telefonu bağla</button><button class="ghost" id="g-out">Bağlantıyı kes</button></div>
     </div>
     <p class="small" id="g-msg" role="status"></p>
   </section>
@@ -1247,6 +1251,91 @@ $('#g-now').onclick = () => { $('#g-msg').textContent = ''; sync.run(); };
 $('#g-out').onclick = () => {
   ask('<h2>Bağlantıyı kes</h2><p>Bu cihaz artık GitHub ile eşitlenmez. Veriler bu cihazda ve depoda kalır; anahtar bu cihazdan silinir.</p>' + btns('Bağlantıyı kes', 'red'), () => { sync.disconnect(); $('#g-msg').className = 'small'; $('#g-msg').textContent = 'Bağlantı kesildi.'; });
 };
+/* QR ile telefonu bağlama
+   QR'ın içinde depo adı ve erişim anahtarı var; yalnızca sahibinin kendi cihazında okutması için kısa süre gösterilir.
+   İçerik bir bağlantıdır: Android'de kamerayla okutunca da açılır. iPhone'da ana ekran uygulaması Safari'den ayrı
+   hafıza kullandığı için QR uygulamanın içindeki "QR ile bağlan" ile okutulmalı. */
+const QR_PREFIX = 'https://sandcodetr.com/calisma/#baglan=';
+const b64uEnc = s => btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const b64uDec = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - s.length % 4) % 4)), c => c.charCodeAt(0)));
+function loadLib(src, integrity, test) {
+  if (test()) return Promise.resolve();
+  return new Promise((ok, no) => {
+    const s = document.createElement('script'); s.src = src; s.integrity = integrity; s.crossOrigin = 'anonymous';
+    s.onload = () => test() ? ok() : no(new Error('yüklenemedi')); s.onerror = () => no(new Error('yüklenemedi'));
+    document.head.append(s);
+  });
+}
+const loadQRGen = () => loadLib('https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js', 'sha384-mZT2gIty7ZDdOGkxfP6joZcYdMW1Jvj9dRlfpTmaJAKKXTqzygtB22k7FLe+KZC1', () => typeof window.qrcode === 'function');
+const loadJsQR = () => loadLib('https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js', 'sha384-hStSInNIZ8ljtOVrmrgf7zdHMapaLBWoSnPTtF0nzsybp4+LuhDz6sHuEVpWIX8o', () => typeof window.jsQR === 'function');
+function pairPayload(text) {
+  const m = /#baglan=([A-Za-z0-9_-]+)/.exec(String(text || ''));
+  if (!m) return null;
+  try { const o = JSON.parse(b64uDec(m[1])); return o && o.r && o.t ? { repo: String(o.r), token: String(o.t) } : null; } catch (e) { return null; }
+}
+let qrTimer = 0;
+$('#g-qr').onclick = async () => {
+  const cfg = JSON.parse(lsGet(GH) || 'null'); if (!cfg) return;
+  try { await loadQRGen(); } catch (e) { toast('QR oluşturulamadı; internet bağlantını kontrol et'); return; }
+  const q = qrcode(0, 'M'); q.addData(QR_PREFIX + b64uEnc(JSON.stringify({ r: cfg.repo, t: cfg.token }))); q.make();
+  ask(`<h2>Telefonu bağla</h2><div class="qrbox"><img alt="Bağlantı QR kodu" src="${q.createDataURL(8, 0)}"><p>Telefonda uygulamayı aç: Yedek ve ayarlar → <b>QR ile bağlan</b>, sonra bu kodu okut.</p><p class="small">Kodun içinde erişim anahtarın var. Yalnızca kendi telefonunla okut, fotoğrafını paylaşma. <span id="qr-left"></span></p></div><div class="row"><button value="no" class="pri" formnovalidate>Kapat</button></div>`);
+  let left = 120;
+  const tick = () => { const el = $('#qr-left'); if (!el || !dlg.open) { clearInterval(qrTimer); return; } if (--left <= 0) { clearInterval(qrTimer); dlg.close(); toast('QR kodu güvenlik için kapatıldı'); return; } el.textContent = 'Kod ' + left + ' saniye sonra kapanacak.'; };
+  clearInterval(qrTimer); tick(); qrTimer = setInterval(tick, 1000);
+};
+async function connectWith(pair, msgEl) {
+  msgEl.className = 'small'; msgEl.textContent = 'Bağlanılıyor…';
+  const err = await sync.connect(pair.repo, pair.token);
+  if (err) { msgEl.className = 'small err-msg'; msgEl.textContent = err; return false; }
+  msgEl.className = 'small ok-msg'; msgEl.textContent = 'Bağlandı. Veriler bu depoyla eşitleniyor.';
+  return true;
+}
+let scanStream = null, scanOn = false;
+function stopScan() { scanOn = false; if (scanStream) { scanStream.getTracks().forEach(t => t.stop()); scanStream = null; } }
+dlg.addEventListener('close', stopScan);
+$('#g-scan').onclick = async () => {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { toast('Bu tarayıcı kamerayı açamıyor'); return; }
+  ask(`<h2>QR ile bağlan</h2><div class="qrbox"><video id="scan-v" playsinline muted></video><p class="small" id="scan-t">Kamera açılıyor…</p></div><div class="row"><button value="no" class="ghost" formnovalidate>Vazgeç</button></div>`);
+  const v = $('#scan-v'), t = $('#scan-t');
+  try {
+    const libs = 'BarcodeDetector' in window ? Promise.resolve() : loadJsQR();
+    scanStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+    await libs;
+  } catch (e) {
+    stopScan();
+    t.textContent = e && e.name === 'NotAllowedError' ? 'Kamera izni verilmedi. Ayarlardan bu uygulamaya kamera izni ver.' : 'Kamera açılamadı.';
+    return;
+  }
+  if (!dlg.open) { stopScan(); return; }
+  v.srcObject = scanStream; await v.play().catch(() => {});
+  t.textContent = 'Bilgisayardaki QR kodunu çerçeveye getir.';
+  scanOn = true;
+  const det = 'BarcodeDetector' in window ? new BarcodeDetector({ formats: ['qr_code'] }) : null;
+  const cv = document.createElement('canvas'), cx = cv.getContext('2d', { willReadFrequently: true });
+  const loop = async () => {
+    if (!scanOn) return;
+    let text = null;
+    try {
+      if (v.readyState >= 2) {
+        if (det) { const r = await det.detect(v); text = r[0] && r[0].rawValue; }
+        else { const w = v.videoWidth, hh = v.videoHeight, k = Math.min(1, 640 / Math.max(w, hh)); cv.width = w * k; cv.height = hh * k; cx.drawImage(v, 0, 0, cv.width, cv.height); const r = jsQR(cx.getImageData(0, 0, cv.width, cv.height).data, cv.width, cv.height); text = r && r.data; }
+      }
+    } catch (e) {}
+    const pair = text && pairPayload(text);
+    if (text && !pair) t.textContent = 'Bu, Çalışma masası bağlantı kodu değil.';
+    if (pair) { buzz(); stopScan(); dlg.close(); go('yedek'); await connectWith(pair, $('#g-msg')); return; }
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+};
+// Android'de telefonun kamerasıyla okutulan bağlantı uygulamayı #baglan=... ile açar.
+{
+  const pair = pairPayload(location.hash);
+  if (pair) {
+    history.replaceState(null, '', location.pathname + '#yedek');
+    setTimeout(() => { go('yedek'); connectWith(pair, $('#g-msg')); }, 0);
+  }
+}
 $('#y-file').onchange = e => {
   const f = e.target.files && e.target.files[0]; if (!f) return;
   f.text().then(t => { $('#y-in').value = t; $('#y-msg').textContent = ''; });
