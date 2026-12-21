@@ -814,18 +814,28 @@ function editCourse(c) {
 function parseBulk(txt) {
   const out = [];
   for (const line of String(txt).split(/\r?\n/)) {
-    const i = line.indexOf('|'); if (i < 0) continue;
-    const f = line.slice(0, i).trim(), b = line.slice(i + 1).trim().replace(/\\n/g, '\n');
-    if (f && b) out.push({ f, b });
+    const p = line.split('|').map(s => s.trim()); if (p.length < 2) continue;
+    const f = p[0], b = p[1].replace(/\\n/g, '\n');
+    if (!f || !b) continue;
+    const r = { f, b };
+    const o = p[2] ? p[2].split(';').map(s => s.trim()).filter(Boolean) : [];
+    if (o.length >= 4) { r.k = o[0]; r.w = o.slice(1); }
+    const t = parseInt(p[3], 10); if (t > 0 && t < 100) r.t = t;
+    out.push(r);
   }
   return out;
 }
 function bulkAdd(c) {
-  ask(`<h2>Toplu kart ekle</h2><p class="small">Her satıra bir kart yaz: soru | cevap. Cevapta alt satır için \\n kullanabilirsin.</p><label>Kartlar<textarea name="t" required style="min-height:180px" placeholder="Ohm yasası | V = I · R"></textarea></label>${btns('Ekle')}`, f => {
+  ask(`<h2>Toplu kart ekle</h2><p class="small">Her satıra bir kart yaz: soru | cevap. Cevapta alt satır için \\n kullanabilirsin. Test şıkları için: soru | cevap | doğru şık ; yanlış ; yanlış ; yanlış | test no. Aynı soru zaten varsa kart güncellenir, ilerlemesi korunur.</p><label>Kartlar<textarea name="t" required style="min-height:180px" placeholder="Ohm yasası | V = I · R"></textarea></label>${btns('Ekle')}`, f => {
     const rows = parseBulk(f.elements.namedItem('t').value);
     if (!rows.length) { f.elements.namedItem('t').setCustomValidity('Satırlarda | işareti bulunamadı'); f.elements.namedItem('t').reportValidity(); f.elements.namedItem('t').oninput = () => f.elements.namedItem('t').setCustomValidity(''); return false; }
-    for (const r of rows) c.cards.push({ id: uid(), f: r.f, b: r.b, ease: 2.5, iv: 0, reps: 0, lapses: 0, due: 0 });
-    touch(c.id); render(); toast(rows.length + ' kart eklendi');
+    let added = 0, updated = 0;
+    for (const r of rows) {
+      const x = c.cards.find(k => k.f === r.f);
+      if (x) { x.b = r.b; if (r.w) { x.k = r.k; x.w = r.w; } if (r.t) x.t = r.t; updated++; }
+      else { c.cards.push(Object.assign({ id: uid(), ease: 2.5, iv: 0, reps: 0, lapses: 0, due: 0 }, r)); added++; }
+    }
+    touch(c.id); render(); toast([added ? added + ' kart eklendi' : '', updated ? updated + ' kart güncellendi' : ''].filter(Boolean).join(', '));
   });
 }
 
@@ -928,15 +938,20 @@ document.addEventListener('keydown', e => {
 /* Test */
 let quiz = null, quizCourse = null;
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-function makeQuiz(c, n) {
-  const pool = c.cards.filter(x => x.f && x.b);
-  const backs = [...new Set(pool.map(x => x.b))];
-  if (backs.length < 4) return null;
-  const qs = shuffle(pool).slice(0, Math.min(n, pool.length)).map(x => {
-    const wrong = shuffle(backs.filter(b => b !== x.b)).slice(0, 3);
-    return { id: x.id, f: x.f, ans: x.b, opts: shuffle([x.b, ...wrong]), pick: null };
+// Kartın kendi şıkları varsa (k: doğru şık, w: yanlışlar) onlar kullanılır; yoksa aynı testteki kartların cevaplarından seçilir.
+const quizAns = x => x.k || x.b;
+const testNos = c => [...new Set(c.cards.filter(x => x.t).map(x => x.t))].sort((a, b) => a - b);
+function makeQuiz(c, n, t) {
+  let pool = c.cards.filter(x => x.f && x.b && (!t || x.t === t));
+  const backs = [...new Set(pool.map(quizAns))];
+  if (pool.length < 1 || (backs.length < 4 && !pool.every(x => x.w && x.w.length >= 3))) return null;
+  pool = t ? pool : shuffle(pool).slice(0, Math.min(n, pool.length));
+  const qs = pool.map(x => {
+    const ans = quizAns(x);
+    const wrong = (x.w && x.w.length >= 3 ? shuffle(x.w) : shuffle(backs.filter(b => b !== ans))).filter(o => o !== ans).slice(0, 3);
+    return { id: x.id, f: x.f, ans, opts: shuffle([ans, ...wrong]), pick: null };
   });
-  return { c: c.id, qs, i: 0, score: 0 };
+  return { c: c.id, t: t || 0, qs: t ? shuffle(qs) : qs, i: 0, score: 0 };
 }
 function rQuiz() {
   const cs = live();
@@ -947,29 +962,35 @@ function rQuiz() {
     <div class="box mt" style="display:grid;gap:12px">
       <label>Ders<select id="q-c">${cs.map(c => `<option value="${esc(c.id)}" ${c.id === quizCourse ? 'selected' : ''}>${esc(c.name)} (${c.cards.length} kart)</option>`).join('')}</select></label>
       <label>Soru sayısı<select id="q-n">${[5, 10, 20, 50].map(n => `<option ${n === 10 ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
-      <div class="row"><button class="pri" id="q-go" ${cs.length ? '' : 'disabled'}>Teste başla</button></div>
+      <div class="row"><button class="pri" id="q-go" ${cs.length ? '' : 'disabled'}>Karışık teste başla</button></div>
       <p class="small" id="q-msg"></p>
     </div>
-    <section><h3>Son testler</h3><div class="list">${S.log.quizzes.slice(-6).reverse().map(q => { const c = course(q.c); return `<div class="item"><div><div class="t">${esc(c ? c.name : 'Silinmiş ders')}</div><div class="s">${fmtDate(q.d)}</div></div><span class="tag ${q.score / q.total >= .7 ? 'hi' : ''}">${q.score}/${q.total}</span></div>`; }).join('') || '<div class="empty">Henüz test çözmedin.</div>'}</div></section>`;
+    ${(() => { const c = course(quizCourse); const ts = c ? testNos(c) : []; if (!ts.length) return ''; return `<section><h3>Hazır testler · ${esc(c.name)}</h3><div class="list">${ts.map(t => { const n = c.cards.filter(x => x.t === t).length; const done = S.log.quizzes.filter(q => q.c === c.id && q.t === t); const best = done.length ? Math.max(...done.map(q => q.score)) : null; return `<button class="item" style="text-align:start;border:0;width:100%" data-qt="${t}"><div><div class="t">Test ${t}</div><div class="s">${n} soru${best != null ? ' · en iyi ' + best + '/' + n : ' · çözülmedi'}</div></div><span class="tag ${best != null && best / n >= .7 ? 'hi' : ''}">Başla</span></button>`; }).join('')}</div></section>`; })()}
+    <section><h3>Son testler</h3><div class="list">${S.log.quizzes.slice(-6).reverse().map(q => { const c = course(q.c); return `<div class="item"><div><div class="t">${esc(c ? c.name : 'Silinmiş ders')}${q.t ? ' · Test ' + q.t : ''}</div><div class="s">${fmtDate(q.d)}</div></div><span class="tag ${q.score / q.total >= .7 ? 'hi' : ''}">${q.score}/${q.total}</span></div>`; }).join('') || '<div class="empty">Henüz test çözmedin.</div>'}</div></section>`;
     if ($('#q-go')) $('#q-go').onclick = () => {
       quizCourse = $('#q-c').value;
       const c = course(quizCourse); const qz = c && makeQuiz(c, +$('#q-n').value);
       if (!qz) { $('#q-msg').textContent = 'Test için bu derste cevabı farklı en az 4 kart olmalı.'; return; }
       quiz = qz; render(); window.scrollTo(0, 0);
     };
+    if ($('#q-c')) $('#q-c').onchange = () => { quizCourse = $('#q-c').value; rQuiz(); };
+    el.querySelectorAll('[data-qt]').forEach(b => b.onclick = () => {
+      const c = course(quizCourse); const qz = c && makeQuiz(c, 0, +b.dataset.qt);
+      if (qz) { quiz = qz; render(); window.scrollTo(0, 0); }
+    });
     return;
   }
   const c = course(quiz.c);
   if (quiz.i >= quiz.qs.length) {
     const wrong = quiz.qs.filter(q => q.pick !== q.ans);
-    el.innerHTML = `<div class="hero"><p class="small">${esc(c ? c.name : '')}</p><div class="big">${quiz.score}/${quiz.qs.length}</div><h2>${quiz.score === quiz.qs.length ? 'Hepsi doğru.' : wrong.length + ' yanlış tekrar listesine eklendi.'}</h2><div class="row"><button class="pri" data-q="again">Yeni test</button><button data-q="study" ${wrong.length ? '' : 'disabled'}>Yanlışları çalış</button></div></div>
+    el.innerHTML = `<div class="hero"><p class="small">${esc(c ? c.name : '')}${quiz.t ? ' · Test ' + quiz.t : ''}</p><div class="big">${quiz.score}/${quiz.qs.length}</div><h2>${quiz.score === quiz.qs.length ? 'Hepsi doğru.' : wrong.length + ' yanlış tekrar listesine eklendi.'}</h2><div class="row">${quiz.t ? '<button class="pri" data-q="retry">Bu testi tekrar çöz</button><button data-q="again">Testlere dön</button>' : '<button class="pri" data-q="again">Yeni test</button>'}<button data-q="study" ${wrong.length ? '' : 'disabled'}>Yanlışları çalış</button></div></div>
     ${wrong.length ? `<section><h3>Yanlışların</h3><div class="list">${wrong.map(q => `<div class="item"><div><div class="t">${esc(q.f)}</div><div class="s">Doğrusu: ${esc(q.ans).replace(/\n/g, ' · ')}</div></div></div>`).join('')}</div></section>` : ''}`;
     return;
   }
   const q = quiz.qs[quiz.i];
   el.innerHTML = `<div class="fullbar"><button class="x" data-q="quit" aria-label="Testi bırak">✕</button><div><div class="row"><b>Soru ${quiz.i + 1} / ${quiz.qs.length}</b><span class="sp"></span><span class="tag hi">${quiz.score} doğru</span></div>
   <div class="bar mt"><i style="width:${(quiz.i / quiz.qs.length * 100).toFixed(1)}%"></i></div></div><span></span></div>
-  <div class="flash static mt" style="min-height:180px;margin-top:14px"><span class="meta">${esc(c ? c.name : '')}</span><div>${esc(q.f)}</div></div>
+  <div class="flash static mt" style="min-height:180px;margin-top:14px"><span class="meta">${esc(c ? c.name : '')}${quiz.t ? ' · Test ' + quiz.t : ''}</span><div>${esc(q.f)}</div></div>
   <div class="opts" style="margin-top:18px">${q.opts.map((o, i) => `<button data-o="${i}" class="${q.pick == null ? '' : o === q.ans ? 'ok' : o === q.pick ? 'no' : ''}" ${q.pick == null ? '' : 'disabled'}><span class="ot">${esc(o)}</span></button>`).join('')}</div>
   ${q.pick == null ? '' : `<div class="dock"><div><button class="pri" data-q="next">${quiz.i + 1 < quiz.qs.length ? 'Sonraki soru' : 'Sonucu gör'}</button></div></div>`}`;
 }
@@ -985,9 +1006,10 @@ $('#v-test').addEventListener('click', e => {
       if (x) { x.due = Date.now(); touch(c.id); }
     }
     rQuiz();
-  } else if (b.dataset.q === 'next') { quiz.i++; if (quiz.i >= quiz.qs.length) { S.log.quizzes.push({ d: Date.now(), c: quiz.c, score: quiz.score, total: quiz.qs.length }); touch('log'); } render(); window.scrollTo(0, 0); }
+  } else if (b.dataset.q === 'next') { quiz.i++; if (quiz.i >= quiz.qs.length) { S.log.quizzes.push(Object.assign({ d: Date.now(), c: quiz.c, score: quiz.score, total: quiz.qs.length }, quiz.t ? { t: quiz.t } : {})); touch('log'); } render(); window.scrollTo(0, 0); }
   else if (b.dataset.q === 'quit') { quiz = null; render(); }
   else if (b.dataset.q === 'again') { quiz = null; rQuiz(); }
+  else if (b.dataset.q === 'retry') { const c = course(quiz.c), t = quiz.t; quiz = c && makeQuiz(c, 0, t); render(); window.scrollTo(0, 0); }
   else if (b.dataset.q === 'study') { const cid = quiz.c; quiz = null; startStudy(cid); }
 });
 
