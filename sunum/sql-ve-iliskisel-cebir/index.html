@@ -142,8 +142,8 @@ html[data-theme=light] .sq{--ra:#d99a12;--ex:#7d8aa5}
 .part>.sq-wrap>header{margin-bottom:24px}
 .chip{display:inline-block;background:var(--c);color:var(--ink);border-radius:999px;padding:3px 11px;font-size:14px;font-weight:600;margin-bottom:12px}
 [data-c=fn] .chip{color:#fff}
-.rail{border-left:10px solid var(--c);padding-left:clamp(18px,3vw,34px);margin-left:10px;display:grid;gap:40px}
-.stn{position:relative}
+.rail{border-left:10px solid var(--c);padding-left:clamp(18px,3vw,34px);margin-left:10px;display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
+.stn{position:relative;min-width:0}
 .stn>h3::before{content:"";position:absolute;left:calc(-1*clamp(18px,3vw,34px) - 25px);top:-1px;width:30px;height:30px;border-radius:50%;background:var(--bg);border:6px solid var(--c);box-sizing:border-box}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px 28px;align-items:start}
 .trap{background:var(--badbg);border-radius:12px;padding:12px 16px;margin:10px 0;max-width:70ch}
@@ -172,18 +172,14 @@ html[data-theme=light] .sq{--ra:#d99a12;--ex:#7d8aa5}
 
 /* ilişkisel cebir */
 .ra{display:flex;flex-wrap:wrap;gap:14px 18px;align-items:center;margin:10px 0}
-.ra figure{margin:0}
+.ra figure{margin:0;max-width:100%;overflow-x:auto}
 .ra figcaption{font-size:13px;color:var(--muted);margin-bottom:4px;font-weight:600}
 .ra .op{font-size:28px;font-weight:800;color:var(--c)}
 .f{font-family:"Cambria Math","STIX Two Math",Cambria,serif;font-size:19px;background:var(--bg2);display:inline-block;padding:6px 12px;border-radius:10px;margin:4px 0 6px;max-width:100%;overflow-x:auto;white-space:nowrap}
 .f sub{font-size:.68em}
 
-/* deneme alanı */
-.pg{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 .sq textarea{width:100%;font:15px/1.5 var(--mono);border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card);color:var(--fg);resize:vertical;min-height:96px}
 .sq textarea:focus{outline:none;border-color:var(--o2)}
-.tabs{display:flex;flex-wrap:wrap;gap:6px}
-.tabs button{font-family:var(--mono);font-size:13px;min-height:36px}
 
 /* uygulamalar */
 .task{border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:8px;background:var(--bg2)}
@@ -221,6 +217,40 @@ html[data-theme=light] .sq{--ra:#d99a12;--ex:#7d8aa5}
 .cheat td{white-space:normal}
 .cheat td:first-child{width:46%}
 .faq-wrap .faq{margin-top:12px}
+
+/* ---- SQL terminali: iki temada da koyu ---- */
+.term{--tbg:#070d1b;--tbar:#0d1628;--tfg:#e6ebf5;--tmut:#8d9ab5;--tline:#1d2a45;--mono:ui-monospace,"Cascadia Code",Consolas,monospace;position:fixed;z-index:30;background:var(--tbg);color:var(--tfg);display:flex;flex-direction:column;font:14px/1.5 var(--mono)}
+.term[hidden],.term-fab[hidden]{display:none}
+@media(min-width:1100px){.term{top:0;right:0;bottom:0;width:420px;border-left:1px solid var(--tline)}body.term-on{padding-right:420px}}
+@media(max-width:1099px){.term{left:0;right:0;bottom:0;height:min(75vh,640px);border-top:1px solid var(--tline);border-radius:18px 18px 0 0;box-shadow:0 -24px 60px -12px rgba(0,0,0,.55)}}
+.term-head{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--tbar);border-bottom:1px solid var(--tline);font-family:var(--body)}
+.term-head i{width:11px;height:11px;border-radius:50%;flex:none}
+.term-head b{font-weight:600;font-size:14px;margin-left:6px}
+.term-head span{flex:1;color:var(--tmut);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.term button{font:600 14px var(--body);border:1px solid var(--tline);background:none;color:var(--tfg);border-radius:10px;min-height:36px;padding:4px 12px;cursor:pointer}
+.term button:hover{border-color:var(--tmut)}
+.term-head button{width:36px;padding:0;font-size:20px;line-height:1}
+.term-log{flex:1;overflow:auto;padding:12px 14px;display:grid;align-content:start;gap:14px;overscroll-behavior:contain}
+.term-log pre.cmd{margin:0 0 6px;white-space:pre-wrap;color:var(--tfg);font:inherit}
+.term-log pre.cmd::before{content:"sql> ";color:#FF8A3D}
+.term-log .msg{color:var(--tmut);font-size:13px;margin:0 0 6px}
+.term-log .msg b{color:var(--tfg)}
+.term-log .sq-err{color:#ff7a59;font-weight:600;font-size:13px;margin:0}
+.term-log .scroll{overflow-x:auto}
+.term-log table{border-collapse:collapse;font-size:12.5px}
+.term-log th,.term-log td{border:1px solid var(--tline);padding:3px 8px;white-space:nowrap;text-align:left}
+.term-log th{background:var(--tbar);color:#FFC857;font-weight:600}
+.term-log td.null{color:var(--tmut);font-style:italic}
+.term-log .chips{display:flex;flex-wrap:wrap;gap:6px}
+.term-log .chips button{font:13px var(--mono);min-height:34px}
+.term .sq-k{color:#8fb0ff;font-weight:600}.term .sq-s{color:#ffab7a}.term .sq-n{color:#ffd27a}
+.term-in{display:flex;gap:8px;align-items:flex-end;padding:10px 12px;border-top:1px solid var(--tline);background:var(--tbar)}
+.term-in label{color:#FF8A3D;padding-bottom:7px;flex:none}
+.term-in textarea{flex:1;min-width:0;background:transparent;border:0;color:var(--tfg);font:16px/1.5 var(--mono);resize:none;padding:4px 0;outline:none;max-height:160px}
+.term-in button{background:linear-gradient(135deg,#FF8A3D,#F36F21);color:#1a0d03;border:0}
+.term :focus-visible{outline:2px solid #FFC857;outline-offset:2px}
+.term-fab{position:fixed;right:16px;bottom:16px;z-index:29;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 18px;border-radius:999px;border:1px solid #1d2a45;background:#070d1b;color:#e6ebf5;font:600 15px var(--body);cursor:pointer;box-shadow:0 12px 30px -8px rgba(0,0,0,.5)}
+.term-fab span{font-family:ui-monospace,Consolas,monospace;color:#FF8A3D}
   </style>
 </head>
 <body>
@@ -278,7 +308,7 @@ html[data-theme=light] .sq{--ra:#d99a12;--ex:#7d8aa5}
       <a class="st" href="#alias"><span>AS</span><i>takma ad</i></a>
     </div></div>
     <div class="sq-ln" data-c="ex"><b>Sınav</b><div class="track">
-      <a class="st" href="#lab"><span>Deneme alanı</span><i>serbest SQL</i></a>
+      <a class="st" href="#terminal"><span>Terminal</span><i>serbest SQL</i></a>
       <a class="st" href="#tasks"><span>Uygulamalar</span><i>otomatik kontrol</i></a>
       <a class="st" href="#quiz"><span>Quiz</span><i>36 soru</i></a>
       <a class="st" href="#cheat"><span>Ezber kartı</span><i>son tekrar</i></a>
@@ -290,7 +320,7 @@ html[data-theme=light] .sq{--ra:#d99a12;--ex:#7d8aa5}
   <a href="#p-ra" data-c="ra"><span></span>İlişkisel cebir</a>
   <a href="#p-sql" data-c="sql"><span></span>SQL temelleri</a>
   <a href="#p-fn" data-c="fn"><span></span>Fonksiyonlar</a>
-  <a href="#lab" data-c="ex"><span></span>Deneme alanı</a>
+  <a href="#terminal" data-c="ex"><span></span>Terminal</a>
   <a href="#tasks" data-c="ex"><span></span>Uygulamalar</a>
   <a href="#quiz" data-c="ex"><span></span>Quiz</a>
   <a href="#cheat" data-c="ex"><span></span>Ezber kartı</a>
@@ -557,21 +587,7 @@ AND c.CustomerID = o.CustomerID;</pre>
 
 </div></div></section>
 
-<!-- ============ DENEME ALANI ============ -->
-<section class="band part" id="lab" data-c="ex">
-<div class="sq-wrap">
-<header><span class="chip">Deneme alanı</span><h2>Serbest SQL yaz, çalıştır</h2>
-<p>Değişiklikler (INSERT, UPDATE, DELETE) burada kalıcıdır, ta ki "Tabloları sıfırla"ya basana kadar. Çalıştırmak için Ctrl+Enter.</p></header>
-<div class="pg">
-<div class="tabs" id="tabs"></div>
-<textarea id="pg-sql" spellcheck="false" aria-label="SQL sorgusu">SELECT CustomerName, City, Country
-FROM Customers
-WHERE Country IN ('Germany', 'Mexico')
-ORDER BY Country, CustomerName;</textarea>
-<div class="qtools"><button class="go" id="pg-run">Çalıştır</button><button id="pg-reset">Tabloları sıfırla</button></div>
-<div class="sq-out" id="pg-out"></div>
-</div>
-</div></section>
+
 
 <!-- ============ UYGULAMALAR ============ -->
 <section class="band part" id="tasks" data-c="ex">
@@ -656,6 +672,13 @@ ORDER BY Country, CustomerName;</textarea>
 </div>
 </section>
 </main>
+
+<aside class="term" id="term" aria-label="SQL terminali" hidden>
+  <div class="term-head"><i style="background:#F36F21"></i><i style="background:#FF8A3D"></i><i style="background:#FFD95A"></i><b>SQL terminali</b><span>help · .tables · .reset</span><button type="button" id="term-close" aria-label="Terminali kapat">×</button></div>
+  <div class="term-log" id="term-log" aria-live="polite"></div>
+  <div class="term-in"><label for="term-input">sql&gt;</label><textarea id="term-input" rows="1" spellcheck="false" autocomplete="off" placeholder="SELECT * FROM loan;"></textarea><button type="button" id="term-run">Çalıştır</button></div>
+</aside>
+<button class="term-fab" id="term-open" type="button" hidden><span>&gt;_</span>Terminal</button>
 
 <footer class="foot">
   <div class="wrap foot-grid">
@@ -853,7 +876,7 @@ document.querySelectorAll('pre.sql').forEach(pre=>{
   const c=document.createElement('button');c.textContent='Kopyala';c.onclick=()=>copy(src,c);bar.appendChild(c);
   const out=document.createElement('div');out.className='sq-out';
   if(!pre.classList.contains('static')){
-    const t=document.createElement('button');t.textContent='Deneme alanına al';t.onclick=()=>{$('pg-sql').value=src;save();location.hash='lab';};bar.appendChild(t);
+    const t=document.createElement('button');t.textContent='Terminalde çalıştır';t.onclick=()=>termRun(src,true);bar.appendChild(t);
     const r=document.createElement('button');r.className='go';r.textContent='Çalıştır';
     r.onclick=()=>{if(out.innerHTML&&r.dataset.on){out.innerHTML='';r.textContent='Çalıştır';delete r.dataset.on;return}
       out.innerHTML=hasSQL?resultHTML(newDB(),src,pre.dataset.after):'<p class="sq-err">SQL motoru yüklenemedi; internet bağlantısını kontrol edip sayfayı yenile.</p>';r.textContent='Sonucu gizle';r.dataset.on=1};
@@ -908,18 +931,58 @@ const uniq=a=>[...new Set(a)];
 const KEY='sql-calisma-v2';
 let state={answers:{},code:{},pg:null};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)state=Object.assign(state,s)}catch(e){}
-function save(){state.pg=$('pg-sql').value;try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
 function restore(d){if(d&&d.answers){state=Object.assign(state,d);}}
 
 /* ---------- playground ---------- */
-let pgdb=hasSQL?newDB():null;
-$('tabs').innerHTML=Object.keys(DATA).map(t=>'<button data-t="'+t+'">'+t+'</button>').join('');
-$('tabs').onclick=e=>{const t=e.target.dataset.t;if(!t)return;$('pg-sql').value='SELECT * FROM '+t+';';runPG()};
-function runPG(){save();$('pg-out').innerHTML=hasSQL?resultHTML(pgdb,$('pg-sql').value):'<p class="sq-err">SQL motoru yüklenemedi; sayfayı yenile.</p>'}
-$('pg-run').onclick=runPG;
-$('pg-reset').onclick=()=>{if(hasSQL)pgdb=newDB();$('pg-out').innerHTML='<p class="msg">Tablolar ilk hâline döndü.</p>'};
-$('pg-sql').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();runPG()}});
-$('pg-sql').addEventListener('input',save);
+/* ---------- terminal ---------- */
+const T={el:$('term'),log:$('term-log'),inp:$('term-input'),fab:$('term-open')};
+const desk=matchMedia('(min-width:1100px)');
+const TABLES=Object.keys(DATA);
+let termDB=hasSQL?newDB():null,hist=[],hi=0;
+try{hist=JSON.parse(localStorage.getItem('sc-term-hist')||'[]')}catch(e){}
+hi=hist.length;
+function termShow(open,focus){
+  T.el.hidden=!open;T.fab.hidden=open;document.body.classList.toggle('term-on',open);
+  try{localStorage.setItem('sc-term',open?'1':'0')}catch(e){}
+  if(open&&focus)T.inp.focus({preventScroll:true});
+}
+function tPrint(html){const d=document.createElement('div');d.innerHTML=html;T.log.appendChild(d);T.log.scrollTop=T.log.scrollHeight}
+const chips=()=>'<div class="chips">'+TABLES.map(t=>'<button type="button" data-q="SELECT * FROM '+t+';">'+t+'</button>').join('')+'</div>';
+const fit=()=>{T.inp.style.height='auto';T.inp.style.height=Math.min(T.inp.scrollHeight,160)+'px'};
+function termRun(sql,open){
+  sql=String(sql||'').trim();if(!sql)return;
+  if(open)termShow(true,false);
+  if(hist[hist.length-1]!==sql){hist.push(sql);hist=hist.slice(-50);try{localStorage.setItem('sc-term-hist',JSON.stringify(hist))}catch(e){}}
+  hi=hist.length;
+  const cmd=sql.replace(/;\s*$/,'').trim();
+  if(cmd==='.clear'||cmd==='clear'){T.log.innerHTML='';return}
+  let out;
+  if(cmd==='help'||cmd==='.help')out='<p class="msg"><b>.tables</b> tabloları listeler<br><b>.schema Tablo</b> sütunları gösterir<br><b>.reset</b> verileri ilk hâline döndürür<br><b>.clear</b> ekranı temizler<br>Enter çalıştırır, Shift+Enter yeni satır, ↑ ↓ önceki komutlar.</p>';
+  else if(cmd==='.tables')out=chips();
+  else if(/^\.schema\b/i.test(cmd)){const n=cmd.split(/\s+/)[1]||'';const t=TABLES.find(x=>x.toLowerCase()===n.toLowerCase());
+    out=t?'<p class="msg">'+t+' · '+DATA[t].rows.length+' satır</p>'+tableHTML(['sütun','örnek değer'],DATA[t].cols.map((c,i)=>[c,DATA[t].rows[0][i]])):'<p class="sq-err">Tablo adı yaz, örneğin: .schema Customers</p>'}
+  else if(cmd==='.reset'){if(hasSQL)termDB=newDB();out='<p class="msg">Tablolar ilk hâline döndü.</p>'}
+  else out=hasSQL?resultHTML(termDB,sql):'<p class="sq-err">SQL motoru yüklenemedi; internet bağlantısını kontrol edip sayfayı yenile.</p>';
+  tPrint('<pre class="cmd">'+hl(sql)+'</pre>'+out);
+}
+function termSubmit(){const v=T.inp.value;T.inp.value='';fit();termRun(v);T.inp.focus({preventScroll:true})}
+T.inp.addEventListener('input',fit);
+T.inp.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();termSubmit()}
+  else if(e.key==='ArrowUp'&&hist.length&&!T.inp.value.slice(0,T.inp.selectionStart).includes('\n')){e.preventDefault();hi=Math.max(0,hi-1);T.inp.value=hist[hi];fit()}
+  else if(e.key==='ArrowDown'&&!T.inp.value.slice(T.inp.selectionEnd).includes('\n')){e.preventDefault();hi=Math.min(hist.length,hi+1);T.inp.value=hist[hi]||'';fit()}
+  else if(e.key==='Escape'&&!desk.matches)termShow(false);
+});
+$('term-run').onclick=termSubmit;
+$('term-close').onclick=()=>termShow(false);
+T.fab.onclick=()=>termShow(true,true);
+T.log.addEventListener('click',e=>{const q=e.target.closest('button[data-q]');if(q)termRun(q.dataset.q)});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href="#terminal"]');if(a){e.preventDefault();termShow(true,true)}});
+{let st=null;try{st=localStorage.getItem('sc-term')}catch(e){}termShow(desk.matches&&st!=='0',false)}
+tPrint('<p class="msg">Örnek veritabanı yüklü. INSERT, UPDATE ve DELETE burada kalıcıdır, <b>.reset</b> ile geri alınır. Komutlar için <b>help</b> yaz ya da bir tabloya tıkla:</p>'+chips());
+if(hasSQL){const q0='SELECT * FROM loan WHERE amount > 1200;';tPrint('<pre class="cmd">'+hl(q0)+'</pre>'+resultHTML(termDB,q0))}
+else tPrint('<p class="sq-err">SQL motoru yüklenemedi; internet bağlantısını kontrol edip sayfayı yenile.</p>');
 
 /* ---------- tasks ---------- */
 const TASKS=[
@@ -1059,12 +1122,10 @@ $('q-all').onclick=()=>{onlyWrong=false;renderQuiz()};
 $('q-reset').onclick=()=>{state.answers={};onlyWrong=false;save();renderQuiz()};
 
 function renderAll(){
-  if(state.pg)$('pg-sql').value=state.pg;
   for(const t of TASKS){const s=state.code[t.id];if(s&&s.sql)$('ta-'+t.id).value=s.sql}
   renderQuiz();
 }
 renderAll();
-if(hasSQL)runPG();else $('pg-out').innerHTML='<p class="sq-err">SQL motoru yüklenemedi; internet bağlantısını kontrol edip sayfayı yenile.</p>';
 }
 </script>
 </body>
