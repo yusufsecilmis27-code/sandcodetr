@@ -74,33 +74,31 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Onest:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="/css/style.css?v=20261218a">
   <style>
-/* ---- Python terminali: kayıtlı çıktıları oynatır (görünüm SQL sunumuyla aynı) ---- */
-.term{--tbg:#070d1b;--tbar:#0d1628;--tfg:#e6ebf5;--tmut:#8d9ab5;--tline:#1d2a45;--mono:ui-monospace,"Cascadia Code",Consolas,monospace;position:fixed;z-index:30;background:var(--tbg);color:var(--tfg);display:flex;flex-direction:column;font:14px/1.6 var(--mono)}
-.term[hidden],.term-fab[hidden]{display:none}
-@media(min-width:1100px){.term{top:0;right:0;bottom:0;width:420px;border-left:1px solid var(--tline)}body.term-on{padding-right:420px}}
-@media(max-width:1099px){.term{left:0;right:0;bottom:0;height:min(65vh,560px);border-top:1px solid var(--tline);border-radius:18px 18px 0 0;overflow:hidden;box-shadow:0 -24px 60px -12px rgba(0,0,0,.55)}}
-.term-head{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--tbar);border-bottom:1px solid var(--tline);font-family:var(--body)}
-.term-head i{width:11px;height:11px;border-radius:50%;flex:none}
-.term-head b{font-weight:600;font-size:14px;margin-left:6px}
-.term-head span{flex:1;color:var(--tmut);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.term button{font:600 14px var(--body);border:1px solid var(--tline);background:none;color:var(--tfg);border-radius:10px;min-height:36px;padding:4px 12px;cursor:pointer}
-.term button:hover{border-color:var(--tmut)}
-.term-head #term-close{width:36px;padding:0;font-size:20px;line-height:1}
-.term-ex{display:flex;flex-wrap:wrap;gap:6px;padding:12px;border-bottom:1px solid var(--tline)}
-.term .term-ex button[aria-pressed=true]{background:linear-gradient(135deg,#FF8A3D,#F36F21);color:#1a0d03;border-color:transparent}
-.term-log{flex:1;overflow:auto;padding:12px 14px;overscroll-behavior:contain}
-.term-log p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
-.term-log .cmd{margin-top:16px}
-.term-log .cmd:first-child{margin-top:0}
-.term-log .cmd::before{content:"$ ";color:#FF8A3D}
-.term-log .bad{color:#ff7a59;font-weight:600}
-.term-log .msg{color:var(--tmut);font-size:13px}
-.term-note{margin:0;padding:10px 14px;border-top:1px solid var(--tline);background:var(--tbar);color:var(--tmut);font:13px/1.5 var(--body)}
-.term :focus-visible{outline:2px solid #FFC857;outline-offset:2px}
-.term-fab{position:fixed;right:16px;bottom:16px;z-index:29;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 18px;border-radius:999px;border:1px solid #1d2a45;background:#070d1b;color:#e6ebf5;font:600 15px var(--body);cursor:pointer;box-shadow:0 12px 30px -8px rgba(0,0,0,.5)}
-.term-fab span{font-family:ui-monospace,Consolas,monospace;color:#FF8A3D}
-.run-bar{margin:-10px 0 22px}
-.run-bar .btn{padding:10px 18px;font-size:15px}
+/* ---- Kod altı terminal ---- */
+.tw{--tline:#22304e;--tmut:#93a0ba;margin:-10px 0 26px;border:1px solid var(--tline);border-radius:14px;overflow:hidden;background:#050a15;box-shadow:0 18px 40px -22px rgba(0,0,0,.8)}
+.tw-bar{display:flex;align-items:center;gap:7px;min-height:52px;padding:7px 8px 7px 16px;background:#0f1930;border-bottom:1px solid var(--tline)}
+.tw-bar i{width:11px;height:11px;border-radius:50%;flex:none;background:#F36F21}
+.tw-bar i:nth-child(2){background:#FF8A3D}.tw-bar i:nth-child(3){background:#FFD95A}
+.tw-ad{flex:1;min-width:0;margin-left:8px;color:#c9d3e6;font:600 14px var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tw-btn{flex:none;min-height:38px;min-width:104px;padding:6px 16px;border:0;border-radius:9px;background:linear-gradient(135deg,#FF8A3D,#F36F21);color:#1a0d03;font:600 14px var(--body);cursor:pointer}
+.tw-btn.dur{background:#2a3757;color:#e6ebf5}
+.tw-btn:focus-visible,.kilavuz button:focus-visible{outline:2px solid #FFD95A;outline-offset:2px}
+.tw-ekran{margin:0;padding:16px 18px;overflow-x:auto;color:#e6ebf5;font:14px/1.6 ui-monospace,"Cascadia Code",Consolas,monospace;font-variant-ligatures:none}
+.art .tw-ekran code{display:block;background:none;border:0;padding:0;font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
+.tw-ekran .ps{color:#6fd39a}.tw-ekran .bad{color:#ff8a70;font-weight:600}
+.tw-ekran .im{display:inline-block;width:.6em;height:1.15em;vertical-align:text-bottom;background:#e6ebf5;animation:im 1.1s steps(1) infinite}
+@keyframes im{50%{opacity:0}}
+.art .tw-alt{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;margin:0;padding:8px 18px;border-top:1px solid var(--tline);color:var(--tmut);font-size:13px;line-height:1.5;opacity:1}
+/* ---- Açılış kılavuzu ---- */
+.kilavuz{width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 32px);margin:auto;padding:30px;overflow:auto;border:1px solid var(--line);border-radius:20px;background:#0f1930;color:var(--fg);box-shadow:0 40px 90px -20px rgba(0,0,0,.8)}
+.kilavuz::backdrop{background:rgba(3,7,16,.78)}
+html:has(.kilavuz[open]){overflow:hidden}
+.kilavuz h2{font-size:28px;margin:0 0 18px}
+.kilavuz ol{margin:0 0 24px;padding-left:24px;display:grid;gap:12px;font-size:16px;line-height:1.55}
+.kilavuz li::marker{color:var(--o2);font-weight:700}
+#kilavuz-ac[hidden]{display:none}
+.kilavuz .btn{width:100%;justify-content:center}
+@media(prefers-reduced-motion:reduce){.tw-ekran .im{animation:none}}
 /* ---- PDF ile aynı kod kartları ---- */
 .art .kod-ad{margin:22px 0 8px;font-size:14px;font-weight:600;color:var(--muted);opacity:1}
 .kod-ad+pre.code{margin-top:0}
@@ -114,7 +112,6 @@ pre.num .ln::before{counter-increment:satir;content:counter(satir);display:inlin
 pre.num .ln.iyi{background:rgba(74,190,120,.14);border-left-color:#4abe78}
 pre.num .ln.kotu{background:rgba(255,95,70,.15);border-left-color:#ff5f46}
 pre.num .w{color:#ff9d5c}pre.num .s{color:#9fd8a8}pre.num .n{color:#7fb0ff}pre.num .c{color:#8d9ab5}
-pre.out{background:#070d1b}
 .art .satirlar{list-style:none;padding:0;gap:0}
 .satirlar li{display:grid;grid-template-columns:64px 1fr;padding:8px 0;border-bottom:1px solid var(--line)}
 .satirlar b{color:var(--o2)}
@@ -153,7 +150,7 @@ pre.out{background:#070d1b}
     <p class="eyebrow">Sunum · Python</p>
     <h1>İş Parçacıkları (Threads) ve <span class="hl">Senkronizasyon</span></h1>
     <p class="lead">Sıfırdan, basit anlatım: thread nedir, yarış koşulu nasıl oluşur ve mutex, semafor, koşul değişkeni, olay, bariyer ile nasıl çözülür.</p>
-    <p class="art-actions"><a class="btn" href="/sunum/thread-ve-senkronizasyon/thread-basit-anlatim.pdf" target="_blank" rel="noopener">Basit anlatım (PDF)</a> <a class="btn btn-ghost" href="/sunum/thread-ve-senkronizasyon/thread-ayrintili-anlatim.pdf" target="_blank" rel="noopener">Ayrıntılı anlatım (PDF)</a></p>
+    <p class="art-actions"><a class="btn" href="/sunum/thread-ve-senkronizasyon/thread-basit-anlatim.pdf" target="_blank" rel="noopener">Basit anlatım (PDF)</a> <a class="btn btn-ghost" href="/sunum/thread-ve-senkronizasyon/thread-ayrintili-anlatim.pdf" target="_blank" rel="noopener">Ayrıntılı anlatım (PDF)</a> <button class="btn btn-ghost" type="button" id="kilavuz-ac" hidden>Nasıl kullanılır?</button></p>
   </header>
 
   <nav class="toc" aria-label="İçindekiler">
@@ -218,7 +215,7 @@ pre.out{background:#070d1b}
     <h2>2. İlk örnek: iki aşçı</h2>
     <p>Çorba 2 saniye, salata 1 saniye sürüyor. Her yemeği ayrı bir thread yapıyor.</p>
     <p class="kod-ad">Python: iki aşçı</p>
-<pre class="code num" data-run="asci"><code style="counter-reset:satir 0"><span class="ln"><span class="w">import</span> threading
+<pre class="code num"><code style="counter-reset:satir 0"><span class="ln"><span class="w">import</span> threading
 </span><span class="ln"><span class="w">import</span> time
 </span><span class="ln">
 </span><span class="ln"><span class="w">def</span> yemek_yap(yemek, sure):
@@ -236,6 +233,15 @@ pre.out{background:#070d1b}
 </span><span class="ln">asci2.join()
 </span><span class="ln">print(<span class="s">"Yemekler tamam"</span>)
 </span></code></pre>
+    <div class="tw" data-dosya="iki_asci.py" data-ms="2,2,1003,2002,2002">
+      <div class="tw-bar"><i></i><i></i><i></i><span class="tw-ad">Terminal · iki_asci.py</span></div>
+<pre class="tw-ekran"><code>Çorba başladı
+Salata başladı
+Salata hazır
+Çorba hazır
+Yemekler tamam</code></pre>
+      <p class="tw-alt"><span class="tw-durum">Ekran çıktısı</span><span>Gerçek Python çıktısının kaydı</span></p>
+    </div>
     <h3>Satır satır ne yapıyor?</h3>
     <ul class="satirlar">
       <li><b>4</b><span>Aşçının yapacağı iş: başla, bekle, bitir.</span></li>
@@ -243,12 +249,6 @@ pre.out{background:#070d1b}
       <li><b>12, 13</b><span>Aşçılar işe başlar.</span></li>
       <li><b>15, 16</b><span>İkisinin de bitmesi beklenir.</span></li>
     </ul>
-    <p class="kod-ad">Ekran çıktısı</p>
-<pre class="code out"><code>Çorba başladı
-Salata başladı
-Salata hazır
-Çorba hazır
-Yemekler tamam</code></pre>
     <p>Salata sonra başladığı hâlde önce bitti. Çünkü iki iş aynı anda ilerledi. Sırayla yapılsaydı 3 saniye sürecekti, böyle yaklaşık 2 saniye sürer.</p>
   </section>
 
@@ -273,7 +273,7 @@ Yemekler tamam</code></pre>
     <h2>4. Yarış koşulu simülasyonu</h2>
     <p>Şimdi Ali ile Ayşe'nin yaptığını koda dökelim. İki thread, ortak sayıyı 10.000'er kez artırıyor. Sonuç <b>20.000</b> olmalı.</p>
     <p class="kod-ad">Python: kilitsiz, hatalı</p>
-<pre class="code num" data-run="sayac1"><code style="counter-reset:satir 0"><span class="ln"><span class="w">import</span> threading
+<pre class="code num"><code style="counter-reset:satir 0"><span class="ln"><span class="w">import</span> threading
 </span><span class="ln"><span class="w">import</span> time
 </span><span class="ln">
 </span><span class="ln">sayac = <span class="n">0</span>
@@ -295,6 +295,12 @@ Yemekler tamam</code></pre>
 </span><span class="ln">print(<span class="s">"Beklenen: 20000"</span>)
 </span><span class="ln">print(<span class="s">"Çıkan:"</span>, sayac)
 </span></code></pre>
+    <div class="tw" data-dosya="sayac_kilitsiz.py" data-ms="16,16">
+      <div class="tw-bar"><i></i><i></i><i></i><span class="tw-ad">Terminal · sayac_kilitsiz.py</span></div>
+<pre class="tw-ekran"><code>Beklenen: 20000
+Çıkan: 10141</code></pre>
+      <p class="tw-alt"><span class="tw-durum">Ekran çıktısı</span><span>Gerçek Python çıktısının kaydı</span></p>
+    </div>
     <h3>Satır satır ne yapıyor?</h3>
     <ul class="satirlar">
       <li><b>4</b><span>Tahtadaki sayı. İki thread de bunu kullanır.</span></li>
@@ -302,9 +308,6 @@ Yemekler tamam</code></pre>
       <li><b>10</b><span>Sıra diğer thread'e geçebilir. Hatayı kolayca görmek için koyduk.</span></li>
       <li><b>11</b><span>Bir fazlasını yaz. Okunan sayı eskimiş olabilir!</span></li>
     </ul>
-    <p class="kod-ad">Ekran çıktısı</p>
-<pre class="code out"><code>Beklenen: 20000
-Çıkan: 10141</code></pre>
     <p>Sonuç 20.000 yerine <b>10141</b> çıktı. Yani <b>9859</b> artırma kayboldu. Program hata mesajı vermedi, sadece yanlış sonuç verdi. Sayı her çalıştırmada değişebilir.</p>
   </section>
 
@@ -312,7 +315,7 @@ Yemekler tamam</code></pre>
     <h2>5. Gerçek hayattan: banka hesabı</h2>
     <p>Ortak hesapta <b>1000 TL</b> var. Biri ATM'den, diğeri telefondan aynı anda <b>800 TL</b> çekiyor. İkinci kişinin "yetersiz bakiye" uyarısı alması gerekir.</p>
     <p class="kod-ad">Python: kilitsiz, hatalı</p>
-<pre class="code num" data-run="yaris"><code style="counter-reset:satir 0"><span class="ln"><span class="w">import</span> threading, time
+<pre class="code num"><code style="counter-reset:satir 0"><span class="ln"><span class="w">import</span> threading, time
 </span><span class="ln">
 </span><span class="ln">bakiye = <span class="n">1000</span>
 </span><span class="ln">
@@ -326,15 +329,18 @@ Yemekler tamam</code></pre>
 </span><span class="ln"><span class="w">for</span> isim <span class="w">in</span> [<span class="s">"Ahmet"</span>, <span class="s">"Eşi"</span>]:
 </span><span class="ln">    threading.Thread(target=para_cek, args=(isim, <span class="n">800</span>)).start()
 </span></code></pre>
+    <div class="tw" data-dosya="banka_kilitsiz.py" data-ms="102,102">
+      <div class="tw-bar"><i></i><i></i><i></i><span class="tw-ad">Terminal · banka_kilitsiz.py</span></div>
+<pre class="tw-ekran"><code>Eşi 800 TL çekti. Kalan: 200 TL
+Ahmet 800 TL çekti. Kalan: -600 TL</code></pre>
+      <p class="tw-alt"><span class="tw-durum">Ekran çıktısı</span><span>Gerçek Python çıktısının kaydı</span></p>
+    </div>
     <h3>Satır satır ne yapıyor?</h3>
     <ul class="satirlar">
       <li><b>7</b><span>Kontrol et: para yetiyor mu? İkisi de 1000 TL görür.</span></li>
       <li><b>8</b><span>Banka işlemi biraz sürer. Bu sırada diğer thread de kontrolü geçer.</span></li>
       <li><b>9</b><span>Parayı düş. İkisi de düşer.</span></li>
     </ul>
-    <p class="kod-ad">Ekran çıktısı</p>
-<pre class="code out"><code>Eşi 800 TL çekti. Kalan: 200 TL
-Ahmet 800 TL çekti. Kalan: -600 TL</code></pre>
     <p>Banka toplam 1600 TL ödedi ve bakiye <b>-600 TL</b> oldu.</p>
   </section>
 
@@ -342,7 +348,7 @@ Ahmet 800 TL çekti. Kalan: -600 TL</code></pre>
     <h2>6. Çözüm: mutex (kilit)</h2>
     <p>Tek kişilik bir kabin düşünün. İçeri giren kapıyı kilitler, dışarıdakiler bekler. <b>Mutex</b> bu kilittir. Aynı anda tek thread'in girmesi gereken koda da <b>kritik bölge</b> denir.</p>
     <p class="kod-ad">Python: kilitli, doğru</p>
-<pre class="code num" data-run="mutex"><code style="counter-reset:satir 0"><span class="ln"><span class="w">import</span> threading, time
+<pre class="code num"><code style="counter-reset:satir 0"><span class="ln"><span class="w">import</span> threading, time
 </span><span class="ln">
 </span><span class="ln">bakiye = <span class="n">1000</span>
 </span><span class="ln iyi">kilit = threading.Lock()
@@ -360,15 +366,18 @@ Ahmet 800 TL çekti. Kalan: -600 TL</code></pre>
 </span><span class="ln"><span class="w">for</span> isim <span class="w">in</span> [<span class="s">"Ahmet"</span>, <span class="s">"Eşi"</span>]:
 </span><span class="ln">    threading.Thread(target=para_cek, args=(isim, <span class="n">800</span>)).start()
 </span></code></pre>
+    <div class="tw" data-dosya="banka_kilitli.py" data-ms="102,102">
+      <div class="tw-bar"><i></i><i></i><i></i><span class="tw-ad">Terminal · banka_kilitli.py</span></div>
+<pre class="tw-ekran"><code>Ahmet 800 TL çekti. Kalan: 200 TL
+Eşi: Yetersiz bakiye</code></pre>
+      <p class="tw-alt"><span class="tw-durum">Ekran çıktısı</span><span>Gerçek Python çıktısının kaydı</span></p>
+    </div>
     <h3>Satır satır ne yapıyor?</h3>
     <ul class="satirlar">
       <li><b>4</b><span>Kilit oluşturulur.</span></li>
       <li><b>8</b><span>Kilidi al. Doluysa bekle. İçerideki satırlar bitince kilit kendiliğinden açılır.</span></li>
       <li><b>14</b><span>İkinci kişi artık güncel bakiyeyi (200 TL) görür ve para çekemez.</span></li>
     </ul>
-    <p class="kod-ad">Ekran çıktısı</p>
-<pre class="code out"><code>Ahmet 800 TL çekti. Kalan: 200 TL
-Eşi: Yetersiz bakiye</code></pre>
     <div class="callout iyi"><p><b>Senkronizasyon</b> budur: thread'lerin ortak veriyi sırayla kullanmasını sağlamak. Bedeli, thread'lerin bazen birbirini beklemesidir.</p></div>
     <p><b>Nerede kullanılır?</b> Aynı dosyaya veya aynı veritabanı satırına aynı anda yazma ihtimali olan her yerde.</p>
   </section>
@@ -377,7 +386,7 @@ Eşi: Yetersiz bakiye</code></pre>
     <h2>7. Aynı kilit sayaçta ve C dilinde</h2>
     <p>4. bölümdeki sayaca da aynı kilidi ekleyelim. Sadece yeşil satırlar yeni:</p>
     <p class="kod-ad">Python: kilitli sayaç (değişen kısım)</p>
-<pre class="code num" data-run="sayac2"><code style="counter-reset:satir 3"><span class="ln">sayac = <span class="n">0</span>
+<pre class="code num"><code style="counter-reset:satir 3"><span class="ln">sayac = <span class="n">0</span>
 </span><span class="ln iyi">kilit = threading.Lock()
 </span><span class="ln">
 </span><span class="ln"><span class="w">def</span> artir():
@@ -388,9 +397,12 @@ Eşi: Yetersiz bakiye</code></pre>
 </span><span class="ln">            time.sleep(<span class="n">0</span>)
 </span><span class="ln">            sayac = okunan + <span class="n">1</span>
 </span></code></pre>
-    <p class="kod-ad">Ekran çıktısı</p>
-<pre class="code out"><code>Beklenen: 20000
+    <div class="tw" data-dosya="sayac_kilitli.py" data-ms="40,40">
+      <div class="tw-bar"><i></i><i></i><i></i><span class="tw-ad">Terminal · sayac_kilitli.py</span></div>
+<pre class="tw-ekran"><code>Beklenen: 20000
 Çıkan: 20000</code></pre>
+      <p class="tw-alt"><span class="tw-durum">Ekran çıktısı</span><span>Gerçek Python çıktısının kaydı</span></p>
+    </div>
     <p>Hiçbir artırma kaybolmadı, sonuç tam <b>20.000</b>.</p>
     <h3>C dilinde (Linux, pthread)</h3>
     <p>İsimler farklı, mantık aynı. Bu parça sadece karşılaştırma içindir:</p>
@@ -413,7 +425,7 @@ Eşi: Yetersiz bakiye</code></pre>
     <h2>8. Semafor: otopark</h2>
     <p>Mutex içeri tek thread alır. <b>Semafor</b> ise belirli sayıda thread alır. Yer varsa girilir, yoksa biri çıkana kadar beklenir. Burada 2 yer ve 5 araba var:</p>
     <p class="kod-ad">Python: otopark</p>
-<pre class="code num" data-run="semafor"><code style="counter-reset:satir 0"><span class="ln"><span class="w">import</span> threading, time
+<pre class="code num"><code style="counter-reset:satir 0"><span class="ln"><span class="w">import</span> threading, time
 </span><span class="ln">
 </span><span class="ln iyi">otopark = threading.Semaphore(<span class="n">2</span>)
 </span><span class="ln">
@@ -427,13 +439,9 @@ Eşi: Yetersiz bakiye</code></pre>
 </span><span class="ln"><span class="w">for</span> i <span class="w">in</span> range(<span class="n">1</span>, <span class="n">6</span>):
 </span><span class="ln">    threading.Thread(target=araba, args=(<span class="s">f"Araba {i}"</span>,)).start()
 </span></code></pre>
-    <h3>Satır satır ne yapıyor?</h3>
-    <ul class="satirlar">
-      <li><b>3</b><span>2 araçlık otopark.</span></li>
-      <li><b>7</b><span>Yer varsa gir, yoksa bekle. Çıkınca yer boşalır.</span></li>
-    </ul>
-    <p class="kod-ad">Ekran çıktısı</p>
-<pre class="code out"><code>[Araba 1] yer arıyor...
+    <div class="tw" data-dosya="otopark.py" data-ms="2,2,3,3,3,3,4,2003,2003,2003,2003,4004,4004,4004,6004">
+      <div class="tw-bar"><i></i><i></i><i></i><span class="tw-ad">Terminal · otopark.py</span></div>
+<pre class="tw-ekran"><code>[Araba 1] yer arıyor...
 [Araba 1] PARK ETTİ.
 [Araba 2] yer arıyor...
 [Araba 2] PARK ETTİ.
@@ -448,6 +456,13 @@ Eşi: Yetersiz bakiye</code></pre>
 [Araba 4] çıktı, yer boşaldı.
 [Araba 5] PARK ETTİ.
 [Araba 5] çıktı, yer boşaldı.</code></pre>
+      <p class="tw-alt"><span class="tw-durum">Ekran çıktısı</span><span>Gerçek Python çıktısının kaydı</span></p>
+    </div>
+    <h3>Satır satır ne yapıyor?</h3>
+    <ul class="satirlar">
+      <li><b>3</b><span>2 araçlık otopark.</span></li>
+      <li><b>7</b><span>Yer varsa gir, yoksa bekle. Çıkınca yer boşalır.</span></li>
+    </ul>
     <p>İçeride hiçbir zaman 2'den fazla araba olmadı.</p>
     <div class="callout "><p><b>Gerçek hayat:</b> Sunucuya aynı anda bağlanan kullanıcı sayısını sınırlamak; örneğin aynı anda en fazla 100 kişi dosya indirebilir.</p></div>
   </section>
@@ -456,7 +471,7 @@ Eşi: Yetersiz bakiye</code></pre>
     <h2>9. Koşul değişkeni: garson ve aşçı</h2>
     <p>Garson sürekli "yemek oldu mu?" diye sormaz. Uyur, aşçı zili çalınca uyanır. <b>Koşul değişkeni</b> (Condition) bu zildir.</p>
     <p class="kod-ad">Python: garson ve aşçı</p>
-<pre class="code num" data-run="kosul"><code style="counter-reset:satir 0"><span class="ln"><span class="w">import</span> threading, time
+<pre class="code num"><code style="counter-reset:satir 0"><span class="ln"><span class="w">import</span> threading, time
 </span><span class="ln">
 </span><span class="ln">mutfak_zili = threading.Condition()
 </span><span class="ln">yemek_hazir = <span class="w">False</span>
@@ -478,15 +493,18 @@ Eşi: Yetersiz bakiye</code></pre>
 </span><span class="ln">threading.Thread(target=garson).start()
 </span><span class="ln">threading.Thread(target=asci).start()
 </span></code></pre>
+    <div class="tw" data-dosya="garson_asci.py" data-ms="2002,2002">
+      <div class="tw-bar"><i></i><i></i><i></i><span class="tw-ad">Terminal · garson_asci.py</span></div>
+<pre class="tw-ekran"><code>Aşçı: Yemek hazır!
+Garson: Zili duydum, yemeği götürüyorum!</code></pre>
+      <p class="tw-alt"><span class="tw-durum">Ekran çıktısı</span><span>Gerçek Python çıktısının kaydı</span></p>
+    </div>
     <h3>Satır satır ne yapıyor?</h3>
     <ul class="satirlar">
       <li><b>8</b><span>Yemek hazır değilse bekle. Uyanınca tekrar kontrol et.</span></li>
       <li><b>9</b><span>Uyu. İşlemciyi yormaz.</span></li>
       <li><b>18</b><span>Zili çal, bekleyeni uyandır.</span></li>
     </ul>
-    <p class="kod-ad">Ekran çıktısı</p>
-<pre class="code out"><code>Aşçı: Yemek hazır!
-Garson: Zili duydum, yemeği götürüyorum!</code></pre>
     <div class="callout "><p><b>Gerçek hayat:</b> Mesajlaşma uygulaması yeni mesaj gelene kadar bekler, gelince hemen gösterir.</p></div>
   </section>
 
@@ -494,7 +512,7 @@ Garson: Zili duydum, yemeği götürüyorum!</code></pre>
     <h2>10. Olay (Event): hakem ve koşucular</h2>
     <p>Koşucular çizgide bekler. Hakem işareti verince hepsi birden başlar. <b>Olay</b>, tek sinyalle bekleyen bütün thread'leri başlatır.</p>
     <p class="kod-ad">Python: yarış başlangıcı</p>
-<pre class="code num" data-run="olay"><code style="counter-reset:satir 0"><span class="ln"><span class="w">import</span> threading, time
+<pre class="code num"><code style="counter-reset:satir 0"><span class="ln"><span class="w">import</span> threading, time
 </span><span class="ln">
 </span><span class="ln">baslangic_silahi = threading.Event()
 </span><span class="ln">
@@ -510,20 +528,23 @@ Garson: Zili duydum, yemeği götürüyorum!</code></pre>
 </span><span class="ln">print(<span class="s">"Hakem: Başla!"</span>)
 </span><span class="ln iyi">baslangic_silahi.set()
 </span></code></pre>
-    <h3>Satır satır ne yapıyor?</h3>
-    <ul class="satirlar">
-      <li><b>3</b><span>Başlangıç işareti. Başta kapalıdır.</span></li>
-      <li><b>7</b><span>İşaret verilene kadar bekle.</span></li>
-      <li><b>15</b><span>İşareti ver, hepsi başlasın.</span></li>
-    </ul>
-    <p class="kod-ad">Ekran çıktısı</p>
-<pre class="code out"><code>[Usain] çizgide bekliyor...
+    <div class="tw" data-dosya="yaris_basla.py" data-ms="1,2,2,2003,2003,2003,2003">
+      <div class="tw-bar"><i></i><i></i><i></i><span class="tw-ad">Terminal · yaris_basla.py</span></div>
+<pre class="tw-ekran"><code>[Usain] çizgide bekliyor...
 [Tyson] çizgide bekliyor...
 [Justin] çizgide bekliyor...
 Hakem: Başla!
 [Usain] KOŞMAYA BAŞLADI!
 [Tyson] KOŞMAYA BAŞLADI!
 [Justin] KOŞMAYA BAŞLADI!</code></pre>
+      <p class="tw-alt"><span class="tw-durum">Ekran çıktısı</span><span>Gerçek Python çıktısının kaydı</span></p>
+    </div>
+    <h3>Satır satır ne yapıyor?</h3>
+    <ul class="satirlar">
+      <li><b>3</b><span>Başlangıç işareti. Başta kapalıdır.</span></li>
+      <li><b>7</b><span>İşaret verilene kadar bekle.</span></li>
+      <li><b>15</b><span>İşareti ver, hepsi başlasın.</span></li>
+    </ul>
     <div class="callout "><p><b>Gerçek hayat:</b> Ayarlar yüklenene kadar servisler bekler, sistem hazır olunca birlikte başlar.</p></div>
   </section>
 
@@ -531,7 +552,7 @@ Hakem: Başla!
     <h2>11. Bariyer (Barrier): sinema</h2>
     <p>Dört arkadaş sinemada buluşacak. Erken gelen tek başına girmez, dördüncü gelene kadar bekler. <b>Bariyer</b> bu buluşma noktasıdır.</p>
     <p class="kod-ad">Python: sinemada buluşma</p>
-<pre class="code num" data-run="bariyer"><code style="counter-reset:satir 0"><span class="ln"><span class="w">import</span> threading, time
+<pre class="code num"><code style="counter-reset:satir 0"><span class="ln"><span class="w">import</span> threading, time
 </span><span class="ln">
 </span><span class="ln iyi">bariyer = threading.Barrier(<span class="n">4</span>)
 </span><span class="ln">
@@ -545,13 +566,9 @@ Hakem: Başla!
 </span><span class="ln"><span class="w">for</span> isim <span class="w">in</span> [<span class="s">"Ali"</span>, <span class="s">"Ayşe"</span>, <span class="s">"Mehmet"</span>, <span class="s">"Zeynep"</span>]:
 </span><span class="ln">    threading.Thread(target=sinema, args=(isim,)).start()
 </span></code></pre>
-    <h3>Satır satır ne yapıyor?</h3>
-    <ul class="satirlar">
-      <li><b>3</b><span>4 kişi toplanınca açılır.</span></li>
-      <li><b>9</b><span>Burada bekle. Dördüncü gelince hepsi devam eder.</span></li>
-    </ul>
-    <p class="kod-ad">Ekran çıktısı</p>
-<pre class="code out"><code>Ali sinemaya geldi.
+    <div class="tw" data-dosya="sinema.py" data-ms="1,2,2,2,2002,2002,2002,2003,2003,2003,2003,2003">
+      <div class="tw-bar"><i></i><i></i><i></i><span class="tw-ad">Terminal · sinema.py</span></div>
+<pre class="tw-ekran"><code>Ali sinemaya geldi.
 Ayşe sinemaya geldi.
 Mehmet sinemaya geldi.
 Zeynep sinemaya geldi.
@@ -563,6 +580,13 @@ Ayşe sinemaya girdi!
 Ali sinemaya girdi!
 Zeynep sinemaya girdi!
 Mehmet sinemaya girdi!</code></pre>
+      <p class="tw-alt"><span class="tw-durum">Ekran çıktısı</span><span>Gerçek Python çıktısının kaydı</span></p>
+    </div>
+    <h3>Satır satır ne yapıyor?</h3>
+    <ul class="satirlar">
+      <li><b>3</b><span>4 kişi toplanınca açılır.</span></li>
+      <li><b>9</b><span>Burada bekle. Dördüncü gelince hepsi devam eder.</span></li>
+    </ul>
     <p><b>Olaydan farkı:</b> Olayda herkes bir işaret bekler. Bariyerde thread'ler birbirini bekler.</p>
     <div class="callout "><p><b>Gerçek hayat:</b> Paralel hesaplamalarda (ör. hava durumu simülasyonu) 1. aşama herkes tarafından bitmeden kimse 2. aşamaya geçmez.</p></div>
   </section>
@@ -614,13 +638,16 @@ Mehmet sinemaya girdi!</code></pre>
 </article>
 </main>
 
-<aside class="term" id="term" aria-label="Python terminali" hidden>
-  <div class="term-head"><i style="background:#F36F21"></i><i style="background:#FF8A3D"></i><i style="background:#FFD95A"></i><b>Python terminali</b><span id="term-durum" role="status"></span><button type="button" id="term-sil">Temizle</button><button type="button" id="term-close" aria-label="Terminali kapat">×</button></div>
-  <div class="term-ex" id="term-ex" role="group" aria-label="Hazır örnekler"></div>
-  <div class="term-log" id="term-log" aria-live="polite" tabindex="0" aria-label="Çıktı"></div>
-  <p class="term-note">Çıktılar bu kodların gerçek Python çalıştırmasından kaydedildi. Kendi bilgisayarında satırların sırası değişebilir.</p>
-</aside>
-<button class="term-fab" id="term-open" type="button" hidden><span>&gt;_</span>Terminal</button>
+<dialog class="kilavuz" id="kilavuz" aria-labelledby="kilavuz-baslik">
+  <h2 id="kilavuz-baslik">Bu sayfa nasıl kullanılır?</h2>
+  <ol>
+    <li><b>Sırayla oku.</b> Konu sıfırdan başlar. İstediğin bölüme "İçindekiler"den de geçebilirsin.</li>
+    <li><b>Kodu incele.</b> Kırmızı satırlar hatanın çıktığı, yeşil satırlar önemli olan yerdir.</li>
+    <li><b>"Çalıştır"a bas.</b> Kodun altındaki terminalde programın çıktısını gerçek süresiyle izle.</li>
+    <li><b>PDF'i indir.</b> Aynı anlatım, sayfanın başındaki "Basit anlatım (PDF)" düğmesinde.</li>
+  </ol>
+  <button class="btn" type="button" id="kilavuz-kapat" autofocus>Devam et</button>
+</dialog>
 
 <footer class="foot">
   <div class="wrap foot-grid">
@@ -637,40 +664,49 @@ Mehmet sinemaya girdi!</code></pre>
 <script src="/js/main.js?v=20261218a"></script>
 <script>
 (function(){
-  /* Satırlar PDF'teki kayıtlı çıktılardır. [ms, satır]: süreler aynı kodun ayrı bir çalıştırmasından ölçüldü. */
-  var K={"asci":{"ad":"İki aşçı","dosya":"iki_asci.py","cikti":[[2,"Çorba başladı"],[2,"Salata başladı"],[1003,"Salata hazır"],[2002,"Çorba hazır"],[2002,"Yemekler tamam"]]},"sayac1":{"ad":"Sayaç kilitsiz","dosya":"sayac_kilitsiz.py","cikti":[[16,"Beklenen: 20000"],[16,"Çıkan: 10141"]]},"yaris":{"ad":"Banka kilitsiz","dosya":"banka_kilitsiz.py","cikti":[[102,"Eşi 800 TL çekti. Kalan: 200 TL"],[102,"Ahmet 800 TL çekti. Kalan: -600 TL"]]},"mutex":{"ad":"Banka kilitli","dosya":"banka_kilitli.py","cikti":[[102,"Ahmet 800 TL çekti. Kalan: 200 TL"],[102,"Eşi: Yetersiz bakiye"]]},"sayac2":{"ad":"Sayaç kilitli","dosya":"sayac_kilitli.py","cikti":[[40,"Beklenen: 20000"],[40,"Çıkan: 20000"]]},"semafor":{"ad":"Otopark","dosya":"otopark.py","cikti":[[2,"[Araba 1] yer arıyor..."],[2,"[Araba 1] PARK ETTİ."],[3,"[Araba 2] yer arıyor..."],[3,"[Araba 2] PARK ETTİ."],[3,"[Araba 3] yer arıyor..."],[3,"[Araba 4] yer arıyor..."],[4,"[Araba 5] yer arıyor..."],[2003,"[Araba 1] çıktı, yer boşaldı."],[2003,"[Araba 3] PARK ETTİ."],[2003,"[Araba 2] çıktı, yer boşaldı."],[2003,"[Araba 4] PARK ETTİ."],[4004,"[Araba 3] çıktı, yer boşaldı."],[4004,"[Araba 4] çıktı, yer boşaldı."],[4004,"[Araba 5] PARK ETTİ."],[6004,"[Araba 5] çıktı, yer boşaldı."]]},"kosul":{"ad":"Garson ve aşçı","dosya":"garson_asci.py","cikti":[[2002,"Aşçı: Yemek hazır!"],[2002,"Garson: Zili duydum, yemeği götürüyorum!"]]},"olay":{"ad":"Hakem ve koşucular","dosya":"yaris_basla.py","cikti":[[1,"[Usain] çizgide bekliyor..."],[2,"[Tyson] çizgide bekliyor..."],[2,"[Justin] çizgide bekliyor..."],[2003,"Hakem: Başla!"],[2003,"[Usain] KOŞMAYA BAŞLADI!"],[2003,"[Tyson] KOŞMAYA BAŞLADI!"],[2003,"[Justin] KOŞMAYA BAŞLADI!"]]},"bariyer":{"ad":"Sinema","dosya":"sinema.py","cikti":[[1,"Ali sinemaya geldi."],[2,"Ayşe sinemaya geldi."],[2,"Mehmet sinemaya geldi."],[2,"Zeynep sinemaya geldi."],[2002,"Zeynep arkadaşlarını bekliyor."],[2002,"Mehmet arkadaşlarını bekliyor."],[2002,"Ali arkadaşlarını bekliyor."],[2003,"Ayşe arkadaşlarını bekliyor."],[2003,"Ayşe sinemaya girdi!"],[2003,"Ali sinemaya girdi!"],[2003,"Zeynep sinemaya girdi!"],[2003,"Mehmet sinemaya girdi!"]]}};
-  var $=function(i){return document.getElementById(i)},el=$('term'),log=$('term-log'),fab=$('term-open'),ex=$('term-ex'),durum=$('term-durum');
-  var genis=matchMedia('(min-width:1100px)'),bekleyen=[];
-  function goster(a){
-    el.hidden=!a;fab.hidden=a;document.body.classList.toggle('term-on',a);
-    if(!a)durdur();
-  }
-  function durdur(){bekleyen.forEach(clearTimeout);bekleyen=[];durum.textContent='';sec('')}
-  function sec(id){[].forEach.call(ex.children,function(b){b.setAttribute('aria-pressed',b.dataset.id===id)})}
-  function yaz(s,c){var p=document.createElement('p');p.textContent=s;if(c)p.className=c;log.appendChild(p);log.scrollTop=log.scrollHeight}
+  /* Terminaller: satırlar PDF'teki kayıtlı çıktılardır, data-ms aynı kodun ayrı bir çalıştırmasından ölçülen sürelerdir. */
+  var sakin=matchMedia('(prefers-reduced-motion:reduce)');
   function kotu(s){return /Kalan: -/.test(s)||(/^Çıkan: /.test(s)&&s!=='Çıkan: 20000')}
-  function calistir(id){
-    var k=K[id],son=k.cikti[k.cikti.length-1][0];
-    durdur();goster(true);sec(id);durum.textContent='çalışıyor…';
-    yaz('python '+k.dosya,'cmd');
-    k.cikti.forEach(function(x){bekleyen.push(setTimeout(function(){yaz(x[1],kotu(x[1])?'bad':'')},x[0]))});
-    bekleyen.push(setTimeout(function(){yaz('Bitti · '+(son/1000).toFixed(son<95?2:1).replace('.',',')+' sn','msg');durdur()},son+60));
+  document.querySelectorAll('.tw').forEach(function(w){
+    var ekran=w.querySelector('code'),durum=w.querySelector('.tw-durum'),dosya=w.dataset.dosya,
+        satir=ekran.textContent.split('\n'),ms=w.dataset.ms.split(',').map(Number),son=ms[ms.length-1],
+        komut='python '+dosya,bekleyen=[],imlec=el('span','im'),b=el('button','tw-btn','Çalıştır');
+    function el(ad,c,yazi){var e=document.createElement(ad);if(c)e.className=c;if(yazi)e.textContent=yazi;return e}
+    function sonra(f,z){bekleyen.push(setTimeout(f,z))}
+    function yaz(s,c){ekran.insertBefore(el('span',c,s),imlec)}
+    function istem(){yaz('~/sunum $ ','ps')}
+    function bitir(d){bekleyen.forEach(clearTimeout);bekleyen=[];istem();durum.textContent=d;b.textContent='Tekrar çalıştır';b.setAttribute('aria-label','Tekrar çalıştır: '+dosya);b.classList.remove('dur')}
+    function cikti(){
+      yaz('\n');durum.textContent='Çalışıyor…';
+      satir.forEach(function(s,i){sonra(function(){yaz(s+'\n',kotu(s)?'bad':'')},ms[i])});
+      sonra(function(){bitir('Tamamlandı · '+(son/1000).toFixed(son<95?2:1).replace('.',',')+' sn')},son+60);
+    }
+    function basla(){
+      ekran.textContent='';ekran.appendChild(imlec);istem();b.textContent='Durdur';b.classList.add('dur');durum.textContent='Komut yazılıyor…';
+      if(sakin.matches){yaz(komut);cikti();return}
+      komut.split('').forEach(function(h,i){sonra(function(){yaz(h)},150+i*45)});
+      sonra(cikti,450+komut.length*45);
+    }
+    b.type='button';b.setAttribute('aria-label','Çalıştır: '+dosya);
+    b.onclick=function(){
+      if(bekleyen.length){yaz('^C\n');bitir('Durduruldu')}else basla();
+      b.setAttribute('aria-label',b.textContent+': '+dosya);
+    };
+    w.querySelector('.tw-bar').appendChild(b);
+    /* Çıktı akarken sayfa kaymasın diye yer baştan ayrılır */
+    ekran.style.minHeight=(satir.length+2)*1.6+'em';
+    ekran.setAttribute('role','log');ekran.setAttribute('aria-label','Terminal çıktısı');
+    ekran.textContent='';ekran.appendChild(imlec);istem();durum.textContent='Hazır';
+  });
+  /* Kılavuz: ilk ziyarette açılır, sonra "Nasıl kullanılır?" ile */
+  var k=document.getElementById('kilavuz'),ac=document.getElementById('kilavuz-ac');
+  if(k.showModal){
+    ac.hidden=false;ac.onclick=function(){k.showModal()};
+    document.getElementById('kilavuz-kapat').onclick=function(){k.close()};
+    k.addEventListener('close',function(){try{localStorage.setItem('sc-thread-kilavuz','1')}catch(e){}});
+    var g=null;try{g=localStorage.getItem('sc-thread-kilavuz')}catch(e){}
+    if(!g)k.showModal();
   }
-  Object.keys(K).forEach(function(id){
-    var b=document.createElement('button');b.type='button';b.textContent=K[id].ad;b.dataset.id=id;b.setAttribute('aria-pressed','false');
-    b.onclick=function(){calistir(id)};ex.appendChild(b);
-  });
-  document.querySelectorAll('pre[data-run]').forEach(function(p){
-    var d=document.createElement('div'),b=document.createElement('button');
-    d.className='run-bar';b.type='button';b.className='btn btn-ghost';b.textContent='Terminalde çalıştır';
-    b.onclick=function(){calistir(p.dataset.run)};d.appendChild(b);p.after(d);
-  });
-  $('term-close').onclick=function(){goster(false);fab.focus({preventScroll:true})};
-  $('term-sil').onclick=function(){durdur();log.textContent=''};
-  fab.onclick=function(){goster(true);ex.firstChild.focus({preventScroll:true})};
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!el.hidden&&!genis.matches){goster(false);fab.focus({preventScroll:true})}});
-  yaz('Bir örnek seç, çıktısı burada gerçek süresiyle aksın.','msg');
-  goster(genis.matches);
 })();
 </script>
 </body>
