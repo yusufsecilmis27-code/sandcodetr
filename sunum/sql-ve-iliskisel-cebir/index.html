@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SQL ve İlişkisel Cebir: SELECT, WHERE, JOIN, σ, Π (Ders Notu ve Quiz) | Sand.Code</title>
+  <meta name="description" content="SQL ve ilişkisel cebir çalışma sayfası: SELECT, WHERE, ORDER BY, INSERT, UPDATE, DELETE, MIN, MAX, COUNT, LIKE, IN, BETWEEN ile seçme (σ), projeksiyon (Π), birleşim, kesişim, fark, JOIN ve bölme. Tarayıcıda çalışan SQL, otomatik kontrol edilen uygulamalar ve 36 soruluk quiz.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="Yusuf · Sand.Code">
+  <meta name="theme-color" content="#0a1122">
+  <link rel="canonical" href="https://sandcodetr.com/sunum/sql-ve-iliskisel-cebir/">
+  <link rel="alternate" hreflang="tr" href="https://sandcodetr.com/sunum/sql-ve-iliskisel-cebir/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:site_name" content="Sand.Code">
+  <meta property="og:title" content="SQL ve İlişkisel Cebir: interaktif çalışma sayfası">
+  <meta property="og:description" content="SQL komutları ve ilişkisel cebir; tarayıcıda çalışan örnekler, otomatik kontrol edilen uygulamalar ve açıklamalı quiz.">
+  <meta property="og:url" content="https://sandcodetr.com/sunum/sql-ve-iliskisel-cebir/">
+  <meta property="og:image" content="https://sandcodetr.com/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="article:published_time" content="2026-12-23">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SQL ve İlişkisel Cebir: interaktif çalışma sayfası">
+  <meta name="twitter:description" content="SQL komutları ve ilişkisel cebir; tarayıcıda çalışan örnekler, otomatik kontrol edilen uygulamalar ve açıklamalı quiz.">
+  <meta name="twitter:image" content="https://sandcodetr.com/images/og-image.png">
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/images/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["Article", "LearningResource"],
+      "@id": "https://sandcodetr.com/sunum/sql-ve-iliskisel-cebir/#makale",
+      "headline": "SQL ve İlişkisel Cebir",
+      "description": "SQL komutları, SQL fonksiyonları ve ilişkisel cebir işlemleri; tarayıcıda çalışan örnekler, otomatik kontrol edilen uygulamalar ve quiz.",
+      "inLanguage": "tr",
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-23",
+      "learningResourceType": "Ders notu",
+      "educationalLevel": "Lisans",
+      "teaches": ["İlişkisel cebir", "Seçme ve projeksiyon", "Küme işlemleri", "Birleştirme (JOIN)", "SELECT", "WHERE", "ORDER BY", "INSERT, UPDATE, DELETE", "Toplama fonksiyonları", "LIKE, IN, BETWEEN"],
+      "keywords": "sql, ilişkisel cebir, relational algebra, select, where, order by, insert, update, delete, like, in, between, join, sigma, pi, veri tabanı",
+      "author": {"@type": "Person", "name": "Yusuf", "url": "https://sandcodetr.com/hakkimda/"},
+      "publisher": {"@type": "Organization", "name": "Sand.Code", "url": "https://sandcodetr.com/", "logo": {"@type": "ImageObject", "url": "https://sandcodetr.com/images/favicon-32.png"}},
+      "image": "https://sandcodetr.com/images/og-image.png",
+      "mainEntityOfPage": "https://sandcodetr.com/sunum/sql-ve-iliskisel-cebir/"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "İlişkisel cebirde σ ile Π arasındaki fark nedir?", "acceptedAnswer": {"@type": "Answer", "text": "σ (seçme) koşula uyan satırları seçer, SQL'deki WHERE'e karşılık gelir. Π (projeksiyon) belirli sütunları seçer ve tekrar eden satırları bir kez gösterir, SQL'deki SELECT DISTINCT'e karşılık gelir."}},
+        {"@type": "Question", "name": "WHERE yazılmadan UPDATE veya DELETE çalıştırılırsa ne olur?", "acceptedAnswer": {"@type": "Answer", "text": "Tablodaki bütün kayıtlar etkilenir. UPDATE bütün satırları günceller, DELETE bütün kayıtları siler; DELETE tablonun kendisini silmez."}},
+        {"@type": "Question", "name": "NULL değerler nasıl sorgulanır?", "acceptedAnswer": {"@type": "Answer", "text": "= NULL yazılmaz; IS NULL veya IS NOT NULL kullanılır."}},
+        {"@type": "Question", "name": "Kartezyen çarpım ile iç birleştirme (JOIN) arasındaki fark nedir?", "acceptedAnswer": {"@type": "Answer", "text": "Kartezyen çarpım iki tablonun bütün satır çiftlerini üretir. İç birleştirme yalnızca ortak niteliği eşit olan satırları birleştirir; kartezyen çarpım ile seçmenin tek işlemde yapılmış hâlidir."}}
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Ana sayfa", "item": "https://sandcodetr.com/"},
+        {"@type": "ListItem", "position": 2, "name": "SQL ve İlişkisel Cebir", "item": "https://sandcodetr.com/sunum/sql-ve-iliskisel-cebir/"}
+      ]
+    }
+  ]
+}
+  </script>
+  <script>try{var t=localStorage.getItem('sc-tema');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Onest:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/css/style.css?v=20261218a">
+  <style>
+/* ---- açık tema: sitenin renklerinden türetildi ---- */
+html[data-theme=light]{color-scheme:light;--bg:#f6f7fb;--bg2:#eceff6;--card:#ffffff;--line:#d6dce8;--fg:#0a1122;--muted:#55617a}
+html[data-theme=light] .top{background:rgba(246,247,251,.86)}
+html[data-theme=light] .eyebrow{color:#b5520c}
+html[data-theme=light] .hl{background:linear-gradient(90deg,#e0600f,#d9731f 50%,#b98200);-webkit-background-clip:text;background-clip:text}
+html[data-theme=light] .sub{box-shadow:0 20px 40px -12px rgba(10,17,34,.18)}
+html[data-theme=light] .sub a:hover{background:rgba(10,17,34,.05)}
+html[data-theme=light] .foot nav a:hover,html[data-theme=light] .social a:hover,html[data-theme=light] .legal-links a:hover{color:#b5520c}
+html[data-theme=light] :focus-visible{outline-color:#b5520c}
+
+/* tema düğmesi */
+.theme-btn{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--fg);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:none;margin-left:auto}
+.theme-btn:hover{border-color:var(--muted)}
+.theme-btn svg{width:20px;height:20px}
+.theme-btn .sun{display:none}
+html[data-theme=light] .theme-btn .sun{display:block}
+html[data-theme=light] .theme-btn .moon{display:none}
+@media (min-width:821px){.theme-btn{margin-left:0;order:3}}
+
+/* ---- sayfa ---- */
+.sq{
+  --ra:#FFC857;--sql:#F36F21;--fn:#5b84ea;--ex:#9ba8c2;
+  --mono:ui-monospace,"Cascadia Code",Consolas,monospace;
+  --ok:light-dark(#0a7a46,#4fd08f);--bad:light-dark(#c4320a,#ff7a59);
+  --okbg:light-dark(#e2f5ea,#10291e);--badbg:light-dark(#fdebe4,#311a14);--mark:light-dark(#ffe9a8,#4a3a0c);
+  --kw:light-dark(#2f5fd0,#8fb0ff);--str:light-dark(#b3400a,#ffab7a);--num:light-dark(#8a5a00,#ffd27a)
+}
+html[data-theme=light] .sq{--ra:#d99a12;--ex:#7d8aa5}
+[data-c=ra]{--c:var(--ra)}[data-c=sql]{--c:var(--sql)}[data-c=fn]{--c:var(--fn)}[data-c=ex]{--c:var(--ex)}
+.sq-wrap{max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.sq .band{padding-block:clamp(36px,5vw,72px)}
+.sq p{max-width:70ch;margin:0 0 10px}
+.sq h2{font-size:clamp(30px,3.8vw,46px);margin-bottom:8px}
+.sq h3{font-size:22px;margin-bottom:8px}
+.sq ul{margin:4px 0 10px;padding-left:20px}.sq li{margin:2px 0}
+.sq code,.sq pre,.sq .mono{font-family:var(--mono)}
+.sq code{background:var(--card);border:1px solid var(--line);padding:0 5px;border-radius:5px;font-size:.9em;overflow-wrap:anywhere}
+.sq pre{overflow-x:auto;margin:0}
+.sq .scroll{overflow-x:auto}
+.sq .small{font-size:14px;color:var(--muted)}
+.sq-head{padding-top:40px;padding-bottom:8px}
+.sq-head h1{font-size:clamp(40px,6vw,76px);margin-bottom:18px}
+
+/* metro haritası */
+.map{display:grid;gap:24px;margin-top:36px}
+.sq-ln{display:grid;grid-template-columns:160px minmax(0,1fr);gap:14px;align-items:start}
+.sq-ln b{justify-self:start;background:var(--c);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:14px;line-height:1.2;font-weight:600}
+.sq-ln[data-c=fn] b{color:#fff}
+.track{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);position:relative;padding-top:4px}
+.track::before{content:"";position:absolute;left:12px;right:12px;top:14px;height:10px;border-radius:5px;background:var(--c)}
+.st{position:relative;text-decoration:none;padding-top:34px;font-size:14px;line-height:1.25;font-weight:600;color:var(--fg)}
+.st::before{content:"";position:absolute;top:4px;left:4px;width:30px;height:30px;border-radius:50%;background:var(--bg);border:6px solid var(--c);box-sizing:border-box}
+.st:hover::before,.st:focus-visible::before{background:var(--c)}
+.st i{display:block;font-style:normal;font-weight:400;color:var(--muted);font-size:13px}
+@media(max-width:720px){.sq-ln{grid-template-columns:1fr}.track{grid-auto-flow:row;grid-auto-columns:auto;padding-left:44px;padding-top:0;gap:10px}
+.track::before{left:13px;right:auto;top:8px;bottom:8px;width:10px;height:auto}
+.st{padding-top:4px;min-height:30px}.st::before{left:-44px;top:0}}
+
+.sq-nav{position:sticky;top:76px;z-index:15;background:var(--bg2);border-bottom:1px solid var(--line);display:flex;gap:4px;padding:8px max(20px,calc((100% - 1140px)/2));white-space:nowrap;overflow-x:auto}
+.sq-nav a{flex:none;text-decoration:none;padding:8px 12px;border-radius:999px;font-weight:600;font-size:15px;color:var(--fg)}
+.sq-nav a:hover{background:var(--card)}
+.sq-nav a span{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:7px}
+.sq section{scroll-margin-top:140px}
+.sq .stn{scroll-margin-top:140px}
+
+.part{border-top:1px solid var(--line)}
+.part>.sq-wrap>header{margin-bottom:24px}
+.chip{display:inline-block;background:var(--c);color:var(--ink);border-radius:999px;padding:3px 11px;font-size:14px;font-weight:600;margin-bottom:12px}
+[data-c=fn] .chip{color:#fff}
+.rail{border-left:10px solid var(--c);padding-left:clamp(18px,3vw,34px);margin-left:10px;display:grid;gap:40px}
+.stn{position:relative}
+.stn>h3::before{content:"";position:absolute;left:calc(-1*clamp(18px,3vw,34px) - 25px);top:-1px;width:30px;height:30px;border-radius:50%;background:var(--bg);border:6px solid var(--c);box-sizing:border-box}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px 28px;align-items:start}
+.trap{background:var(--badbg);border-radius:12px;padding:12px 16px;margin:10px 0;max-width:70ch}
+.trap b{color:var(--bad)}
+.tip{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0;max-width:70ch}
+
+/* kod kutuları */
+.sq-code{border:1px solid var(--line);border-radius:14px;background:var(--card);margin:10px 0;overflow:hidden}
+.sq-code pre{padding:14px 16px;font-size:14.5px;line-height:1.6}
+.sq-bar{display:flex;gap:6px;justify-content:flex-end;padding:6px 8px;border-top:1px solid var(--line);flex-wrap:wrap}
+.sq button{font:600 15px var(--body);border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:999px;min-height:40px;padding:6px 16px;cursor:pointer}
+.sq button:hover{border-color:var(--muted)}
+.sq button.go{background:linear-gradient(135deg,var(--o2),var(--o1));color:var(--ink);border-color:transparent}
+.sq-k{color:var(--kw);font-weight:600}.sq-s{color:var(--str)}.sq-n{color:var(--num)}
+.sq-out{border-top:1px solid var(--line);padding:10px 12px;background:var(--bg)}
+.sq-out:empty{display:none}
+.msg{font-size:14px;color:var(--muted);margin:0 0 6px}
+.sq-err{color:var(--bad);font-weight:600;font-size:14px;margin:0}
+
+.sq table{border-collapse:collapse;font-size:14px}
+.sq th,.sq td{border:1px solid var(--line);padding:4px 9px;text-align:left;white-space:nowrap}
+.sq th{background:var(--bg2);font-weight:600}
+.sq td.null{color:var(--muted);font-style:italic}
+.sq tr.sq-hl td{background:var(--mark)}
+.sq td.hc,.sq th.hc{background:var(--mark)}
+
+/* ilişkisel cebir */
+.ra{display:flex;flex-wrap:wrap;gap:14px 18px;align-items:center;margin:10px 0}
+.ra figure{margin:0}
+.ra figcaption{font-size:13px;color:var(--muted);margin-bottom:4px;font-weight:600}
+.ra .op{font-size:28px;font-weight:800;color:var(--c)}
+.f{font-family:"Cambria Math","STIX Two Math",Cambria,serif;font-size:19px;background:var(--bg2);display:inline-block;padding:6px 12px;border-radius:10px;margin:4px 0 6px;max-width:100%;overflow-x:auto;white-space:nowrap}
+.f sub{font-size:.68em}
+
+/* deneme alanı */
+.pg{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.sq textarea{width:100%;font:15px/1.5 var(--mono);border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card);color:var(--fg);resize:vertical;min-height:96px}
+.sq textarea:focus{outline:none;border-color:var(--o2)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{font-family:var(--mono);font-size:13px;min-height:36px}
+
+/* uygulamalar */
+.task{border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:8px;background:var(--bg2)}
+.task h4{margin:0;font-size:17px;font-family:var(--body);letter-spacing:0;line-height:1.4}
+.task .src{font-size:13px;color:var(--muted)}
+.verdict{font-weight:700;font-size:15px;margin:0}
+.verdict.ok{color:var(--ok)}.verdict.no{color:var(--bad)}
+.tasks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:16px}
+
+/* quiz */
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:14px 0 20px}
+.sc{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.sc strong{font-family:var(--display);font-size:34px;line-height:1;display:block;margin:4px 0 8px}
+.meter{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--c);width:0;transition:width .3s}
+@media(prefers-reduced-motion:reduce){.meter i{transition:none}}
+.qtools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:16px}
+.q{border:1px solid var(--line);border-radius:16px;padding:16px;border-top:6px solid var(--c);background:var(--bg2)}
+.q .qn{font-size:13px;color:var(--muted);font-weight:600}
+.q p.qt{font-weight:600;margin:4px 0 10px}
+.q .opts{display:grid;gap:6px}
+.sq .q .opts button{text-align:left;font-weight:500;display:flex;gap:10px;align-items:flex-start;min-height:44px;line-height:1.35;border-radius:12px;background:var(--card)}
+.q .opts button b{flex:none;width:22px}
+.sq .q .opts button.right{background:var(--okbg);border-color:var(--ok)}
+.sq .q .opts button.wrong{background:var(--badbg);border-color:var(--bad)}
+.q .opts button:disabled{cursor:default;color:var(--fg)}
+.q .ex{margin-top:10px;font-size:15px}
+.q .ex:empty{display:none}
+.q table{margin:4px 0 8px;font-size:13px}
+
+/* ezber kartı */
+.cheat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.cheat table{width:100%}
+.cheat td{white-space:normal}
+.cheat td:first-child{width:46%}
+.faq-wrap .faq{margin-top:12px}
+  </style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="Sand.Code ana sayfa">
+      <svg class="dots" viewBox="0 0 120 64" aria-hidden="true"><circle cx="30" cy="32" r="26" fill="#F36F21"/><circle cx="46" cy="32" r="26" fill="#FF8A3D"/><circle cx="68" cy="32" r="26" fill="#FFD95A"/></svg>
+      <span>sand<b>code</b><small>.tr</small></span>
+    </a>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Açık temaya geç">
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Menüyü aç">
+      <span></span><span></span>
+    </button>
+    <nav id="nav" class="nav" aria-label="Ana menü">
+      <a href="/">Ana sayfa</a>
+      <a href="/hakkimda/">Hakkımda</a>
+      <a href="/hizmetler/">Hizmetler</a>
+      <div class="nav-group"><a href="/projeler/">Projeler</a><div class="sub"><a href="/projeler/#sand-study">Sand Study</a><a href="/stock-stack/">Stock Stack</a><a href="/stock-stack/mobil/">Stock Stack mobil</a></div></div>
+      <a href="/iletisim/#sss">SSS</a>
+      <a href="/iletisim/" class="btn btn-sm">Teklif al</a>
+    </nav>
+  </div>
+</header>
+
+<main class="sq">
+<section class="sq-wrap sq-head">
+  <nav class="crumbs" aria-label="Konum"><a href="/">Ana sayfa</a> <span aria-hidden="true">/</span> Sunum</nav>
+  <p class="eyebrow">Ders notu · Veri tabanı</p>
+  <h1>SQL ve <span class="hl">ilişkisel cebir</span></h1>
+  <p class="lead">Veri tabanının temelleri dersinin üç konusu, notların sırasıyla: ilişkisel cebir, SQL komutları ve SQL fonksiyonları. Her örnek sorgu bu sayfada gerçekten çalışır; uygulama sorularına kendi cevabını yazıp kontrol ettirebilirsin.</p>
+  <nav class="map" aria-label="Konu haritası">
+    <div class="sq-ln" data-c="ra"><b>07 · İlişkisel cebir</b><div class="track">
+      <a class="st" href="#sigma"><span>σ ve Π</span><i>satır · sütun</i></a>
+      <a class="st" href="#sets"><span>∪ ∩ −</span><i>küme işlemleri</i></a>
+      <a class="st" href="#join"><span>× ve ⋈</span><i>çarpım · birleştirme</i></a>
+      <a class="st" href="#outer"><span>Dış birleştirme</span><i>sol · sağ · full</i></a>
+      <a class="st" href="#div"><span>÷</span><i>bölme</i></a>
+    </div></div>
+    <div class="sq-ln" data-c="sql"><b>08 · SQL temelleri</b><div class="track">
+      <a class="st" href="#select"><span>SELECT</span><i>DISTINCT</i></a>
+      <a class="st" href="#where"><span>WHERE</span><i>AND · OR · NOT</i></a>
+      <a class="st" href="#order"><span>ORDER BY</span><i>ASC · DESC</i></a>
+      <a class="st" href="#dml"><span>INSERT · UPDATE</span><i>DELETE</i></a>
+      <a class="st" href="#null"><span>NULL</span><i>IS NULL</i></a>
+    </div></div>
+    <div class="sq-ln" data-c="fn"><b>09 · Fonksiyon ve operatörler</b><div class="track">
+      <a class="st" href="#agg"><span>MIN · MAX</span><i>COUNT · AVG · SUM</i></a>
+      <a class="st" href="#like"><span>LIKE</span><i>% ve _</i></a>
+      <a class="st" href="#in"><span>IN</span><i>NOT IN</i></a>
+      <a class="st" href="#between"><span>BETWEEN</span><i>sayı · metin · tarih</i></a>
+      <a class="st" href="#alias"><span>AS</span><i>takma ad</i></a>
+    </div></div>
+    <div class="sq-ln" data-c="ex"><b>Sınav</b><div class="track">
+      <a class="st" href="#lab"><span>Deneme alanı</span><i>serbest SQL</i></a>
+      <a class="st" href="#tasks"><span>Uygulamalar</span><i>otomatik kontrol</i></a>
+      <a class="st" href="#quiz"><span>Quiz</span><i>36 soru</i></a>
+      <a class="st" href="#cheat"><span>Ezber kartı</span><i>son tekrar</i></a>
+    </div></div>
+  </nav>
+</section>
+
+<nav class="sq-nav" aria-label="Bölümler">
+  <a href="#p-ra" data-c="ra"><span></span>İlişkisel cebir</a>
+  <a href="#p-sql" data-c="sql"><span></span>SQL temelleri</a>
+  <a href="#p-fn" data-c="fn"><span></span>Fonksiyonlar</a>
+  <a href="#lab" data-c="ex"><span></span>Deneme alanı</a>
+  <a href="#tasks" data-c="ex"><span></span>Uygulamalar</a>
+  <a href="#quiz" data-c="ex"><span></span>Quiz</a>
+  <a href="#cheat" data-c="ex"><span></span>Ezber kartı</a>
+</nav>
+
+<!-- ============ İLİŞKİSEL CEBİR ============ -->
+<section class="band part" id="p-ra" data-c="ra">
+<div class="sq-wrap">
+<header><span class="chip">07 · İlişkisel cebir</span><h2>SQL'in arkasındaki matematik</h2>
+<p>İlişkisel cebir prosedürel bir sorgu dilidir: bir ya da iki ilişkiyi (tabloyu) alır, yeni bir ilişki üretir. VTYS, SQL ifadelerini çalıştırmadan önce ilişkisel cebir işlemlerine çevirir. Aşağıdaki tablolar ders notundaki loan, borrower ve depositor tablolarıdır. Sarı ile gösterilen kısım işlemin seçtiği kısımdır.</p>
+<p class="small">Notta hem branch-name hem branch_name yazımı geçiyor; burada SQL karşılıkları çalışsın diye alt çizgili yazım kullanıldı.</p></header>
+<div class="rail">
+
+<div class="stn" id="sigma"><h3>σ seçme satır seçer, Π projeksiyon sütun seçer</h3>
+<div class="cols"><div>
+<p><b>σ<sub>koşul</sub>(Tablo)</b>. Koşulda <code>= ≠ &lt; ≤ &gt; ≥</code> kullanılır. Koşullar <b>∧</b> (ve), <b>∨</b> (veya), <b>¬</b> (değil) ile bağlanır.</p>
+<div class="f">σ<sub>branch_name = "Perryridge" ∧ amount &gt; 1200</sub>(loan)</div>
+<div class="ra" id="ra-sigma"></div>
+<pre class="sql">SELECT * FROM loan
+WHERE branch_name = 'Perryridge' AND amount &gt; 1200;</pre>
+</div><div>
+<p><b>Π<sub>nitelik listesi</sub>(Tablo)</b>. Nitelikler virgülle ayrılır. <b>Tekrar eden satırlar bir kez gösterilir.</b></p>
+<div class="f">Π<sub>loan_number, amount</sub>(loan)</div>
+<div class="ra" id="ra-pi"></div>
+<p>Birlikte kullanım: önce σ satırları seçer, sonra Π sütunu alır.</p>
+<div class="f">Π<sub>loan_number</sub>(σ<sub>amount &lt; 600</sub>(loan))</div>
+<pre class="sql">SELECT DISTINCT loan_number FROM loan WHERE amount &lt; 600;</pre>
+</div></div></div>
+
+<div class="stn" id="sets"><h3>∪ birleşim, ∩ kesişim, − fark</h3>
+<div class="trap" ><b >Şart:</b> İki tablonun nitelik sayısı aynı olmalı ve niteliklerin değer alanları (türleri) aynı olmalı. Bu yüzden önce Π ile ikisinden de yalnızca customer_name alınır.</div>
+<div class="ra" id="ra-in"></div>
+<div class="cols">
+<div><div class="f">Π<sub>customer_name</sub>(depositor) ∪ Π<sub>customer_name</sub>(borrower)</div><p class="small">Bankanın bütün müşterileri. Tekrarlar bir kez.</p><div class="ra" id="ra-union"></div>
+<pre class="sql">SELECT customer_name FROM depositor
+UNION
+SELECT customer_name FROM borrower;</pre></div>
+<div><div class="f">Π<sub>customer_name</sub>(depositor) ∩ Π<sub>customer_name</sub>(borrower)</div><p class="small">Hem mevduatı hem kredisi olanlar.</p><div class="ra" id="ra-inter"></div>
+<pre class="sql">SELECT customer_name FROM depositor
+INTERSECT
+SELECT customer_name FROM borrower;</pre></div>
+<div><div class="f">Π<sub>customer_name</sub>(depositor) − Π<sub>customer_name</sub>(borrower)</div><p class="small">Mevduatı olup kredisi olmayanlar. Sıra önemlidir: A − B ≠ B − A.</p><div class="ra" id="ra-minus"></div>
+<pre class="sql">SELECT customer_name FROM depositor
+EXCEPT
+SELECT customer_name FROM borrower;</pre></div>
+</div></div>
+
+<div class="stn" id="join"><h3>× kartezyen çarpım her şeyi eşler, ⋈ yalnızca uyanları</h3>
+<div class="cols"><div>
+<p><b>Tablo1 × Tablo2</b>: Tablo1'in her satırı Tablo2'nin her satırıyla eşleşir. Satır sayısı = 3 × 2 = 6.</p>
+<div class="ra" id="ra-x"></div>
+<p>Notta borrower × loan çarpımına önce σ uygulanıp sonra Π alınıyor:</p>
+<div class="f">Π<sub>customer_name</sub>(σ<sub>borrower.loan_number = loan.loan_number</sub>(σ<sub>branch_name = "Perryridge"</sub>(borrower × loan)))</div>
+<pre class="sql">SELECT borrower.customer_name
+FROM borrower, loan
+WHERE borrower.loan_number = loan.loan_number
+AND loan.branch_name = 'Perryridge';</pre>
+<div class="tip">İki tablo birlikte kullanılınca sütunu <code>tablo.sütun</code> diye yazmak en güvenlisidir. loan_number iki tabloda da olduğu için tablo adı yazmak zorunludur.</div>
+</div><div>
+<p><b>Tablo1 ⋈ Tablo2</b> doğal/iç birleştirme: kartezyen çarpım ile seçmeyi tek işlemde yapar. Ortak niteliği (loan_number) aynı olan satırlar birleşir.</p>
+<div class="f">Π<sub>customer_name, loan_number, amount</sub>(borrower ⋈ loan)</div>
+<div class="ra" id="ra-join"></div>
+<pre class="sql">SELECT borrower.customer_name, borrower.loan_number, loan.amount
+FROM borrower INNER JOIN loan
+ON borrower.loan_number = loan.loan_number;</pre>
+</div></div></div>
+
+<div class="stn" id="outer"><h3>Dış birleştirme: eşleşmeyen satırlar NULL ile kalır</h3>
+<p>Ortak nitelik A. Sarı hücreler eşleşme olmadığı için NULL eklenen yerlerdir.</p>
+<div class="cols">
+<div><p><b>Sol dış birleştirme ⟕</b>: soldaki tablonun bütün satırları gelir.</p><div class="ra" id="ra-left"></div></div>
+<div><p><b>Sağ dış birleştirme ⟖</b>: sağdaki tablonun bütün satırları gelir.</p><div class="ra" id="ra-right"></div></div>
+<div><p><b>Full dış birleştirme ⟗</b>: iki tablonun da bütün satırları gelir.</p><div class="ra" id="ra-full"></div></div>
+</div>
+<pre class="sql static">SELECT * FROM Tablo1 LEFT JOIN Tablo2 ON Tablo1.A = Tablo2.A;   -- ⟕
+SELECT * FROM Tablo1 RIGHT JOIN Tablo2 ON Tablo1.A = Tablo2.A;  -- ⟖
+SELECT * FROM Tablo1 FULL OUTER JOIN Tablo2 ON Tablo1.A = Tablo2.A; -- ⟗</pre>
+</div>
+
+<div class="stn" id="div"><h3>÷ bölme: "hepsiyle" eşleşenleri bulur</h3>
+<p><b>r ÷ s</b>, r'deki A değerlerinden s'deki <u>bütün</u> B değerleriyle birlikte görülenleri verir. Bölmede ortak nitelik (burada B) olmasına dikkat edilir.</p>
+<div class="ra" id="ra-div"></div>
+<div class="tip">r ÷ s2 için: A=1 hem b hem c ile var, A=2 hem b hem c ile var, A=3'te c yok. Sonuç 1 ve 2.</div>
+</div>
+
+</div></div></section>
+
+<!-- ============ SQL TEMELLERİ ============ -->
+<section class="band part" id="p-sql" data-c="sql">
+<div class="sq-wrap">
+<header><span class="chip">08 · SQL</span><h2>Veriyi okumak, süzmek, sıralamak ve değiştirmek</h2>
+<p class="small">Örnekler Northwind örnek veritabanının kısaltılmış bir kopyası üzerinde çalışır (tablolar: Customers, Products, Employees, Orders, Suppliers). IS NULL örneği için birkaç adres bilerek boş bırakıldı.</p></header>
+<div class="rail">
+
+<div class="stn" id="select"><h3>SELECT ve DISTINCT: hangi sütunlar gelsin?</h3>
+<div class="cols"><div>
+<p><code>SELECT</code> gelecek sütunları, <code>FROM</code> tabloyu söyler. <code>*</code> bütün sütunlar demektir.</p>
+<pre class="sql">SELECT * FROM Customers;</pre>
+<pre class="sql">SELECT CustomerName, City FROM Customers;</pre>
+</div><div>
+<p><code>DISTINCT</code> tekrar eden değerleri bir kez gösterir. Customers'ta Germany birden çok kez geçer, sonuçta bir kez görünür.</p>
+<pre class="sql">SELECT DISTINCT Country FROM Customers;</pre>
+<div class="tip">Yapı her zaman aynı sırayla yazılır: <code>SELECT … FROM … WHERE … ORDER BY …</code></div>
+</div></div></div>
+
+<div class="stn" id="where"><h3>WHERE: koşula uyan satırlar</h3>
+<div class="cols"><div>
+<pre class="sql">SELECT * FROM Customers WHERE Country = 'Mexico';</pre>
+<pre class="sql">SELECT * FROM Customers WHERE CustomerID = 1;</pre>
+<div class="trap"><b>Tuzak:</b> Metin tek tırnak içinde yazılır (<code>'Mexico'</code>), sayı tırnaksız yazılır (<code>1</code>).</div>
+<div class="scroll"><table>
+<tr><th>Operatör</th><th>Anlamı</th></tr>
+<tr><td><code>=</code></td><td>Eşit</td></tr>
+<tr><td><code>&gt;</code> <code>&lt;</code></td><td>Büyük, küçük</td></tr>
+<tr><td><code>&gt;=</code> <code>&lt;=</code></td><td>Büyük eşit, küçük eşit</td></tr>
+<tr><td><code>&lt;&gt;</code> <code>!=</code></td><td>Eşit değil (ikisi de aynı)</td></tr>
+<tr><td><code>BETWEEN</code></td><td>Belli bir aralık</td></tr>
+<tr><td><code>LIKE</code></td><td>Desen arama</td></tr>
+<tr><td><code>IN</code></td><td>Bir sütundaki olası seçenekler</td></tr>
+</table></div>
+</div><div>
+<p><b>AND</b> bütün koşullar doğru olmalı. <b>OR</b> en az biri doğru olmalı. <b>NOT</b> koşulu tersine çevirir.</p>
+<pre class="sql">SELECT * FROM Customers
+WHERE Country = 'Germany' AND City = 'Berlin';</pre>
+<pre class="sql">SELECT * FROM Customers
+WHERE City = 'Berlin' OR City = 'München';</pre>
+<pre class="sql">SELECT * FROM Customers
+WHERE NOT Country = 'Germany';</pre>
+</div></div></div>
+
+<div class="stn" id="order"><h3>ORDER BY: sıralama</h3>
+<div class="cols"><div>
+<p>Varsayılan <code>ASC</code>'dir (küçükten büyüğe, A'dan Z'ye). Tersi için <code>DESC</code> yazılır.</p>
+<pre class="sql">SELECT * FROM Customers ORDER BY Country;</pre>
+<pre class="sql">SELECT * FROM Customers ORDER BY Country DESC;</pre>
+</div><div>
+<p>Birden çok sütunda önce ilk sütuna göre sıralanır. İlk sütunda değeri aynı olan satırlar ikinci sütuna göre sıralanır.</p>
+<pre class="sql">SELECT * FROM Customers
+ORDER BY Country ASC, CustomerName DESC;</pre>
+</div></div></div>
+
+<div class="stn" id="dml"><h3>INSERT, UPDATE, DELETE: veriyi değiştirmek</h3>
+<p class="small">Bu örnekler her çalıştırmada temiz bir kopya üzerinde çalışır, sonra tablonun yeni hâli gösterilir.</p>
+<div class="cols"><div>
+<p><b>INSERT INTO</b> yeni kayıt ekler. Sütun listesi verilirse yalnızca o sütunlara değer yazılır, diğerleri NULL kalır. Sütun listesi verilmezse bütün sütunlara sırayla değer yazılmalıdır.</p>
+<pre class="sql" data-after="SELECT * FROM Customers WHERE Country = 'Japonya'">INSERT INTO Customers (CustomerName, City, Country)
+VALUES ('Yusuf Can', 'Tokyo', 'Japonya');</pre>
+<pre class="sql static">INSERT INTO table_name
+VALUES (value1, value2, value3, ...);</pre>
+</div><div>
+<p><b>UPDATE</b> mevcut kayıtları değiştirir. Birden çok sütun virgülle ayrılır.</p>
+<pre class="sql" data-after="SELECT * FROM Customers WHERE CustomerID = 1">UPDATE Customers
+SET ContactName = 'Alfred Schmidt', City = 'Frankfurt'
+WHERE CustomerID = 1;</pre>
+<pre class="sql" data-after="SELECT CustomerName, ContactName, Country FROM Customers">UPDATE Customers SET ContactName = 'Juan';</pre>
+<div class="trap"><b>Tuzak:</b> WHERE yazılmazsa tablodaki <u>bütün</u> kayıtlar güncellenir. Son örneği çalıştırıp ContactName sütununa bak.</div>
+</div><div>
+<p><b>DELETE</b> kayıt siler. WHERE yazılmazsa bütün kayıtlar silinir ama tablo yerinde kalır.</p>
+<pre class="sql" data-after="SELECT CustomerID, CustomerName FROM Customers">DELETE FROM Customers
+WHERE CustomerName = 'Alfreds Futterkiste';</pre>
+<pre class="sql" data-after="SELECT * FROM Customers">DELETE FROM Customers;</pre>
+<div class="trap"><b>Tuzak:</b> <code>DELETE FROM Customers;</code> tabloyu değil, içindeki kayıtları siler. Sonuç boş bir tablodur.</div>
+</div></div></div>
+
+<div class="stn" id="null"><h3>NULL: boş değer</h3>
+<div class="cols"><div>
+<pre class="sql">SELECT CustomerName, ContactName, Address
+FROM Customers
+WHERE Address IS NULL;</pre>
+<pre class="sql">SELECT CustomerName, Address
+FROM Customers
+WHERE Address IS NOT NULL;</pre>
+</div><div>
+<div class="trap"><b>Tuzak:</b> <code>= NULL</code> yazılmaz, her zaman <code>IS NULL</code> ya da <code>IS NOT NULL</code> kullanılır. NULL "bilinmeyen" demektir, hiçbir şeye eşit değildir.</div>
+</div></div></div>
+
+</div></div></section>
+
+<!-- ============ FONKSİYONLAR ============ -->
+<section class="band part" id="p-fn" data-c="fn">
+<div class="sq-wrap">
+<header><span class="chip">09 · SQL</span><h2>Hesaplamak ve desenle aramak</h2></header>
+<div class="rail">
+
+<div class="stn" id="agg"><h3>MIN, MAX, COUNT, AVG, SUM: tek bir sayı döner</h3>
+<div class="cols"><div>
+<pre class="sql">SELECT MIN(Price) AS EnAz FROM Products;</pre>
+<pre class="sql">SELECT MAX(Price) AS EnCok FROM Products;</pre>
+<pre class="sql">SELECT COUNT(ProductID) FROM Products;</pre>
+</div><div>
+<pre class="sql">SELECT AVG(Price) FROM Products;</pre>
+<pre class="sql">SELECT SUM(Quantity) FROM OrderDetails;</pre>
+<div class="tip">Koşul eklemek için fonksiyonun içine değil, <b>WHERE</b>'e yazılır: <code>SELECT MIN(Price) FROM Products WHERE Price &gt; 20;</code></div>
+</div></div></div>
+
+<div class="stn" id="like"><h3>LIKE: desenle metin arama</h3>
+<div class="cols"><div>
+<p><code>%</code> sıfır, bir ya da çok karakter. <code>_</code> tam olarak bir karakter. MS Access'te bunların yerine <code>*</code> ve <code>?</code> kullanılır.</p>
+<div class="scroll"><table>
+<tr><th>Desen</th><th>Bulduğu</th></tr>
+<tr><td><code>'a%'</code></td><td>a ile başlayan</td></tr>
+<tr><td><code>'%a'</code></td><td>a ile biten</td></tr>
+<tr><td><code>'%or%'</code></td><td>içinde "or" geçen</td></tr>
+<tr><td><code>'_r%'</code></td><td>ikinci karakteri r olan</td></tr>
+<tr><td><code>'a_%'</code></td><td>a ile başlayan, en az 2 karakter</td></tr>
+<tr><td><code>'a__%'</code></td><td>a ile başlayan, en az 3 karakter</td></tr>
+<tr><td><code>'a%o'</code></td><td>a ile başlayıp o ile biten</td></tr>
+</table></div>
+</div><div>
+<pre class="sql">SELECT * FROM Customers WHERE CustomerName LIKE 'a%';</pre>
+<pre class="sql">SELECT * FROM Customers WHERE CustomerName LIKE '%or%';</pre>
+<pre class="sql">SELECT * FROM Customers WHERE CustomerName LIKE '_r%';</pre>
+<pre class="sql">SELECT ContactName FROM Customers WHERE ContactName LIKE 'a%o';</pre>
+</div></div></div>
+
+<div class="stn" id="in"><h3>IN: birçok OR'un kısası</h3>
+<div class="cols"><div>
+<pre class="sql">SELECT * FROM Customers
+WHERE Country IN ('Germany', 'France', 'UK');</pre>
+<pre class="sql">SELECT * FROM Customers
+WHERE Country NOT IN ('Germany', 'France', 'UK');</pre>
+</div><div>
+<p>IN içine bir alt sorgu da yazılabilir. Burada tedarikçisi olan ülkelerdeki müşteriler gelir:</p>
+<pre class="sql">SELECT * FROM Customers
+WHERE Country IN (SELECT Country FROM Suppliers);</pre>
+<div class="tip"><code>Country IN ('Germany','France')</code> ile <code>Country = 'Germany' OR Country = 'France'</code> aynı sonucu verir.</div>
+</div></div></div>
+
+<div class="stn" id="between"><h3>BETWEEN: aralık (iki uç da dahil)</h3>
+<div class="cols"><div>
+<pre class="sql">SELECT * FROM Products WHERE Price BETWEEN 10 AND 20;</pre>
+<pre class="sql">SELECT * FROM Products WHERE Price NOT BETWEEN 10 AND 20;</pre>
+<pre class="sql">SELECT * FROM Products
+WHERE Price BETWEEN 10 AND 20
+AND CategoryID NOT IN (1, 2, 3);</pre>
+</div><div>
+<p>Metinde alfabetik aralık, tarihte takvim aralığı olarak çalışır.</p>
+<pre class="sql">SELECT * FROM Products
+WHERE ProductName BETWEEN 'Carnarvon Tigers' AND 'Mozzarella di Giovanni'
+ORDER BY ProductName;</pre>
+<pre class="sql">SELECT * FROM Orders
+WHERE OrderDate BETWEEN '1996-07-01' AND '1996-07-31';</pre>
+<div class="tip">MS Access'te tarih <code>#07/01/1996#</code> şeklinde diyezle yazılır.</div>
+</div></div></div>
+
+<div class="stn" id="alias"><h3>AS: geçici ad (takma ad)</h3>
+<div class="cols"><div>
+<pre class="sql">SELECT CustomerID AS ID, CustomerName AS Customer
+FROM Customers;</pre>
+<pre class="sql">SELECT CustomerName AS Customer, ContactName AS [Contact Person]
+FROM Customers;</pre>
+<p class="small">Boşluk içeren takma ad köşeli parantezle yazılır.</p>
+<pre class="sql">SELECT CustomerName,
+Address + ', ' + PostalCode + ' ' + City + ', ' + Country AS Address
+FROM Customers;</pre>
+</div><div>
+<p>Tablo için takma ad, iki tabloyu birlikte sorgularken yazıyı kısaltır:</p>
+<pre class="sql">SELECT o.OrderID, o.OrderDate, c.CustomerName
+FROM Customers AS c, Orders AS o
+WHERE c.CustomerName = 'Around the Horn'
+AND c.CustomerID = o.CustomerID;</pre>
+<div class="tip">Takma ad yalnızca o sorgu için geçerlidir; tablonun ya da sütunun gerçek adı değişmez.</div>
+</div></div></div>
+
+</div></div></section>
+
+<!-- ============ DENEME ALANI ============ -->
+<section class="band part" id="lab" data-c="ex">
+<div class="sq-wrap">
+<header><span class="chip">Deneme alanı</span><h2>Serbest SQL yaz, çalıştır</h2>
+<p>Değişiklikler (INSERT, UPDATE, DELETE) burada kalıcıdır, ta ki "Tabloları sıfırla"ya basana kadar. Çalıştırmak için Ctrl+Enter.</p></header>
+<div class="pg">
+<div class="tabs" id="tabs"></div>
+<textarea id="pg-sql" spellcheck="false" aria-label="SQL sorgusu">SELECT CustomerName, City, Country
+FROM Customers
+WHERE Country IN ('Germany', 'Mexico')
+ORDER BY Country, CustomerName;</textarea>
+<div class="qtools"><button class="go" id="pg-run">Çalıştır</button><button id="pg-reset">Tabloları sıfırla</button></div>
+<div class="sq-out" id="pg-out"></div>
+</div>
+</div></section>
+
+<!-- ============ UYGULAMALAR ============ -->
+<section class="band part" id="tasks" data-c="ex">
+<div class="sq-wrap">
+<header><span class="chip">Uygulamalar</span><h2>Kendin yaz, sayfa kontrol etsin</h2>
+<p>Sorgunu yaz ve "Kontrol et"e bas: sonucun doğru çözümün sonucuyla karşılaştırılır. Sütun adı ya da takma ad farkı önemsenmez, gelen değerler önemlidir.</p>
+<p class="small">"09 notu" yazanlar notlardaki UYGULAMA slaytlarının birebir sorularıdır. 08 notundaki UYGULAMA slaytları boş olduğu için o konulara ve cebirden SQL'e çeviriye alıştırma eklendi.</p></header>
+<div class="tasks" id="task-list"></div>
+</div></section>
+
+<!-- ============ QUIZ ============ -->
+<section class="band part" id="quiz" data-c="ex">
+<div class="sq-wrap">
+<header><span class="chip">Quiz</span><h2>36 soru, her cevaptan sonra açıklama</h2>
+<p>Cevapların bu tarayıcıda saklanır. Sonunda hangi konuda zayıf olduğunu aşağıdaki çubuklardan görürsün.</p></header>
+<div class="score" id="score"></div>
+<div class="qtools"><button id="q-wrong">Sadece yanlışlarım</button><button id="q-all">Hepsini göster</button><button id="q-reset">Quizi sıfırla</button></div>
+<div class="qs" id="qs"></div>
+</div></section>
+
+<!-- ============ EZBER KARTI ============ -->
+<section class="band part" id="cheat" data-c="ex">
+<div class="sq-wrap">
+<header><span class="chip">Ezber kartı</span><h2>Sınavdan önceki son 5 dakika</h2></header>
+<div class="cheat">
+<div><h3>Soru kalıbı → komut</h3><div class="scroll"><table>
+<tr><th>Soruda geçen</th><th>Yazacağın</th></tr>
+<tr><td>bütün sütunlar</td><td><code>SELECT *</code></td></tr>
+<tr><td>tekrarsız, farklı olanlar</td><td><code>DISTINCT</code></td></tr>
+<tr><td>… olan, şartını sağlayan</td><td><code>WHERE</code></td></tr>
+<tr><td>hem … hem …</td><td><code>AND</code></td></tr>
+<tr><td>… ya da …</td><td><code>OR</code> / <code>IN</code></td></tr>
+<tr><td>… dışındaki</td><td><code>NOT</code> / <code>NOT IN</code> / <code>&lt;&gt;</code></td></tr>
+<tr><td>sırala, büyükten küçüğe</td><td><code>ORDER BY … DESC</code></td></tr>
+<tr><td>ekle</td><td><code>INSERT INTO … VALUES</code></td></tr>
+<tr><td>güncelle, değiştir</td><td><code>UPDATE … SET … WHERE</code></td></tr>
+<tr><td>sil</td><td><code>DELETE FROM … WHERE</code></td></tr>
+<tr><td>boş olan</td><td><code>IS NULL</code></td></tr>
+<tr><td>en düşük / en yüksek</td><td><code>MIN()</code> / <code>MAX()</code></td></tr>
+<tr><td>kaç tane</td><td><code>COUNT()</code></td></tr>
+<tr><td>ortalama / toplam</td><td><code>AVG()</code> / <code>SUM()</code></td></tr>
+<tr><td>ile başlayan, içinde geçen</td><td><code>LIKE 'a%'</code>, <code>LIKE '%a%'</code></td></tr>
+<tr><td>… ile … arasında</td><td><code>BETWEEN … AND …</code></td></tr>
+<tr><td>yeni sütun adıyla</td><td><code>AS</code></td></tr>
+</table></div></div>
+<div><h3>Cebir ↔ SQL</h3><div class="scroll"><table>
+<tr><th>Cebir</th><th>SQL karşılığı</th></tr>
+<tr><td>σ seçme (satır)</td><td><code>WHERE</code></td></tr>
+<tr><td>Π projeksiyon (sütun)</td><td><code>SELECT DISTINCT sütunlar</code></td></tr>
+<tr><td>∪ birleşim</td><td><code>UNION</code></td></tr>
+<tr><td>∩ kesişim</td><td><code>INTERSECT</code></td></tr>
+<tr><td>− fark</td><td><code>EXCEPT</code></td></tr>
+<tr><td>× kartezyen çarpım</td><td><code>FROM A, B</code></td></tr>
+<tr><td>⋈ doğal/iç birleştirme</td><td><code>INNER JOIN … ON</code></td></tr>
+<tr><td>⟕ ⟖ ⟗ dış birleştirme</td><td><code>LEFT / RIGHT / FULL OUTER JOIN</code></td></tr>
+<tr><td>÷ bölme</td><td>doğrudan karşılığı yok</td></tr>
+<tr><td>∧ ∨ ¬</td><td><code>AND</code> <code>OR</code> <code>NOT</code></td></tr>
+</table></div>
+<h3 style="margin-top:18px">En çok karıştırılanlar</h3>
+<ul>
+<li><b>σ satır</b>, <b>Π sütun</b> seçer. Π tekrarları atar.</li>
+<li>WHERE'siz <b>UPDATE/DELETE</b> bütün kayıtları etkiler; DELETE tabloyu silmez.</li>
+<li><b>= NULL</b> yanlış, <b>IS NULL</b> doğru.</li>
+<li><b>BETWEEN</b> iki ucu da dahil eder.</li>
+<li><b>%</b> çok karakter, <b>_</b> tek karakter (Access'te * ve ?).</li>
+<li>∪ ∩ − için nitelik sayısı ve türleri aynı olmalı.</li>
+<li>× bütün eşleşmeler (3×2=6 satır), ⋈ yalnızca ortak niteliği eşit olanlar.</li>
+</ul></div>
+</div>
+</div></section>
+
+<section class="band part faq-wrap" id="sss" data-c="ex">
+<div class="sq-wrap">
+<h2>Sık sorulan sorular</h2>
+<div class="faq">
+<details><summary>İlişkisel cebirde σ ile Π arasındaki fark nedir?</summary><p>σ (seçme) koşula uyan satırları seçer, SQL'deki WHERE'e karşılık gelir. Π (projeksiyon) belirli sütunları seçer ve tekrar eden satırları bir kez gösterir, SQL'deki SELECT DISTINCT'e karşılık gelir.</p></details>
+<details><summary>WHERE yazılmadan UPDATE veya DELETE çalıştırılırsa ne olur?</summary><p>Tablodaki bütün kayıtlar etkilenir. UPDATE bütün satırları günceller, DELETE bütün kayıtları siler; DELETE tablonun kendisini silmez.</p></details>
+<details><summary>NULL değerler nasıl sorgulanır?</summary><p>= NULL yazılmaz; IS NULL veya IS NOT NULL kullanılır.</p></details>
+<details><summary>Kartezyen çarpım ile iç birleştirme (JOIN) arasındaki fark nedir?</summary><p>Kartezyen çarpım iki tablonun bütün satır çiftlerini üretir. İç birleştirme yalnızca ortak niteliği eşit olan satırları birleştirir; kartezyen çarpım ile seçmenin tek işlemde yapılmış hâlidir.</p></details>
+</div>
+<p class="small" style="margin-top:28px">Örnek veriler Northwind örnek veritabanından kısaltılmıştır; Orders ve OrderDetails satırları örnek amaçlı seçilmiştir. Cebir tabloları ders notundaki örneklerdir. Sorgular tarayıcıda AlaSQL ile çalışır.</p>
+</div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <a class="brand" href="/"><svg class="dots" viewBox="0 0 120 64" aria-hidden="true"><circle cx="30" cy="32" r="26" fill="#F36F21"/><circle cx="46" cy="32" r="26" fill="#FF8A3D"/><circle cx="68" cy="32" r="26" fill="#FFD95A"/></svg><span>sand<b>code</b><small>.tr</small></span></a>
+      <p class="muted">Web siteleri, e-ticaret, Windows uygulamaları ve özel yazılımlarla işletmelerin dijitalde büyümesini sağlıyorum.</p>
+    </div>
+    <nav aria-label="Alt menü"><h4>Sayfalar</h4><a href="/">Ana sayfa</a><a href="/hakkimda/">Hakkımda</a><a href="/hizmetler/">Hizmetler</a><a href="/projeler/">Projeler</a><a href="/projeler/#sand-study">Sand Study</a><a href="/stock-stack/">Stock Stack</a><a href="/sunum/thread-ve-senkronizasyon/">Sunum: Thread</a><a href="/sunum/sql-ve-iliskisel-cebir/">Sunum: SQL</a><a href="/iletisim/">İletişim</a></nav>
+    <div><h4>İletişim</h4><p>+90 544 545 29 67<br>info@sandcodetr.com<br>Gaziantep / Türkiye</p><p class="social"><a href="https://www.instagram.com/sand.code.tr/" target="_blank" rel="noopener" aria-label="Instagram: sand.code.tr"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg>@sand.code.tr</a></p></div>
+  </div>
+  <div class="wrap legal"><span>© <span id="yil">2026</span> Sand.Code · Tüm hakları saklıdır.</span><span class="legal-links"><a href="/sand-study/gizlilik.html">Sand Study gizlilik</a> · <a href="/stock-stack/gizlilik.html">Stock Stack gizlilik</a></span></div>
+</footer>
+
+<script src="/js/main.js?v=20261218a"></script>
+<script>
+{
+  const b=document.getElementById('themeBtn'),root=document.documentElement;
+  const sync=()=>{const l=root.dataset.theme==='light';b.setAttribute('aria-label',l?'Koyu temaya geç':'Açık temaya geç');document.querySelector('meta[name=theme-color]').content=l?'#f6f7fb':'#0a1122'};
+  b.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light';try{localStorage.setItem('sc-tema',root.dataset.theme)}catch(e){}sync()});
+  sync();
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/alasql@4.4.0/dist/alasql.min.js"></script>
+<script>
+{
+/* ---------- sample data ---------- */
+const DATA={
+Customers:{cols:['CustomerID','CustomerName','ContactName','Address','City','PostalCode','Country'],rows:[
+[1,'Alfreds Futterkiste','Maria Anders','Obere Str. 57','Berlin','12209','Germany'],
+[2,'Ana Trujillo Emparedados y helados','Ana Trujillo','Avda. de la Constitución 2222','México D.F.','05021','Mexico'],
+[3,'Antonio Moreno Taquería','Antonio Moreno','Mataderos 2312','México D.F.','05023','Mexico'],
+[4,'Around the Horn','Thomas Hardy','120 Hanover Sq.','London','WA1 1DP','UK'],
+[5,'Berglunds snabbköp','Christina Berglund','Berguvsvägen 8','Luleå','S-958 22','Sweden'],
+[6,'Blauer See Delikatessen','Hanna Moos','Forsterstr. 57','Mannheim','68306','Germany'],
+[7,'Blondel père et fils','Frédérique Citeaux','24, place Kléber','Strasbourg','67000','France'],
+[8,'Bólido Comidas preparadas','Martín Sommer','C/ Araquil, 67','Madrid','28023','Spain'],
+[9,"Bon app'",'Laurence Lebihans',null,'Marseille','13008','France'],
+[10,'Bottom-Dollar Marketse','Elizabeth Lincoln','23 Tsawassen Blvd.','Tsawassen','T2F 8M4','Canada'],
+[11,"B's Beverages",'Victoria Ashworth','Fauntleroy Circus','London','EC2 5NT','UK'],
+[12,'Cactus Comidas para llevar','Patricio Simpson',null,'Buenos Aires','1010','Argentina'],
+[13,'Centro comercial Moctezuma','Francisco Chang','Sierras de Granada 9993','México D.F.','05022','Mexico'],
+[14,'Chop-suey Chinese','Yang Wang','Hauptstr. 29','Bern','3012','Switzerland'],
+[17,'Drachenblut Delikatessend','Sven Ottlieb','Walserweg 21','Aachen','52066','Germany'],
+[25,'Frankenversand','Peter Franken','Berliner Platz 43','München','80805','Germany'],
+[29,'Galería del gastrónomo','Eduardo Saavedra','Rambla de Cataluña, 23','Barcelona','08022','Spain'],
+[50,'Maison Dewey','Catherine Dewey','Rue Joseph-Bens 532','Bruxelles','B-1180','Belgium'],
+[51,'Mère Paillarde','Jean Fresnière',null,'Montréal','H1J 1C3','Canada'],
+[52,'Morgenstern Gesundkost','Alexander Feuer','Heerstr. 22','Leipzig','04179','Germany'],
+[55,'Old World Delicatessen','Rene Phillips','2743 Bering St.','Anchorage','99508','USA'],
+[57,'Paris spécialités','Marie Bertrand','265, boulevard Charonne','Paris','75012','France'],
+[63,'QUICK-Stop','Horst Kloss','Taucherstraße 10','Cunewalde','01307','Germany'],
+[72,'Seven Seas Imports','Hari Kumar','90 Wadhurst Rd.','London','OX15 4NB','UK'],
+[89,'White Clover Markets','Karl Jablonski','305 - 14th Ave. S. Suite 3B','Seattle','98128','USA'],
+[91,'Wolski','Zbyszek','ul. Filtrowa 68','Walla','01-012','Poland']]},
+Products:{cols:['ProductID','ProductName','SupplierID','CategoryID','Unit','Price'],rows:[
+[1,'Chais',1,1,'10 boxes x 20 bags',18],
+[2,'Chang',1,1,'24 - 12 oz bottles',19],
+[3,'Aniseed Syrup',1,2,'12 - 550 ml bottles',10],
+[4,"Chef Anton's Cajun Seasoning",2,2,'48 - 6 oz jars',22],
+[5,"Chef Anton's Gumbo Mix",2,2,'36 boxes',21.35],
+[6,"Grandma's Boysenberry Spread",3,2,'12 - 8 oz jars',25],
+[7,"Uncle Bob's Organic Dried Pears",3,7,'12 - 1 lb pkgs.',30],
+[8,'Northwoods Cranberry Sauce',3,2,'12 - 12 oz jars',40],
+[9,'Mishi Kobe Niku',4,6,'18 - 500 g pkgs.',97],
+[10,'Ikura',4,8,'12 - 200 ml jars',31],
+[11,'Queso Cabrales',5,4,'1 kg pkg.',21],
+[12,'Queso Manchego La Pastora',5,4,'10 - 500 g pkgs.',38],
+[13,'Konbu',6,8,'2 kg box',6],
+[14,'Tofu',6,7,'40 - 100 g pkgs.',23.25],
+[15,'Genen Shouyu',6,2,'24 - 250 ml bottles',15.5],
+[16,'Pavlova',7,3,'32 - 500 g boxes',17.45],
+[17,'Alice Mutton',7,6,'20 - 1 kg tins',39],
+[18,'Carnarvon Tigers',7,8,'16 kg pkg.',62.5],
+[24,'Guaraná Fantástica',10,1,'12 - 355 ml cans',4.5],
+[31,'Gorgonzola Telino',14,4,'12 - 100 g pkgs',12.5],
+[46,'Spegesild',21,8,'4 - 450 g glasses',12],
+[34,'Sasquatch Ale',16,1,'24 - 12 oz bottles',14],
+[35,'Steeleye Stout',16,1,'24 - 12 oz bottles',18],
+[38,'Côte de Blaye',18,1,'12 - 75 cl bottles',263.5],
+[39,'Chartreuse verte',18,1,'750 cc per bottle',18],
+[43,'Ipoh Coffee',20,1,'16 - 500 g tins',46],
+[60,'Camembert Pierrot',28,4,'15 - 300 g rounds',34],
+[72,'Mozzarella di Giovanni',14,4,'24 - 200 g pkgs.',34.8],
+[75,'Rhönbräu Klosterbier',12,1,'24 - 0.5 l bottles',7.75],
+[76,'Lakkalikööri',23,1,'500 ml',18]]},
+Employees:{cols:['EmployeeID','LastName','FirstName','BirthDate'],rows:[
+[1,'Davolio','Nancy','1968-12-08'],[2,'Fuller','Andrew','1952-02-19'],[3,'Leverling','Janet','1963-08-30'],
+[4,'Peacock','Margaret','1958-09-19'],[5,'Buchanan','Steven','1955-03-04'],[6,'Suyama','Michael','1963-07-02'],
+[7,'King','Robert','1960-05-29'],[8,'Callahan','Laura','1958-01-09'],[9,'Dodsworth','Anne','1969-07-02']]},
+Orders:{cols:['OrderID','CustomerID','EmployeeID','OrderDate'],rows:[
+[10248,91,5,'1996-07-04'],[10249,25,6,'1996-07-05'],[10251,7,3,'1996-07-08'],[10253,6,3,'1996-07-10'],
+[10261,4,4,'1996-07-19'],[10265,6,2,'1996-07-25'],[10278,5,8,'1996-08-12'],[10308,2,7,'1996-09-18'],
+[10355,4,6,'1996-11-15'],[10383,4,8,'1996-12-16'],[10453,4,1,'1997-02-21'],[10558,4,1,'1997-06-04']]},
+OrderDetails:{cols:['OrderDetailID','OrderID','ProductID','Quantity'],rows:[
+[1,10248,11,12],[2,10248,72,5],[3,10249,14,9],[4,10249,60,40],[5,10251,7,6],[6,10253,39,42],
+[7,10261,35,20],[8,10265,17,30],[9,10278,2,16],[10,10308,69,1],[11,10355,24,25],[12,10383,13,20]]},
+Suppliers:{cols:['SupplierID','SupplierName','Country'],rows:[
+[1,'Exotic Liquid','UK'],[2,'New Orleans Cajun Delights','USA'],[3,"Grandma Kelly's Homestead",'USA'],
+[4,'Tokyo Traders','Japan'],[5,"Cooperativa de Quesos 'Las Cabras'",'Spain'],[7,'Pavlova, Ltd.','Australia'],
+[11,'Heli Süßwaren GmbH & Co. KG','Germany'],[14,'Formaggi Fortini s.r.l.','Italy'],[18,'Aux joyeux ecclésiastiques','France']]},
+loan:{cols:['loan_number','branch_name','amount'],rows:[
+['L-11','Round Hill',900],['L-14','Downtown',1500],['L-15','Perryridge',1500],['L-16','Perryridge',1300],
+['L-17','Downtown',1000],['L-23','Redwood',2000],['L-93','Mianus',500]]},
+borrower:{cols:['customer_name','loan_number'],rows:[
+['Adams','L-16'],['Curry','L-93'],['Hayes','L-15'],['Jackson','L-14'],['Jones','L-17'],['Smith','L-11'],['Smith','L-23'],['Williams','L-17']]},
+depositor:{cols:['customer_name','account_number'],rows:[
+['Hayes','A-102'],['Johnson','A-101'],['Johnson','A-201'],['Jones','A-217'],['Lindsay','A-222'],['Smith','A-215'],['Turner','A-305']]}
+};
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const hasSQL=typeof alasql!=='undefined';
+
+/* ---------- database ---------- */
+let dbn=0;
+function newDB(){
+  const db=new alasql.Database('d'+(++dbn));
+  for(const [t,{cols,rows}] of Object.entries(DATA)){
+    db.exec('CREATE TABLE '+t);
+    db.tables[t].data=rows.map(r=>Object.fromEntries(cols.map((c,i)=>[c,r[i]])));
+    db.tables[t].cols=cols;
+  }
+  return db;
+}
+function splitSQL(sql){
+  const out=[];let cur='',q=false;
+  for(const ch of sql){
+    if(ch==="'")q=!q;
+    if(ch===';'&&!q){if(cur.trim())out.push(cur.trim());cur='';}else cur+=ch;
+  }
+  if(cur.trim())out.push(cur.trim());
+  return out.filter(s=>!/^--/.test(s.replace(/\s+/g,'')) || s.split('\n').some(l=>l.trim()&&!l.trim().startsWith('--')));
+}
+function stripComments(s){return s.split('\n').map(l=>l.replace(/--.*$/,'')).join('\n')}
+function run(db,sql){
+  const parts=splitSQL(stripComments(sql));
+  if(!parts.length)throw new Error('Boş sorgu');
+  let res;
+  for(const p of parts)res=db.exec(p);
+  const last=parts[parts.length-1];
+  // standard SQL: UNION / INTERSECT / EXCEPT return distinct rows
+  if(Array.isArray(res)&&/\b(UNION|INTERSECT|EXCEPT)\b(?!\s+ALL)/i.test(last)){const seen=new Set();res=res.filter(r=>{const k=JSON.stringify(r);if(seen.has(k))return false;seen.add(k);return true})}
+  return {res,last};
+}
+function colsOf(db,rows,sql){
+  const seen=[];
+  for(const r of rows)for(const k of Object.keys(r))if(!seen.includes(k))seen.push(k);
+  if(!seen.length){const m=/from\s+(\w+)/i.exec(sql||'');const t=m&&Object.keys(DATA).find(x=>x.toLowerCase()===m[1].toLowerCase());if(t&&/select\s+\*/i.test(sql))return DATA[t].cols;}
+  // keep table column order for SELECT *
+  const m=/select\s+\*\s+from\s+(\w+)/i.exec(sql||'');
+  if(m){const t=Object.keys(DATA).find(x=>x.toLowerCase()===m[1].toLowerCase());if(t){const base=DATA[t].cols.filter(c=>seen.includes(c)||true);return base.concat(seen.filter(c=>!base.includes(c)));}}
+  return seen;
+}
+const fmt=v=>v==null?'<td class="null">NULL</td>':'<td>'+esc(typeof v==='number'&&!Number.isInteger(v)?+v.toFixed(4):v)+'</td>';
+function tableHTML(cols,rows,opt={}){
+  const hr=opt.hlRows||new Set(),hc=opt.hlCols||new Set(),hcell=opt.hlCell||(()=>false);
+  return '<div class="scroll"><table><tr>'+cols.map(c=>'<th'+(hc.has(c)?' class="hc"':'')+'>'+esc(c)+'</th>').join('')+'</tr>'+
+   rows.map((r,i)=>'<tr'+(hr.has(i)?' class="sq-hl"':'')+'>'+cols.map((c,j)=>{const v=Array.isArray(r)?r[j]:r[c];let h=fmt(v);if(hc.has(c)||hcell(i,c))h=h.replace('<td','<td style="background:var(--mark)"');return h}).join('')+'</tr>').join('')+
+   (rows.length?'':'<tr><td colspan="'+Math.max(cols.length,1)+'" class="null">(sonuç boş, 0 satır)</td></tr>')+'</table></div>';
+}
+function resultHTML(db,sql,after){
+  try{
+    const {res,last}=run(db,sql);
+    let h='';
+    if(typeof res==='number'){
+      h+='<p class="msg">'+res+' satır etkilendi.</p>';
+      if(after){const r2=db.exec(after);h+='<p class="msg">Sonrasında: <code>'+esc(after)+'</code></p>'+tableHTML(colsOf(db,r2,after),r2);}
+      return h;
+    }
+    if(!Array.isArray(res))return '<p class="msg">Tamam.</p>';
+    const cols=colsOf(db,res,last);
+    return '<p class="msg">'+res.length+' satır</p>'+tableHTML(cols,res);
+  }catch(e){return '<p class="sq-err">Hata: '+esc(trErr(e.message))+'</p>'}
+}
+function trErr(m){
+  if(/Table .* does not exist/i.test(m))return 'Böyle bir tablo yok. Tablolar: '+Object.keys(DATA).join(', ');
+  if(/Parse error/i.test(m))return 'Yazım hatası var (virgül, tırnak ya da anahtar kelimeyi kontrol et). '+m.split('\n')[0];
+  return m;
+}
+
+/* ---------- syntax highlight + code toolbars ---------- */
+const KW='SELECT|DISTINCT|FROM|WHERE|AND|OR|NOT|ORDER|BY|ASC|DESC|INSERT|INTO|VALUES|UPDATE|SET|DELETE|IS|NULL|LIKE|IN|BETWEEN|AS|MIN|MAX|COUNT|AVG|SUM|UNION|INTERSECT|EXCEPT|INNER|LEFT|RIGHT|FULL|OUTER|JOIN|ON';
+const tokRe=new RegExp("('(?:[^']|'')*')|(--.*$)|\\b("+KW+")\\b|\\b(\\d+(?:\\.\\d+)?)\\b","gim");
+function hl(src){
+  let out='',i=0;src.replace(tokRe,(m,s,cm,k,n,off)=>{out+=esc(src.slice(i,off));
+    out+=s?'<span class="sq-s">'+esc(s)+'</span>':cm?'<span class="small">'+esc(cm)+'</span>':k?'<span class="sq-k">'+esc(k)+'</span>':'<span class="sq-n">'+esc(n)+'</span>';i=off+m.length;return m});
+  return out+esc(src.slice(i));
+}
+async function copy(text,btn){try{await navigator.clipboard.writeText(text);btn.textContent='Kopyalandı';setTimeout(()=>btn.textContent='Kopyala',1400)}catch(e){btn.textContent='Kopyalanamadı'}}
+document.querySelectorAll('pre.sql').forEach(pre=>{
+  const src=pre.textContent;
+  const box=document.createElement('div');box.className='sq-code';
+  pre.replaceWith(box);pre.innerHTML=hl(src);box.appendChild(pre);
+  const bar=document.createElement('div');bar.className='sq-bar';
+  const c=document.createElement('button');c.textContent='Kopyala';c.onclick=()=>copy(src,c);bar.appendChild(c);
+  const out=document.createElement('div');out.className='sq-out';
+  if(!pre.classList.contains('static')){
+    const t=document.createElement('button');t.textContent='Deneme alanına al';t.onclick=()=>{$('pg-sql').value=src;save();location.hash='lab';};bar.appendChild(t);
+    const r=document.createElement('button');r.className='go';r.textContent='Çalıştır';
+    r.onclick=()=>{if(out.innerHTML&&r.dataset.on){out.innerHTML='';r.textContent='Çalıştır';delete r.dataset.on;return}
+      out.innerHTML=hasSQL?resultHTML(newDB(),src,pre.dataset.after):'<p class="sq-err">SQL motoru yüklenemedi; internet bağlantısını kontrol edip sayfayı yenile.</p>';r.textContent='Sonucu gizle';r.dataset.on=1};
+    bar.appendChild(r);
+  }
+  box.appendChild(bar);box.appendChild(out);
+});
+
+/* ---------- relational algebra figures ---------- */
+const R=n=>({cols:DATA[n].cols,rows:DATA[n].rows});
+const fig=(cap,cols,rows,opt)=>'<figure><figcaption>'+esc(cap)+'</figcaption>'+tableHTML(cols,rows,opt)+'</figure>';
+const arrow='<span class="op" aria-hidden="true">→</span>';
+const uniq=a=>[...new Set(a)];
+{
+  const L=R('loan');
+  const sel=new Set(L.rows.map((r,i)=>r[1]==='Perryridge'&&r[2]>1200?i:-1).filter(i=>i>=0));
+  $('ra-sigma').innerHTML=fig('loan',L.cols,L.rows,{hlRows:sel})+arrow+fig('sonuç',L.cols,L.rows.filter((r,i)=>sel.has(i)));
+  $('ra-pi').innerHTML=fig('loan',L.cols,L.rows,{hlCols:new Set(['loan_number','amount'])})+arrow+fig('sonuç',['loan_number','amount'],L.rows.map(r=>[r[0],r[2]]));
+  const D=R('depositor'),B=R('borrower');
+  const dn=uniq(D.rows.map(r=>r[0])),bn=uniq(B.rows.map(r=>r[0]));
+  const both=new Set(dn.filter(x=>bn.includes(x)));
+  $('ra-in').innerHTML=fig('depositor',D.cols,D.rows,{hlCell:(i,c)=>c==='customer_name'&&both.has(D.rows[i][0])})+fig('borrower',B.cols,B.rows,{hlCell:(i,c)=>c==='customer_name'&&both.has(B.rows[i][0])})+'<p class="small" style="max-width:24ch">Sarı isimler iki tabloda da var. Johnson ve Smith tekrar ediyor; Π sonrası bir kez sayılır.</p>';
+  const one=(cap,arr)=>fig(cap,['customer_name'],arr.map(x=>[x]));
+  $('ra-union').innerHTML=one('∪ sonucu ('+uniq(dn.concat(bn)).length+')',uniq(dn.concat(bn)).sort());
+  $('ra-inter').innerHTML=one('∩ sonucu',dn.filter(x=>bn.includes(x)));
+  $('ra-minus').innerHTML=one('− sonucu',dn.filter(x=>!bn.includes(x)));
+  const T1={cols:['A','B'],rows:[['a',1],['b',2],['c',3]]},T2={cols:['C','D','E'],rows:[['!','x',1],['@','y',2]]};
+  $('ra-x').innerHTML=fig('Tablo1',T1.cols,T1.rows)+'<span class="op">×</span>'+fig('Tablo2',T2.cols,T2.rows)+arrow+fig('Tablo1 × Tablo2 (6 satır)',T1.cols.concat(T2.cols),T1.rows.flatMap(a=>T2.rows.map(b=>a.concat(b))));
+  const amt=Object.fromEntries(L.rows.map(r=>[r[0],r[2]]));
+  $('ra-join').innerHTML=fig('sonuç',['customer_name','loan_number','amount'],B.rows.map(r=>[r[0],r[1],amt[r[1]]]));
+  function oj(t1,t2,mode){
+    const out=[],nulls=[];const keys=uniq(t1.map(r=>r[0]).concat(t2.map(r=>r[0]))).sort();
+    for(const k of keys){const a=t1.filter(r=>r[0]===k),b=t2.filter(r=>r[0]===k);
+      if(a.length&&b.length)a.forEach(x=>b.forEach(y=>out.push([k,x[1],y[1],y[2]])));
+      else if(a.length&&mode!=='R')a.forEach(x=>{nulls.push(out.length);out.push([k,x[1],null,null])});
+      else if(b.length&&mode!=='L')b.forEach(y=>{nulls.push(out.length);out.push([k,null,y[1],y[2]])});}
+    return {rows:out,nulls:new Set(nulls)};
+  }
+  const draw=(id,t1,t2,mode,sym)=>{const r=oj(t1,t2,mode);
+    $(id).innerHTML=fig('Tablo1',['A','B'],t1)+fig('Tablo2',['A','C','D'],t2)+arrow+fig('Tablo1 '+sym+' Tablo2',['A','B','C','D'],r.rows,{hlCell:(i,c)=>r.nulls.has(i)&&r.rows[i][['A','B','C','D'].indexOf(c)]==null})};
+  const a4=[[1,'a'],[2,'b'],[3,'c'],[4,'d']];
+  draw('ra-left',a4,[[2,'x','y'],[2,'t','z'],[3,'k','l'],[4,'o','p']],'L','⟕');
+  draw('ra-right',a4,[[2,'x','y'],[3,'k','l'],[4,'o','p'],[5,'i','j']],'R','⟖');
+  draw('ra-full',[[1,'a'],[2,'b'],[3,'c']],[[2,'x','y'],[3,'k','l'],[4,'o','p']],'F','⟗');
+  const r=[[1,'a'],[1,'b'],[1,'c'],[2,'b'],[2,'c'],[2,'d'],[3,'a'],[3,'b'],[3,'d']];
+  const divide=s=>uniq(r.map(x=>x[0])).filter(a=>s.every(b=>r.some(x=>x[0]===a&&x[1]===b)));
+  $('ra-div').innerHTML=fig('r',['A','B'],r)+'<span class="op">÷</span>'+fig('s1',['B'],[['a']])+arrow+fig('r ÷ s1',['A'],divide(['a']).map(x=>[x]))+
+    '<span style="width:24px"></span>'+fig('r',['A','B'],r,{hlRows:new Set(r.map((x,i)=>divide(['b','c']).includes(x[0])&&['b','c'].includes(x[1])?i:-1))})+'<span class="op">÷</span>'+fig('s2',['B'],[['b'],['c']])+arrow+fig('r ÷ s2',['A'],divide(['b','c']).map(x=>[x]));
+}
+
+/* ---------- state (saved in this browser) ---------- */
+const KEY='sql-calisma-v2';
+let state={answers:{},code:{},pg:null};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)state=Object.assign(state,s)}catch(e){}
+function save(){state.pg=$('pg-sql').value;try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+function restore(d){if(d&&d.answers){state=Object.assign(state,d);}}
+
+/* ---------- playground ---------- */
+let pgdb=hasSQL?newDB():null;
+$('tabs').innerHTML=Object.keys(DATA).map(t=>'<button data-t="'+t+'">'+t+'</button>').join('');
+$('tabs').onclick=e=>{const t=e.target.dataset.t;if(!t)return;$('pg-sql').value='SELECT * FROM '+t+';';runPG()};
+function runPG(){save();$('pg-out').innerHTML=hasSQL?resultHTML(pgdb,$('pg-sql').value):'<p class="sq-err">SQL motoru yüklenemedi; sayfayı yenile.</p>'}
+$('pg-run').onclick=runPG;
+$('pg-reset').onclick=()=>{if(hasSQL)pgdb=newDB();$('pg-out').innerHTML='<p class="msg">Tablolar ilk hâline döndü.</p>'};
+$('pg-sql').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();runPG()}});
+$('pg-sql').addEventListener('input',save);
+
+/* ---------- tasks ---------- */
+const TASKS=[
+{id:'u1',src:'09 notu · MIN',q:'Products tablosunda 20\'den büyük en düşük fiyatı getir.',a:'SELECT MIN(Price) FROM Products WHERE Price > 20;'},
+{id:'u2',src:'09 notu · MAX',q:'Products tablosunda 45\'ten küçük en büyük fiyatı getir.',a:'SELECT MAX(Price) FROM Products WHERE Price < 45;'},
+{id:'u3',src:'09 notu · COUNT',q:'Products tablosunda Price\'ı 25 ile 45 arasında olan kaç kayıt var?',a:'SELECT COUNT(ProductID) FROM Products WHERE Price BETWEEN 25 AND 45;'},
+{id:'u4',src:'09 notu · AVG',q:'Price\'ı 25 ile 45 arasında olan kayıtların ortalamasını ver.',a:'SELECT AVG(Price) FROM Products WHERE Price BETWEEN 25 AND 45;'},
+{id:'u5',src:'09 notu · SUM',q:'Price\'ı 25 ile 45 arasında olan kayıtların toplamını ver.',a:'SELECT SUM(Price) FROM Products WHERE Price BETWEEN 25 AND 45;'},
+{id:'u6',src:'09 notu · LIKE',q:'Employees tablosunda doğum günü 7. ayda olan çalışanların adını ve soyadını bul. (BirthDate metin olarak YYYY-AA-GG biçiminde.)',a:"SELECT FirstName, LastName FROM Employees WHERE BirthDate LIKE '%-07-%';"},
+{id:'u7',src:'09 notu · LIKE',q:'Products tablosunda şişe ile satılan ürünlerin isimlerini listele. (Unit sütununa bak.)',a:"SELECT ProductName FROM Products WHERE Unit LIKE '%bottle%';"},
+{id:'u8',src:'09 notu · NOT IN',q:'Customers tablosunda İspanya ve İsviçre dışındaki bütün kayıtları listele.',a:"SELECT * FROM Customers WHERE Country NOT IN ('Spain', 'Switzerland');"},
+{id:'u9',src:'09 notu · BETWEEN sayı',q:'Fiyatı 15 ile 25 arasında olan ve kategorisi 1 olan ürünleri fiyata göre büyükten küçüğe sırala.',a:'SELECT * FROM Products WHERE Price BETWEEN 15 AND 25 AND CategoryID = 1 ORDER BY Price DESC;'},
+{id:'u10',src:'09 notu · BETWEEN metin',q:'Adı alfabetik olarak \'B\' ile \'D\' arasında olan müşterilerin adını ve ülkesini, ada göre sıralı listele.',a:"SELECT CustomerName, Country FROM Customers WHERE CustomerName BETWEEN 'B' AND 'D' ORDER BY CustomerName;"},
+{id:'u11',src:'09 notu · BETWEEN tarih',q:'Temmuz 1996\'da verilmiş siparişleri tarihe göre sıralı listele.',a:"SELECT * FROM Orders WHERE OrderDate BETWEEN '1996-07-01' AND '1996-07-31' ORDER BY OrderDate;"},
+{id:'s1',src:'08 · SELECT',q:'Müşterilerin yalnızca adını ve şehrini listele.',a:'SELECT CustomerName, City FROM Customers;'},
+{id:'s2',src:'08 · DISTINCT',q:'Müşterilerin bulunduğu ülkeleri tekrarsız listele.',a:'SELECT DISTINCT Country FROM Customers;'},
+{id:'s3',src:'08 · WHERE + NOT',q:'Almanya\'dan olup Berlin\'de olmayan müşterileri listele.',a:"SELECT * FROM Customers WHERE Country = 'Germany' AND NOT City = 'Berlin';"},
+{id:'s4',src:'08 · ORDER BY',q:'Müşterileri ülkeye göre A→Z, aynı ülkedekileri ada göre Z→A sırala.',a:'SELECT * FROM Customers ORDER BY Country ASC, CustomerName DESC;'},
+{id:'s5',src:'08 · IS NULL',q:'Adresi girilmemiş müşterilerin adını listele.',a:'SELECT CustomerName FROM Customers WHERE Address IS NULL;'},
+{id:'s6',src:'08 · INSERT',q:"Customers tablosuna CustomerName 'Rıfat', City 'Erzurum', Country 'Turkiye' olan bir kayıt ekle.",a:"INSERT INTO Customers (CustomerName, City, Country) VALUES ('Rıfat', 'Erzurum', 'Turkiye');",check:'SELECT CustomerName, City, Country FROM Customers'},
+{id:'s7',src:'08 · UPDATE',q:"Meksika'daki (Mexico) bütün müşterilerin ContactName'ini 'Juan' yap.",a:"UPDATE Customers SET ContactName = 'Juan' WHERE Country = 'Mexico';",check:'SELECT CustomerID, ContactName FROM Customers'},
+{id:'s8',src:'08 · DELETE',q:"'Alfreds Futterkiste' adlı müşteriyi sil.",a:"DELETE FROM Customers WHERE CustomerName = 'Alfreds Futterkiste';",check:'SELECT CustomerID FROM Customers'},
+{id:'c1',src:'07 · cebirden SQL\'e',q:'σ<sub>branch_name = "Downtown" ∧ amount &gt; 1200</sub>(loan) ifadesini SQL ile yaz.',a:"SELECT * FROM loan WHERE branch_name = 'Downtown' AND amount > 1200;"},
+{id:'c2',src:'07 · cebirden SQL\'e',q:'Π<sub>customer_name</sub>(depositor) ∪ Π<sub>customer_name</sub>(borrower) ifadesini SQL ile yaz.',a:'SELECT customer_name FROM depositor UNION SELECT customer_name FROM borrower;'},
+{id:'c3',src:'07 · cebirden SQL\'e',q:'Π<sub>customer_name</sub>(depositor) − Π<sub>customer_name</sub>(borrower) ifadesini SQL ile yaz.',a:'SELECT customer_name FROM depositor EXCEPT SELECT customer_name FROM borrower;'}
+];
+TASKS.sort((a,b)=>'csu'.indexOf(a.id[0])-'csu'.indexOf(b.id[0]));
+function norm(rows,ordered){
+  const k=rows.map(r=>JSON.stringify(Object.values(r).map(v=>typeof v==='number'?Math.round(v*1e4)/1e4:v==null?null:String(v))));
+  return ordered?k:k.slice().sort();
+}
+function evalQ(sql,check){
+  const db=newDB();const {res}=run(db,sql);
+  if(check)return db.exec(check);
+  if(!Array.isArray(res))throw new Error('Bu soru bir sonuç tablosu bekliyor (SELECT).');
+  return res;
+}
+$('task-list').innerHTML=TASKS.map(t=>'<div class="task" id="t-'+t.id+'"><span class="src">'+esc(t.src)+'</span><h4>'+t.q+'</h4>'+
+ '<textarea id="ta-'+t.id+'" spellcheck="false" rows="3" aria-label="Cevabın" placeholder="Sorgunu buraya yaz…"></textarea>'+
+ '<div class="qtools" style="margin:0"><button class="go" data-a="check">Kontrol et</button><button data-a="run">Sadece çalıştır</button><button data-a="sol">Çözümü göster</button></div>'+
+ '<p class="verdict" aria-live="polite"></p><div class="sq-out"></div></div>').join('');
+$('task-list').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const box=b.closest('.task');const t=TASKS.find(x=>'t-'+x.id===box.id);
+  const ta=box.querySelector('textarea'),v=box.querySelector('.verdict'),out=box.querySelector('.sq-out');
+  if(!hasSQL){out.innerHTML='<p class="sq-err">SQL motoru yüklenemedi; sayfayı yenile.</p>';return}
+  const a=b.dataset.a;
+  if(a==='sol'){out.innerHTML='<div class="sq-code"><pre>'+hl(t.a)+'</pre></div>'+resultHTML(newDB(),t.a,t.check);v.textContent='';v.className='verdict';return}
+  if(!ta.value.trim()){v.textContent='Önce bir sorgu yaz.';v.className='verdict no';return}
+  if(a==='run'){out.innerHTML=resultHTML(newDB(),ta.value,t.check);v.textContent='';return}
+  try{
+    const ordered=/order\s+by/i.test(t.a);
+    const mine=evalQ(ta.value,t.check),want=evalQ(t.a,t.check);
+    const ok=JSON.stringify(norm(mine,ordered))===JSON.stringify(norm(want,ordered));
+    let why='';
+    if(!ok){
+      if(mine.length!==want.length)why=' Senin sonucun '+mine.length+' satır, beklenen '+want.length+' satır.';
+      else if(ordered&&JSON.stringify(norm(mine,false))===JSON.stringify(norm(want,false)))why=' Satırlar doğru ama sıralama farklı.';
+      else if(mine[0]&&want[0]&&Object.keys(mine[0]).length!==Object.keys(want[0]).length)why=' Sütun sayısı farklı ('+Object.keys(mine[0]).length+' yerine '+Object.keys(want[0]).length+').';
+      else why=' Değerler farklı.';
+    }
+    v.textContent=ok?'Doğru! Sonuç beklenenle aynı.':'Henüz değil.'+why;v.className='verdict '+(ok?'ok':'no');
+    state.code[t.id]={sql:ta.value,ok};save();
+    out.innerHTML=resultHTML(newDB(),ta.value,t.check);
+  }catch(err){v.textContent='Sorgu çalışmadı.';v.className='verdict no';out.innerHTML='<p class="sq-err">Hata: '+esc(trErr(err.message))+'</p>'}
+});
+$('task-list').addEventListener('input',e=>{if(e.target.tagName==='TEXTAREA'){const id=e.target.id.slice(3);state.code[id]={sql:e.target.value};save()}});
+$('task-list').addEventListener('keydown',e=>{if(e.target.tagName==='TEXTAREA'&&e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();e.target.closest('.task').querySelector('[data-a=check]').click()}});
+
+/* ---------- quiz ---------- */
+const mini=(cols,rows)=>'<div class="scroll"><table><tr>'+cols.map(c=>'<th>'+c+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</table></div>';
+const cust4=mini(['CustomerName','City','Country'],[['Alfreds Futterkiste','Berlin','Germany'],['Frankenversand','München','Germany'],['Around the Horn','London','UK'],['Blauer See','Mannheim','Germany']]);
+const Q=[
+{t:'sql',q:'Tekrar eden ülke adlarını yalnızca bir kez listeleyen sorgu hangisi?',o:['SELECT UNIQUE Country FROM Customers;','SELECT DISTINCT Country FROM Customers;','SELECT Country FROM Customers ONCE;','SELECT ONLY Country FROM Customers;'],a:1,e:'Tekrarsız değerler için <code>DISTINCT</code> kullanılır, SELECT\'in hemen arkasına yazılır.'},
+{t:'sql',q:'Hangisi doğru yazılmıştır?',o:["WHERE Country = Mexico","WHERE Country = 'Mexico'","WHERE 'Country' = Mexico","WHERE Country == 'Mexico'"],a:1,e:'Metin değerler tek tırnak içine yazılır, sütun adı tırnaksız yazılır. SQL\'de karşılaştırma tek <code>=</code> ile yapılır.'},
+{t:'sql',q:'SQL\'de "eşit değil" anlamına gelen operatörler hangileri?',o:['<code>&lt;&gt;</code> ve <code>!=</code>','<code>=!</code> ve <code>&gt;&lt;</code>','<code>NOT=</code>','<code>≠</code>'],a:0,e:'İkisi de aynı işi görür. <code>≠</code> sembolü ilişkisel cebirde kullanılır, SQL\'de kullanılmaz.'},
+{t:'sql',q:'Aşağıdaki tabloda <code>SELECT * FROM Customers WHERE NOT Country = \'Germany\';</code> kaç satır döndürür?'+cust4,o:['0','1','3','4'],a:1,e:'Yalnızca Around the Horn (UK) Germany değildir, yani 1 satır.'},
+{t:'sql',q:'Aynı tabloda <code>WHERE City = \'Berlin\' OR City = \'München\'</code> kaç satır döndürür?'+cust4,o:['1','2','3','0'],a:1,e:'OR için koşullardan birinin doğru olması yeter: Alfreds (Berlin) ve Frankenversand (München).'},
+{t:'sql',q:'<code>ORDER BY Country ASC, CustomerName DESC</code> ne yapar?',o:['Önce isme, sonra ülkeye göre sıralar','Ülkeye göre A→Z sıralar, aynı ülkedekileri isme göre Z→A sıralar','İkisini de Z→A sıralar','Hata verir, ASC ve DESC birlikte kullanılmaz'],a:1,e:'İlk sütun ana sıralamadır. İkinci sütun yalnızca ilk sütunda değeri aynı olanları sıralar.'},
+{t:'sql',q:'ORDER BY sonuna ASC ya da DESC yazılmazsa sıralama nasıl olur?',o:['Küçükten büyüğe (ASC)','Büyükten küçüğe (DESC)','Rastgele','Hata verir'],a:0,e:'Varsayılan ASC\'dir.'},
+{t:'sql',q:'<code>INSERT INTO Customers VALUES (…)</code> yazarken sütun listesi verilmezse ne gerekir?',o:['Yalnızca ilk sütuna değer verilir','Bütün sütunlara tablodaki sırayla değer verilmelidir','Sütun adları VALUES içine yazılır','Bu kullanım yanlıştır'],a:1,e:'Sütun listesi yoksa bütün sütunlar için sırasıyla değer verilir. Belli sütunlara eklemek için sütun listesi yazılır.'},
+{t:'sql',q:'<code>UPDATE Customers SET ContactName = \'Juan\';</code> ne yapar?',o:['Sadece ilk kaydı günceller','Bütün kayıtların ContactName değerini Juan yapar','Hata verir, WHERE zorunludur','Mexico\'daki kayıtları günceller'],a:1,e:'WHERE yoksa tablodaki bütün kayıtlar güncellenir. Notta ayrıca uyarılan bir tuzaktır.'},
+{t:'sql',q:'<code>DELETE FROM Customers;</code> çalıştıktan sonra ne olur?',o:['Customers tablosu tamamen yok olur','Tablo yerinde kalır, içindeki bütün kayıtlar silinir','Yalnızca ilk kayıt silinir','Hata verir'],a:1,e:'DELETE kayıtları siler, tablonun yapısı kalır. Tabloyu yok etmek ayrı bir komuttur (DROP TABLE), bu notlarda yok.'},
+{t:'sql',q:'Adresi boş olan müşterileri bulan doğru koşul hangisi?',o:['WHERE Address = NULL',"WHERE Address = ''",'WHERE Address IS NULL','WHERE NULL(Address)'],a:2,e:'NULL bir değerle eşitlik karşılaştırmasıyla bulunamaz, <code>IS NULL</code> kullanılır.'},
+{t:'sql',q:'Hangi komut tabloya yeni kayıt ekler?',o:['UPDATE','INSERT INTO','SELECT INTO','ADD'],a:1,e:'Yeni kayıt <code>INSERT INTO … VALUES (…)</code> ile eklenir. UPDATE var olan kaydı değiştirir.'},
+{t:'fn',q:'<code>COUNT(ProductID)</code> ne döndürür?',o:['ProductID değerlerinin toplamını','Kayıt sayısını','En büyük ProductID\'yi','Ortalamayı'],a:1,e:'COUNT kaç kayıt olduğunu sayar.'},
+{t:'fn',q:'Fiyatları 18, 19, 10, 22, 25, 30, 40 olan Products tablosunda <code>SELECT MIN(Price) FROM Products WHERE Price &gt; 20;</code> sonucu nedir?',o:['10','18','22','40'],a:2,e:'Önce WHERE çalışır: 22, 25, 30, 40 kalır. Bunların en küçüğü 22.'},
+{t:'fn',q:'Aynı tabloda <code>SELECT MAX(Price) FROM Products WHERE Price &lt; 30;</code> sonucu nedir?',o:['40','30','25','22'],a:2,e:'30\'dan küçükler: 18, 19, 10, 22, 25. En büyüğü 25. 30 dahil değildir çünkü &lt; kullanıldı.'},
+{t:'fn',q:'Price\'ı 25 ile 45 arasındaki ürünlerin ortalamasını hangisi verir?',o:['SELECT AVG(Price) FROM Products WHERE Price BETWEEN 25 AND 45;','SELECT AVG(Price BETWEEN 25 AND 45) FROM Products;','SELECT MEAN(Price) FROM Products WHERE 25 &lt; Price &lt; 45;','SELECT SUM(Price)/45 FROM Products;'],a:0,e:'Koşul WHERE\'e yazılır, fonksiyonun içine değil. SQL\'de MEAN yoktur, AVG vardır.'},
+{t:'fn',q:'<code>Price BETWEEN 10 AND 20</code> için hangisi doğru?',o:['10 ve 20 dahil değildir','10 ve 20 dahildir','Yalnızca 10 dahildir','Yalnızca 20 dahildir'],a:1,e:'BETWEEN iki ucu da kapsar: <code>Price &gt;= 10 AND Price &lt;= 20</code> ile aynıdır.'},
+{t:'fn',q:'<code>LIKE \'_r%\'</code> hangi ifadeleri bulur?',o:['r ile başlayanları','İkinci karakteri r olanları','r ile bitenleri','İçinde r geçenleri'],a:1,e:'<code>_</code> tam bir karakterdir. Yani bir karakter, sonra r, sonra herhangi bir şey.'},
+{t:'fn',q:'<code>LIKE \'a__%\'</code> ne anlama gelir?',o:['a ile başlayan, en az 3 karakterli','a ile başlayan, tam 3 karakterli','a ile biten','İçinde iki tane a geçen'],a:0,e:'a + iki tane _ (en az iki karakter daha) + % (devamında herhangi bir şey) = en az 3 karakter.'},
+{t:'fn',q:'<code>CustomerName LIKE \'%or%\'</code> hangisini bulmaz?',o:['Around the Horn','North/South','Bon app\'','Hungry Coyote Import Store'],a:2,e:'H<b>or</b>n, N<b>or</b>th ve St<b>or</b>e içinde "or" var. Bon app\' içinde yok.'},
+{t:'fn',q:'MS Access\'te <code>%</code> joker karakterinin karşılığı nedir?',o:['?','*','#','&amp;'],a:1,e:'Access\'te % yerine *, _ yerine ? kullanılır.'},
+{t:'fn',q:'Customers tablosunda İspanya ve İsviçre dışındaki kayıtları hangisi getirir?',o:["WHERE Country NOT IN ('Spain', 'Switzerland')","WHERE Country IN NOT ('Spain', 'Switzerland')","WHERE NOT Country = 'Spain' OR NOT Country = 'Switzerland'","WHERE Country &lt;&gt; ('Spain', 'Switzerland')"],a:0,e:'NOT IN listedeki değerlerin hiçbiri olmayanları getirir. Üçüncü seçenek OR kullandığı için herkesi getirir: Spain olan biri de "Switzerland değil" koşulunu sağlar.'},
+{t:'fn',q:'<code>SELECT CustomerID AS ID FROM Customers;</code> ne yapar?',o:['CustomerID sütununun adını kalıcı olarak ID yapar','Sonuçta sütunu geçici olarak ID adıyla gösterir','ID adında yeni bir sütun ekler','Hata verir'],a:1,e:'AS geçici bir takma addır, yalnızca o sorgunun sonucunda görünür.'},
+{t:'ra',q:'σ (sigma) hangi işlemi yapar?',o:['Sütun seçer','Koşula uyan satırları seçer','İki tabloyu birleştirir','Tekrarları siler'],a:1,e:'σ seçme işlemidir, SQL\'deki WHERE\'e karşılık gelir.'},
+{t:'ra',q:'Π (pi) için hangisi doğru?',o:['Satır seçer ve tekrarları bırakır','Sütun seçer ve tekrar eden satırları bir kez gösterir','Kartezyen çarpım yapar','Yalnızca sayısal sütunlarda çalışır'],a:1,e:'Projeksiyon belli nitelikleri (sütunları) alır, sonuçta tekrar eden satırlar bir kez gösterilir.'},
+{t:'ra',q:'loan tablosunda (L-11 900, L-14 1500, L-15 1500, L-16 1300, L-17 1000, L-23 2000, L-93 500) <span class="f" style="font-size:16px">Π<sub>loan_number</sub>(σ<sub>amount &lt; 600</sub>(loan))</span> sonucu nedir?',o:['L-11','L-93','L-11, L-93','L-17, L-93'],a:1,e:'600\'den küçük tek tutar 500, o da L-93.'},
+{t:'ra',q:'<span class="f" style="font-size:16px">σ<sub>amount &gt; 1200</sub>(loan)</span> aynı tabloda kaç satır döndürür?',o:['2','3','4','5'],a:2,e:'1500, 1500, 1300 ve 2000: L-14, L-15, L-16, L-23. Toplam 4.'},
+{t:'ra',q:'depositor isimleri: Hayes, Johnson, Jones, Lindsay, Smith, Turner. borrower isimleri: Adams, Curry, Hayes, Jackson, Jones, Smith, Williams. Π(depositor) ∩ Π(borrower) nedir?',o:['Hayes, Jones, Smith','Johnson, Lindsay, Turner','Adams, Curry, Jackson, Williams','Bütün isimler'],a:0,e:'Kesişim iki tabloda da olanlardır: Hayes, Jones, Smith.'},
+{t:'ra',q:'Aynı tablolarda Π(depositor) − Π(borrower) nedir?',o:['Hayes, Jones, Smith','Johnson, Lindsay, Turner','Adams, Curry, Jackson, Williams','Boş küme'],a:1,e:'Fark: depositor\'da olup borrower\'da olmayanlar. Mevduatı olup kredisi olmayan müşteriler.'},
+{t:'ra',q:'Birleşim, kesişim ve fark işlemleri için hangi şart gerekir?',o:['İki tablonun satır sayısı aynı olmalı','Nitelik sayısı aynı olmalı ve nitelikler aynı değer türüne sahip olmalı','Tabloların adı aynı olmalı','Hiçbir şart yoktur'],a:1,e:'Notta üç işlem için de bu şart vurgulanıyor. Satır sayısının aynı olması gerekmez.'},
+{t:'ra',q:'Tablo1\'de 3 satır, Tablo2\'de 2 satır var. Tablo1 × Tablo2 kaç satırdır?',o:['5','6','3','2'],a:1,e:'Kartezyen çarpımda her satır diğer tablonun her satırıyla eşleşir: 3 × 2 = 6.'},
+{t:'ra',q:'Doğal/iç birleştirme (⋈) hangi iki işlemi tek işlemde yapar?',o:['Birleşim ve fark','Kartezyen çarpım ve seçme','Projeksiyon ve bölme','Kesişim ve birleşim'],a:1,e:'Önce kartezyen çarpım alınır, sonra ortak niteliği eşit olan satırlar seçilir.'},
+{t:'ra',q:'Sol dış birleştirmede (⟕) soldaki bir satırın sağda eşleşmesi yoksa ne olur?',o:['Satır sonuçtan atılır','Satır gelir, sağ tablonun sütunlarına NULL yazılır','Sağ tablonun ilk satırıyla eşleşir','Hata verir'],a:1,e:'Soldaki tablonun bütün satırları gelir; eşleşme yoksa sağ taraf NULL olur.'},
+{t:'ra',q:'r = {(1,a),(1,b),(1,c),(2,b),(2,c),(2,d),(3,a),(3,b),(3,d)} ve s1 = {a}. r ÷ s1 nedir?',o:['1, 2, 3','1, 3','1, 2','2'],a:1,e:'a ile birlikte görülen A değerleri: 1 ve 3. A=2\'nin a\'sı yok.'},
+{t:'ra',q:'İlişkisel cebirde ∧ sembolü ne anlama gelir?',o:['VEYA','VE','DEĞİL','EŞİT DEĞİL'],a:1,e:'∧ ve, ∨ veya, ¬ değil.'},
+{t:'ra',q:'Veri tabanı yönetim sistemi SQL ifadelerini çalıştırmadan önce neye çevirir?',o:['Makine diline','İlişkisel cebir işlemlerine','Excel formüllerine','Java koduna'],a:1,e:'Notta belirtildiği gibi VTYS SQL\'i önce ilişkisel cebir işlemlerine çevirir. Bu yüzden SQL\'in mantığını anlamak için önemlidir.'}
+];
+const TOP={ra:{n:'İlişkisel cebir',c:'ra'},sql:{n:'SQL temelleri',c:'sql'},fn:{n:'Fonksiyon ve operatörler',c:'fn'}};
+Q.sort((a,b)=>Object.keys(TOP).indexOf(a.t)-Object.keys(TOP).indexOf(b.t));
+let onlyWrong=false;
+function renderQuiz(){
+  $('qs').innerHTML=Q.map((x,i)=>{
+    const ans=state.answers[i];const done=ans!=null;
+    if(onlyWrong&&(!done||ans===x.a))return '';
+    return '<div class="q" data-c="'+TOP[x.t].c+'" data-i="'+i+'"><span class="qn">'+(i+1)+' / '+Q.length+' · '+TOP[x.t].n+'</span><p class="qt">'+x.q+'</p><div class="opts">'+
+      x.o.map((o,j)=>'<button data-j="'+j+'"'+(done?' disabled':'')+' class="'+(done&&j===x.a?'right':done&&j===ans?'wrong':'')+'"><b>'+'ABCD'[j]+')</b><span>'+o+'</span></button>').join('')+
+      '</div><div class="ex">'+(done?(ans===x.a?'<b style="color:var(--ok)">Doğru.</b> ':'<b style="color:var(--bad)">Yanlış.</b> ')+x.e:'')+'</div></div>'}).join('')||'<p>Yanlışın yok. Tebrikler!</p>';
+  renderScore();
+}
+function renderScore(){
+  const tot=Object.keys(state.answers).length,ok=Q.filter((x,i)=>state.answers[i]===x.a).length;
+  let h='<div class="sc" data-c="ex"><span class="small">Toplam</span><strong>'+ok+' / '+Q.length+'</strong><div class="meter"><i style="width:'+(ok/Q.length*100)+'%"></i></div><span class="small">'+tot+' soru cevaplandı</span></div>';
+  for(const [k,v] of Object.entries(TOP)){
+    const qs=Q.map((x,i)=>[x,i]).filter(([x])=>x.t===k);const a=qs.filter(([x,i])=>state.answers[i]!=null).length;const r=qs.filter(([x,i])=>state.answers[i]===x.a).length;
+    h+='<div class="sc" data-c="'+v.c+'"><span class="small">'+v.n+'</span><strong>'+r+' / '+qs.length+'</strong><div class="meter"><i style="width:'+(r/qs.length*100)+'%"></i></div><span class="small">'+(a?Math.round(r/a*100)+'% isabet':'henüz cevap yok')+'</span></div>';
+  }
+  $('score').innerHTML=h;
+}
+$('qs').addEventListener('click',e=>{const b=e.target.closest('button[data-j]');if(!b||b.disabled)return;const i=+b.closest('.q').dataset.i;state.answers[i]=+b.dataset.j;save();
+  const card=b.closest('.q');const x=Q[i];const ans=+b.dataset.j;
+  card.querySelectorAll('button[data-j]').forEach((bb,j)=>{bb.disabled=true;if(j===x.a)bb.classList.add('right');else if(j===ans)bb.classList.add('wrong')});
+  card.querySelector('.ex').innerHTML=(ans===x.a?'<b style="color:var(--ok)">Doğru.</b> ':'<b style="color:var(--bad)">Yanlış.</b> ')+x.e;renderScore()});
+$('q-wrong').onclick=()=>{onlyWrong=true;renderQuiz()};
+$('q-all').onclick=()=>{onlyWrong=false;renderQuiz()};
+$('q-reset').onclick=()=>{state.answers={};onlyWrong=false;save();renderQuiz()};
+
+function renderAll(){
+  if(state.pg)$('pg-sql').value=state.pg;
+  for(const t of TASKS){const s=state.code[t.id];if(s&&s.sql)$('ta-'+t.id).value=s.sql}
+  renderQuiz();
+}
+renderAll();
+if(hasSQL)runPG();else $('pg-out').innerHTML='<p class="sq-err">SQL motoru yüklenemedi; internet bağlantısını kontrol edip sayfayı yenile.</p>';
+}
+</script>
+</body>
+</html>
