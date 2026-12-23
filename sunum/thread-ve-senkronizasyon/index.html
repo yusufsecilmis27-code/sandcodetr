@@ -41,7 +41,7 @@
       "dateModified": "2026-12-23",
       "learningResourceType": "Sunum",
       "educationalLevel": "Lisans",
-      "teaches": ["Süreç ve thread", "Yarış koşulu", "Mutex", "Semafor", "Koşul değişkeni", "Event", "Barrier"],
+      "teaches": ["Süreç ve thread", "Yarış koşulu", "Mutex", "Semafor", "Koşul değişkeni", "Event", "Barrier", "Kilitlenme"],
       "keywords": "thread, iş parçacığı, senkronizasyon, race condition, yarış koşulu, mutex, lock, semafor, condition, event, barrier, python threading",
       "author": {"@type": "Person", "name": "Yusuf", "url": "https://sandcodetr.com/hakkimda/"},
       "publisher": {"@type": "Organization", "name": "Sand.Code", "url": "https://sandcodetr.com/", "logo": {"@type": "ImageObject", "url": "https://sandcodetr.com/images/favicon-32.png"}},
@@ -51,10 +51,12 @@
     {
       "@type": "FAQPage",
       "mainEntity": [
-        {"@type": "Question", "name": "Süreç (process) ile iş parçacığı (thread) arasındaki fark nedir?", "acceptedAnswer": {"@type": "Answer", "text": "Süreç, çalışan bir programın kendi izole bellek alanı olan bağımsız örneğidir. Thread ise bir sürecin içinde çalışır ve aynı süreçteki diğer thread'lerle ortak belleği paylaşır. Thread oluşturmak ve thread'ler arasında geçiş yapmak süreçlere göre çok daha hızlıdır."}},
-        {"@type": "Question", "name": "Yarış koşulu (race condition) nedir?", "acceptedAnswer": {"@type": "Answer", "text": "İki thread ortak bir değişkene aynı anda yazmaya çalıştığında verinin bozulmasıdır. sayac = sayac + 1 gibi bir işlem bile oku, değiştir, yaz olmak üzere üç adımdır; araya başka bir thread girerse sonuç yanlış olur."}},
-        {"@type": "Question", "name": "Mutex ile semafor arasındaki fark nedir?", "acceptedAnswer": {"@type": "Answer", "text": "Mutex kritik bölgeye aynı anda yalnızca bir thread alır. Semafor ise belirlenen sayıda thread'in aynı anda girmesine izin verir, sayı dolunca yeni gelenleri bekletir."}},
-        {"@type": "Question", "name": "Event ile Barrier arasındaki fark nedir?", "acceptedAnswer": {"@type": "Answer", "text": "Event'te thread'ler ana programın set() ile vereceği sinyali bekler. Barrier'da ise thread'ler birbirini bekler: belirlenen sayıdaki thread bariyere ulaşınca hepsi birlikte devam eder."}}
+        {"@type": "Question", "name": "Süreç ile thread arasındaki fark nedir?", "acceptedAnswer": {"@type": "Answer", "text": "Süreçlerin belleği ayrıdır. Aynı sürecin thread'leri ise belleği paylaşır."}},
+        {"@type": "Question", "name": "Yarış koşulu neden oluşur?", "acceptedAnswer": {"@type": "Answer", "text": "Bir thread veriyi okuyup yazmayı bitirmeden başka bir thread aynı veriyi kullandığı için."}},
+        {"@type": "Question", "name": "Her çalıştırmada neden farklı sonuç çıkabilir?", "acceptedAnswer": {"@type": "Answer", "text": "Thread'lerin ne zaman çalışacağına işletim sistemi karar verir ve bu sıra her seferinde değişebilir."}},
+        {"@type": "Question", "name": "Mutex ile semaforun farkı nedir?", "acceptedAnswer": {"@type": "Answer", "text": "Mutex aynı anda bir thread'e, semafor ise belirlenen sayıda thread'e izin verir."}},
+        {"@type": "Question", "name": "Olay ile bariyerin farkı nedir?", "acceptedAnswer": {"@type": "Answer", "text": "Olayda thread'ler bir işaret bekler. Bariyerde birbirlerini bekler."}},
+        {"@type": "Question", "name": "Neden her yere kilit koymuyoruz?", "acceptedAnswer": {"@type": "Answer", "text": "Kilit beklemeye yol açar ve programı yavaşlatır. Sadece ortak verinin değiştiği yere konur."}}
       ]
     },
     {
@@ -99,6 +101,27 @@
 .term-fab span{font-family:ui-monospace,Consolas,monospace;color:#FF8A3D}
 .run-bar{margin:-10px 0 22px}
 .run-bar .btn{padding:10px 18px;font-size:15px}
+/* ---- PDF ile aynı kod kartları ---- */
+.art .kod-ad{margin:22px 0 8px;font-size:14px;font-weight:600;color:var(--muted);opacity:1}
+.kod-ad+pre.code{margin-top:0}
+.art section h3{margin-top:26px}
+.art .cmp h3{margin-top:0}
+.cmp{margin-top:28px}
+pre.num{padding-left:0;padding-right:0}
+pre.num code{width:max-content;min-width:100%}
+pre.num .ln{display:block;padding-right:22px;border-left:3px solid transparent}
+pre.num .ln::before{counter-increment:satir;content:counter(satir);display:inline-block;width:2.4em;margin-right:1.1em;text-align:right;color:#6f7f9c}
+pre.num .ln.iyi{background:rgba(74,190,120,.14);border-left-color:#4abe78}
+pre.num .ln.kotu{background:rgba(255,95,70,.15);border-left-color:#ff5f46}
+pre.num .w{color:#ff9d5c}pre.num .s{color:#9fd8a8}pre.num .n{color:#7fb0ff}pre.num .c{color:#8d9ab5}
+pre.out{background:#070d1b}
+.art .satirlar{list-style:none;padding:0;gap:0}
+.satirlar li{display:grid;grid-template-columns:64px 1fr;padding:8px 0;border-bottom:1px solid var(--line)}
+.satirlar b{color:var(--o2)}
+.art .kotu td{background:rgba(255,95,70,.12)}.art .kotu b{color:#ff8a70}
+.callout.uyari{border-left-color:#ff5f46}.callout.iyi{border-left-color:#4abe78}
+.art .tbl{margin:18px 0}
+.art section>ul a{color:var(--o2)}
   </style>
 </head>
 <body>
@@ -129,33 +152,47 @@
   <header class="art-head">
     <p class="eyebrow">Sunum · Python</p>
     <h1>İş Parçacıkları (Threads) ve <span class="hl">Senkronizasyon</span></h1>
-    <p class="lead">Süreç ile thread farkı, yarış koşulu ve çözümleri: mutex, semafor, koşul değişkeni, olay ve bariyer.</p>
+    <p class="lead">Sıfırdan, basit anlatım: thread nedir, yarış koşulu nasıl oluşur ve mutex, semafor, koşul değişkeni, olay, bariyer ile nasıl çözülür.</p>
     <p class="art-actions"><a class="btn" href="/sunum/thread-ve-senkronizasyon/thread-basit-anlatim.pdf" target="_blank" rel="noopener">Basit anlatım (PDF)</a> <a class="btn btn-ghost" href="/sunum/thread-ve-senkronizasyon/thread-ayrintili-anlatim.pdf" target="_blank" rel="noopener">Ayrıntılı anlatım (PDF)</a></p>
   </header>
 
   <nav class="toc" aria-label="İçindekiler">
     <h2>İçindekiler</h2>
     <ol>
-      <li><a href="#neden">Neden thread?</a></li>
-      <li><a href="#surec-thread">Süreç ve thread</a></li>
-      <li><a href="#yaris">Yarış koşulu</a></li>
-      <li><a href="#mutex">Mutex (Lock)</a></li>
-      <li><a href="#semafor">Semafor</a></li>
+      <li><a href="#neden">Thread nedir?</a></li>
+      <li><a href="#ilk-ornek">İlk örnek: iki aşçı</a></li>
+      <li><a href="#yaris">Sorun: yarış koşulu</a></li>
+      <li><a href="#simulasyon">Yarış koşulu simülasyonu</a></li>
+      <li><a href="#banka">Banka hesabı</a></li>
+      <li><a href="#mutex">Çözüm: mutex (kilit)</a></li>
+      <li><a href="#kilit-c">Sayaçta ve C dilinde kilit</a></li>
+      <li><a href="#semafor">Semafor: otopark</a></li>
       <li><a href="#kosul">Koşul değişkeni</a></li>
       <li><a href="#olay">Olay (Event)</a></li>
-      <li><a href="#bariyer">Bariyer</a></li>
-      <li><a href="#ozet">Özet tablo</a></li>
+      <li><a href="#bariyer">Bariyer (Barrier)</a></li>
+      <li><a href="#kilitlenme">Kilitlenme (deadlock)</a></li>
+      <li><a href="#ozet">Kısa özet</a></li>
+      <li><a href="#sss">Sorulabilecek sorular</a></li>
     </ol>
   </nav>
 
   <section id="neden">
-    <h2>1. Neden iş parçacıklarına ihtiyaç var?</h2>
-    <p>Bir program çalıştırıldığında işletim sistemi onun için bir <b>süreç (process)</b> oluşturur. Bugünün uygulamaları ise aynı anda birçok iş yapar: bir yandan dosya indirirken bir yandan ekranda animasyon gösterir. Her iş için yeni süreç açmak yavaş ve maliyetlidir. Burada <b>iş parçacıkları (threads)</b> devreye girer.</p>
-  </section>
-
-  <section id="surec-thread">
-    <h2>2. Süreç ve iş parçacığı</h2>
-    <div class="cmp">
+    <h2>1. Thread nedir?</h2>
+    <p>Bilgisayarda çalışan her programa <b>süreç</b> (process) denir. Örneğin açık olan bir tarayıcı bir süreçtir.</p>
+    <p>Bir programın aynı anda birden fazla iş yapması gerekebilir: bir yandan dosya indirir, bir yandan video oynatır. Programın içinde bu işleri yapan her bir çalışana <b>thread</b> (iş parçacığı) denir.</p>
+    <h3>Bir mutfak düşünün</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Mutfakta</th><th>Bilgisayarda</th></tr></thead>
+      <tbody>
+        <tr><td>Mutfak</td><td>Süreç (çalışan program)</td></tr>
+        <tr><td>Aşçılar</td><td>Thread'ler</td></tr>
+        <tr><td>Ortak tezgâh ve malzemeler</td><td>Ortak bellek (değişkenler)</td></tr>
+        <tr><td>Aşçının kendi yaptığı iş</td><td>Thread'in çalıştırdığı fonksiyon</td></tr>
+      </tbody>
+    </table></div>
+    <p>Tek aşçı varsa önce çorba, sonra salata yapılır. İki aşçı varsa ikisi birlikte ilerler ve yemek daha çabuk biter. Thread kullanmanın faydası budur.</p>
+    <div class="callout "><p><b>Unutmayın:</b> Aynı programın thread'leri aynı belleği kullanır. Bu hem en büyük kolaylık hem de birazdan göreceğimiz sorunun kaynağıdır.</p></div>
+    <div class="cmp" id="surec-thread">
       <div>
         <h3>Süreç (Process)</h3>
         <p>Çalışan bir programın bağımsız örneğidir. İşletim sistemi her sürece kendi izole bellek alanını verir.</p>
@@ -177,168 +214,400 @@
     </div>
   </section>
 
+  <section id="ilk-ornek">
+    <h2>2. İlk örnek: iki aşçı</h2>
+    <p>Çorba 2 saniye, salata 1 saniye sürüyor. Her yemeği ayrı bir thread yapıyor.</p>
+    <p class="kod-ad">Python: iki aşçı</p>
+<pre class="code num" data-run="asci"><code style="counter-reset:satir 0"><span class="ln"><span class="w">import</span> threading
+</span><span class="ln"><span class="w">import</span> time
+</span><span class="ln">
+</span><span class="ln"><span class="w">def</span> yemek_yap(yemek, sure):
+</span><span class="ln">    print(yemek, <span class="s">"başladı"</span>)
+</span><span class="ln">    time.sleep(sure)
+</span><span class="ln">    print(yemek, <span class="s">"hazır"</span>)
+</span><span class="ln">
+</span><span class="ln">asci1 = threading.Thread(target=yemek_yap, args=(<span class="s">"Çorba"</span>, <span class="n">2</span>))
+</span><span class="ln">asci2 = threading.Thread(target=yemek_yap, args=(<span class="s">"Salata"</span>, <span class="n">1</span>))
+</span><span class="ln">
+</span><span class="ln iyi">asci1.start()
+</span><span class="ln iyi">asci2.start()
+</span><span class="ln">
+</span><span class="ln">asci1.join()
+</span><span class="ln">asci2.join()
+</span><span class="ln">print(<span class="s">"Yemekler tamam"</span>)
+</span></code></pre>
+    <h3>Satır satır ne yapıyor?</h3>
+    <ul class="satirlar">
+      <li><b>4</b><span>Aşçının yapacağı iş: başla, bekle, bitir.</span></li>
+      <li><b>9, 10</b><span>İki aşçı (thread) oluşturulur, her birine işi verilir.</span></li>
+      <li><b>12, 13</b><span>Aşçılar işe başlar.</span></li>
+      <li><b>15, 16</b><span>İkisinin de bitmesi beklenir.</span></li>
+    </ul>
+    <p class="kod-ad">Ekran çıktısı</p>
+<pre class="code out"><code>Çorba başladı
+Salata başladı
+Salata hazır
+Çorba hazır
+Yemekler tamam</code></pre>
+    <p>Salata sonra başladığı hâlde önce bitti. Çünkü iki iş aynı anda ilerledi. Sırayla yapılsaydı 3 saniye sürecekti, böyle yaklaşık 2 saniye sürer.</p>
+  </section>
+
   <section id="yaris">
-    <h2>3. Yarış koşulu (Race Condition) nedir?</h2>
-    <p>İki thread ortak bir değişkene <b>aynı anda</b> yazmaya çalışırsa veri bozulur. <code>sayac = sayac + 1</code> işlemci için tek adım değil, üç adımdır (atomik olmayan işlem):</p>
-    <ol class="steps3">
-      <li><b>Oku:</b> Değeri bellekten al.</li>
-      <li><b>Değiştir:</b> Değeri 1 artır.</li>
-      <li><b>Yaz:</b> Yeni değeri belleğe kaydet.</li>
-    </ol>
-    <div class="callout">
-      <p class="eyebrow">Banka hesabı örneği</p>
-      <p>Ortak hesapta 1000 TL var. Biri ATM'den, diğeri telefondan aynı anda 800 TL çekiyor. İki işlem de bakiyeyi 1000 okur, ikisi de onay alır ve banka toplam 1600 TL öder.</p>
-      <p class="big">−600 TL</p>
-    </div>
-<pre class="code" data-run="yaris"><code><span class="c"># Kilit YOK: iki thread aynı bakiyeyi okur</span>
-import threading, time
+    <h2>3. Sorun: yarış koşulu</h2>
+    <p>Tahtada <b>5</b> yazıyor. Ali ve Ayşe'nin görevi aynı: tahtadaki sayıyı 1 artırmak. İkisi de birer kez artırınca tahtada <b>7</b> yazmalı.</p>
+    <p>Ama ikisi tahtaya aynı anda bakarsa şu olur:</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Sıra</th><th>Ali</th><th>Ayşe</th><th>Tahta</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Tahtaya bakar: 5</td><td></td><td>5</td></tr>
+        <tr><td>2</td><td></td><td>Tahtaya bakar: 5</td><td>5</td></tr>
+        <tr><td>3</td><td>5 + 1 = 6 yazar</td><td></td><td>6</td></tr>
+        <tr class=kotu><td>4</td><td></td><td>5 + 1 = 6 yazar</td><td><b>6 (7 olmalıydı)</b></td></tr>
+      </tbody>
+    </table></div>
+    <p>Ayşe, Ali'nin yazdığı 6'yı görmedi. Elindeki eski sayıya göre işlem yaptı. Böylece Ali'nin yaptığı artırma <b>kayboldu</b>.</p>
+    <div class="callout uyari"><p><b>Yarış koşulu (race condition):</b> Birden fazla thread aynı veriyi aynı anda değiştirmeye çalışınca sonucun kimin önce davrandığına göre değişmesi ve yanlış çıkabilmesidir.</p></div>
+  </section>
 
-bakiye = 1000
+  <section id="simulasyon">
+    <h2>4. Yarış koşulu simülasyonu</h2>
+    <p>Şimdi Ali ile Ayşe'nin yaptığını koda dökelim. İki thread, ortak sayıyı 10.000'er kez artırıyor. Sonuç <b>20.000</b> olmalı.</p>
+    <p class="kod-ad">Python: kilitsiz, hatalı</p>
+<pre class="code num" data-run="sayac1"><code style="counter-reset:satir 0"><span class="ln"><span class="w">import</span> threading
+</span><span class="ln"><span class="w">import</span> time
+</span><span class="ln">
+</span><span class="ln">sayac = <span class="n">0</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">def</span> artir():
+</span><span class="ln">    <span class="w">global</span> sayac
+</span><span class="ln">    <span class="w">for</span> i <span class="w">in</span> range(<span class="n">10000</span>):
+</span><span class="ln kotu">        okunan = sayac
+</span><span class="ln kotu">        time.sleep(<span class="n">0</span>)
+</span><span class="ln kotu">        sayac = okunan + <span class="n">1</span>
+</span><span class="ln">
+</span><span class="ln">ali = threading.Thread(target=artir)
+</span><span class="ln">ayse = threading.Thread(target=artir)
+</span><span class="ln">ali.start()
+</span><span class="ln">ayse.start()
+</span><span class="ln">ali.join()
+</span><span class="ln">ayse.join()
+</span><span class="ln">
+</span><span class="ln">print(<span class="s">"Beklenen: 20000"</span>)
+</span><span class="ln">print(<span class="s">"Çıkan:"</span>, sayac)
+</span></code></pre>
+    <h3>Satır satır ne yapıyor?</h3>
+    <ul class="satirlar">
+      <li><b>4</b><span>Tahtadaki sayı. İki thread de bunu kullanır.</span></li>
+      <li><b>9</b><span>Tahtaya bak: sayıyı oku.</span></li>
+      <li><b>10</b><span>Sıra diğer thread'e geçebilir. Hatayı kolayca görmek için koyduk.</span></li>
+      <li><b>11</b><span>Bir fazlasını yaz. Okunan sayı eskimiş olabilir!</span></li>
+    </ul>
+    <p class="kod-ad">Ekran çıktısı</p>
+<pre class="code out"><code>Beklenen: 20000
+Çıkan: 10141</code></pre>
+    <p>Sonuç 20.000 yerine <b>10141</b> çıktı. Yani <b>9859</b> artırma kayboldu. Program hata mesajı vermedi, sadece yanlış sonuç verdi. Sayı her çalıştırmada değişebilir.</p>
+  </section>
 
-def para_cek(isim, miktar):
-    global bakiye
-    if bakiye &gt;= miktar:
-        time.sleep(0.1)          <span class="c"># araya diğer thread girer</span>
-        bakiye -= miktar
-        print(f"{isim} {miktar} TL çekti. Kalan: {bakiye} TL")
-
-for isim in ["Ahmet", "Eşi"]:
-    threading.Thread(target=para_cek, args=(isim, 800)).start()
-<span class="c"># Sonuç: bakiye -600 TL</span></code></pre>
+  <section id="banka">
+    <h2>5. Gerçek hayattan: banka hesabı</h2>
+    <p>Ortak hesapta <b>1000 TL</b> var. Biri ATM'den, diğeri telefondan aynı anda <b>800 TL</b> çekiyor. İkinci kişinin "yetersiz bakiye" uyarısı alması gerekir.</p>
+    <p class="kod-ad">Python: kilitsiz, hatalı</p>
+<pre class="code num" data-run="yaris"><code style="counter-reset:satir 0"><span class="ln"><span class="w">import</span> threading, time
+</span><span class="ln">
+</span><span class="ln">bakiye = <span class="n">1000</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">def</span> para_cek(isim, miktar):
+</span><span class="ln">    <span class="w">global</span> bakiye
+</span><span class="ln kotu">    <span class="w">if</span> bakiye &gt;= miktar:
+</span><span class="ln kotu">        time.sleep(<span class="n">0.1</span>)
+</span><span class="ln kotu">        bakiye -= miktar
+</span><span class="ln">        print(<span class="s">f"{isim} {miktar} TL çekti. Kalan: {bakiye} TL"</span>)
+</span><span class="ln">
+</span><span class="ln"><span class="w">for</span> isim <span class="w">in</span> [<span class="s">"Ahmet"</span>, <span class="s">"Eşi"</span>]:
+</span><span class="ln">    threading.Thread(target=para_cek, args=(isim, <span class="n">800</span>)).start()
+</span></code></pre>
+    <h3>Satır satır ne yapıyor?</h3>
+    <ul class="satirlar">
+      <li><b>7</b><span>Kontrol et: para yetiyor mu? İkisi de 1000 TL görür.</span></li>
+      <li><b>8</b><span>Banka işlemi biraz sürer. Bu sırada diğer thread de kontrolü geçer.</span></li>
+      <li><b>9</b><span>Parayı düş. İkisi de düşer.</span></li>
+    </ul>
+    <p class="kod-ad">Ekran çıktısı</p>
+<pre class="code out"><code>Eşi 800 TL çekti. Kalan: 200 TL
+Ahmet 800 TL çekti. Kalan: -600 TL</code></pre>
+    <p>Banka toplam 1600 TL ödedi ve bakiye <b>-600 TL</b> oldu.</p>
   </section>
 
   <section id="mutex">
-    <h2>4. Mutex (Lock / Kilit)</h2>
-    <p>Çözüm <b>karşılıklı dışlama</b>dır (mutual exclusion). Mutex, kritik bölgenin kapısındaki kilittir: içeri giren ilk thread kapıyı kilitler, işi bitene kadar diğerleri kapıda bekler.</p>
-<pre class="code" data-run="mutex"><code>import threading, time
-
-bakiye = 1000
-<span class="k">kilit = threading.Lock()</span>
-
-def para_cek(isim, miktar):
-    global bakiye
-    <span class="k">with kilit:</span>                   <span class="c"># Kritik bölge: aynı anda tek thread</span>
-        if bakiye &gt;= miktar:
-            time.sleep(0.1)
-            bakiye -= miktar
-            print(f"{isim} {miktar} TL çekti. Kalan: {bakiye} TL")
-        else:
-            print(f"{isim}: Yetersiz bakiye")
-
-for isim in ["Ahmet", "Eşi"]:
-    threading.Thread(target=para_cek, args=(isim, 800)).start()
-<span class="c"># Ahmet 800 TL çeker, kalan 200 TL. Eşi "Yetersiz bakiye" alır.</span></code></pre>
+    <h2>6. Çözüm: mutex (kilit)</h2>
+    <p>Tek kişilik bir kabin düşünün. İçeri giren kapıyı kilitler, dışarıdakiler bekler. <b>Mutex</b> bu kilittir. Aynı anda tek thread'in girmesi gereken koda da <b>kritik bölge</b> denir.</p>
+    <p class="kod-ad">Python: kilitli, doğru</p>
+<pre class="code num" data-run="mutex"><code style="counter-reset:satir 0"><span class="ln"><span class="w">import</span> threading, time
+</span><span class="ln">
+</span><span class="ln">bakiye = <span class="n">1000</span>
+</span><span class="ln iyi">kilit = threading.Lock()
+</span><span class="ln">
+</span><span class="ln"><span class="w">def</span> para_cek(isim, miktar):
+</span><span class="ln">    <span class="w">global</span> bakiye
+</span><span class="ln iyi">    <span class="w">with</span> kilit:
+</span><span class="ln">        <span class="w">if</span> bakiye &gt;= miktar:
+</span><span class="ln">            time.sleep(<span class="n">0.1</span>)
+</span><span class="ln">            bakiye -= miktar
+</span><span class="ln">            print(<span class="s">f"{isim} {miktar} TL çekti. Kalan: {bakiye} TL"</span>)
+</span><span class="ln">        <span class="w">else</span>:
+</span><span class="ln">            print(<span class="s">f"{isim}: Yetersiz bakiye"</span>)
+</span><span class="ln">
+</span><span class="ln"><span class="w">for</span> isim <span class="w">in</span> [<span class="s">"Ahmet"</span>, <span class="s">"Eşi"</span>]:
+</span><span class="ln">    threading.Thread(target=para_cek, args=(isim, <span class="n">800</span>)).start()
+</span></code></pre>
+    <h3>Satır satır ne yapıyor?</h3>
+    <ul class="satirlar">
+      <li><b>4</b><span>Kilit oluşturulur.</span></li>
+      <li><b>8</b><span>Kilidi al. Doluysa bekle. İçerideki satırlar bitince kilit kendiliğinden açılır.</span></li>
+      <li><b>14</b><span>İkinci kişi artık güncel bakiyeyi (200 TL) görür ve para çekemez.</span></li>
+    </ul>
+    <p class="kod-ad">Ekran çıktısı</p>
+<pre class="code out"><code>Ahmet 800 TL çekti. Kalan: 200 TL
+Eşi: Yetersiz bakiye</code></pre>
+    <div class="callout iyi"><p><b>Senkronizasyon</b> budur: thread'lerin ortak veriyi sırayla kullanmasını sağlamak. Bedeli, thread'lerin bazen birbirini beklemesidir.</p></div>
     <p><b>Nerede kullanılır?</b> Aynı dosyaya veya aynı veritabanı satırına aynı anda yazma ihtimali olan her yerde.</p>
   </section>
 
+  <section id="kilit-c">
+    <h2>7. Aynı kilit sayaçta ve C dilinde</h2>
+    <p>4. bölümdeki sayaca da aynı kilidi ekleyelim. Sadece yeşil satırlar yeni:</p>
+    <p class="kod-ad">Python: kilitli sayaç (değişen kısım)</p>
+<pre class="code num" data-run="sayac2"><code style="counter-reset:satir 3"><span class="ln">sayac = <span class="n">0</span>
+</span><span class="ln iyi">kilit = threading.Lock()
+</span><span class="ln">
+</span><span class="ln"><span class="w">def</span> artir():
+</span><span class="ln">    <span class="w">global</span> sayac
+</span><span class="ln">    <span class="w">for</span> i <span class="w">in</span> range(<span class="n">10000</span>):
+</span><span class="ln iyi">        <span class="w">with</span> kilit:
+</span><span class="ln">            okunan = sayac
+</span><span class="ln">            time.sleep(<span class="n">0</span>)
+</span><span class="ln">            sayac = okunan + <span class="n">1</span>
+</span></code></pre>
+    <p class="kod-ad">Ekran çıktısı</p>
+<pre class="code out"><code>Beklenen: 20000
+Çıkan: 20000</code></pre>
+    <p>Hiçbir artırma kaybolmadı, sonuç tam <b>20.000</b>.</p>
+    <h3>C dilinde (Linux, pthread)</h3>
+    <p>İsimler farklı, mantık aynı. Bu parça sadece karşılaştırma içindir:</p>
+    <p class="kod-ad">C: aynı kilit (parça)</p>
+<pre class="code num"><code style="counter-reset:satir 0"><span class="ln iyi">pthread_mutex_lock(&amp;kilit);      <span class="c">/* kilidi al */</span>
+</span><span class="ln">sayac = sayac + <span class="n">1</span>;               <span class="c">/* kritik bölge */</span>
+</span><span class="ln iyi">pthread_mutex_unlock(&amp;kilit);    <span class="c">/* kilidi bırak */</span>
+</span></code></pre>
+    <div class="tbl"><table>
+      <thead><tr><th>İşlem</th><th>Python</th><th>C (pthread)</th></tr></thead>
+      <tbody>
+        <tr><td>Başlat</td><td><code>start()</code></td><td><code>pthread_create()</code></td></tr>
+        <tr><td>Bitmesini bekle</td><td><code>join()</code></td><td><code>pthread_join()</code></td></tr>
+        <tr><td>Kilitle / aç</td><td><code>with kilit:</code></td><td><code>pthread_mutex_lock()</code> / <code>unlock()</code></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
   <section id="semafor">
-    <h2>5. Semafor (Semaphore)</h2>
-    <p>Mutex içeri bir thread alır. Semafor ise <b>belirli sayıda</b> thread alır: sayaç dolana kadar girişe izin verir, dolunca yeni gelenleri bekletir. Kapasitesi sınırlı bir otopark gibi.</p>
-<pre class="code" data-run="semafor"><code>import threading, time
-
-<span class="k">otopark = threading.Semaphore(2)</span>     <span class="c"># Sadece 2 araçlık otopark</span>
-
-def araba(isim):
-    print(f"[{isim}] yer arıyor...")
-    <span class="k">with otopark:</span>                    <span class="c"># Yer yoksa bekler</span>
-        print(f"[{isim}] PARK ETTİ.")
-        time.sleep(2)
-        print(f"[{isim}] çıktı, yer boşaldı.")
-
-for i in range(1, 6):                   <span class="c"># 5 araba aynı anda geliyor</span>
-    threading.Thread(target=araba, args=(f"Araba {i}",)).start()</code></pre>
-    <p><b>Gerçek hayat:</b> Sunucuya aynı anda bağlanan kullanıcı sayısını sınırlamak; örneğin aynı anda en fazla 100 kişi dosya indirebilir.</p>
+    <h2>8. Semafor: otopark</h2>
+    <p>Mutex içeri tek thread alır. <b>Semafor</b> ise belirli sayıda thread alır. Yer varsa girilir, yoksa biri çıkana kadar beklenir. Burada 2 yer ve 5 araba var:</p>
+    <p class="kod-ad">Python: otopark</p>
+<pre class="code num" data-run="semafor"><code style="counter-reset:satir 0"><span class="ln"><span class="w">import</span> threading, time
+</span><span class="ln">
+</span><span class="ln iyi">otopark = threading.Semaphore(<span class="n">2</span>)
+</span><span class="ln">
+</span><span class="ln"><span class="w">def</span> araba(isim):
+</span><span class="ln">    print(<span class="s">f"[{isim}] yer arıyor..."</span>)
+</span><span class="ln iyi">    <span class="w">with</span> otopark:
+</span><span class="ln">        print(<span class="s">f"[{isim}] PARK ETTİ."</span>)
+</span><span class="ln">        time.sleep(<span class="n">2</span>)
+</span><span class="ln">        print(<span class="s">f"[{isim}] çıktı, yer boşaldı."</span>)
+</span><span class="ln">
+</span><span class="ln"><span class="w">for</span> i <span class="w">in</span> range(<span class="n">1</span>, <span class="n">6</span>):
+</span><span class="ln">    threading.Thread(target=araba, args=(<span class="s">f"Araba {i}"</span>,)).start()
+</span></code></pre>
+    <h3>Satır satır ne yapıyor?</h3>
+    <ul class="satirlar">
+      <li><b>3</b><span>2 araçlık otopark.</span></li>
+      <li><b>7</b><span>Yer varsa gir, yoksa bekle. Çıkınca yer boşalır.</span></li>
+    </ul>
+    <p class="kod-ad">Ekran çıktısı</p>
+<pre class="code out"><code>[Araba 1] yer arıyor...
+[Araba 1] PARK ETTİ.
+[Araba 2] yer arıyor...
+[Araba 2] PARK ETTİ.
+[Araba 3] yer arıyor...
+[Araba 4] yer arıyor...
+[Araba 5] yer arıyor...
+[Araba 1] çıktı, yer boşaldı.
+[Araba 3] PARK ETTİ.
+[Araba 2] çıktı, yer boşaldı.
+[Araba 4] PARK ETTİ.
+[Araba 3] çıktı, yer boşaldı.
+[Araba 4] çıktı, yer boşaldı.
+[Araba 5] PARK ETTİ.
+[Araba 5] çıktı, yer boşaldı.</code></pre>
+    <p>İçeride hiçbir zaman 2'den fazla araba olmadı.</p>
+    <div class="callout "><p><b>Gerçek hayat:</b> Sunucuya aynı anda bağlanan kullanıcı sayısını sınırlamak; örneğin aynı anda en fazla 100 kişi dosya indirebilir.</p></div>
   </section>
 
   <section id="kosul">
-    <h2>6. Koşul değişkeni (Condition)</h2>
-    <p>Thread bir durumu "oldu mu?" diye sürekli kontrol edip işlemciyi yormaz. <code>wait()</code> ile uyur; diğer thread işini bitirince <code>notify()</code> ile onu uyandırır.</p>
-<pre class="code" data-run="kosul"><code>import threading, time
-
-<span class="k">mutfak_zili = threading.Condition()</span>
-yemek_hazir = False
-
-def garson():
-    with mutfak_zili:
-        while not yemek_hazir:
-            <span class="k">mutfak_zili.wait()</span>          <span class="c"># Uyur, işlemciyi yormaz</span>
-        print("Garson: Zili duydum, yemeği götürüyorum!")
-
-def asci():
-    global yemek_hazir
-    time.sleep(2)                       <span class="c"># Yemek yapılıyor</span>
-    with mutfak_zili:
-        yemek_hazir = True
-        print("Aşçı: Yemek hazır!")
-        <span class="k">mutfak_zili.notify()</span>            <span class="c"># Zili çal</span>
-
-threading.Thread(target=garson).start()
-threading.Thread(target=asci).start()</code></pre>
-    <p><b>Gerçek hayat:</b> Mesajlaşma uygulamaları sunucuyu sürekli sorgulamaz; yeni mesaj gelene kadar bekler, gelince anında tepki verir.</p>
+    <h2>9. Koşul değişkeni: garson ve aşçı</h2>
+    <p>Garson sürekli "yemek oldu mu?" diye sormaz. Uyur, aşçı zili çalınca uyanır. <b>Koşul değişkeni</b> (Condition) bu zildir.</p>
+    <p class="kod-ad">Python: garson ve aşçı</p>
+<pre class="code num" data-run="kosul"><code style="counter-reset:satir 0"><span class="ln"><span class="w">import</span> threading, time
+</span><span class="ln">
+</span><span class="ln">mutfak_zili = threading.Condition()
+</span><span class="ln">yemek_hazir = <span class="w">False</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">def</span> garson():
+</span><span class="ln">    <span class="w">with</span> mutfak_zili:
+</span><span class="ln">        <span class="w">while</span> <span class="w">not</span> yemek_hazir:
+</span><span class="ln iyi">            mutfak_zili.wait()
+</span><span class="ln">        print(<span class="s">"Garson: Zili duydum, yemeği götürüyorum!"</span>)
+</span><span class="ln">
+</span><span class="ln"><span class="w">def</span> asci():
+</span><span class="ln">    <span class="w">global</span> yemek_hazir
+</span><span class="ln">    time.sleep(<span class="n">2</span>)
+</span><span class="ln">    <span class="w">with</span> mutfak_zili:
+</span><span class="ln">        yemek_hazir = <span class="w">True</span>
+</span><span class="ln">        print(<span class="s">"Aşçı: Yemek hazır!"</span>)
+</span><span class="ln iyi">        mutfak_zili.notify()
+</span><span class="ln">
+</span><span class="ln">threading.Thread(target=garson).start()
+</span><span class="ln">threading.Thread(target=asci).start()
+</span></code></pre>
+    <h3>Satır satır ne yapıyor?</h3>
+    <ul class="satirlar">
+      <li><b>8</b><span>Yemek hazır değilse bekle. Uyanınca tekrar kontrol et.</span></li>
+      <li><b>9</b><span>Uyu. İşlemciyi yormaz.</span></li>
+      <li><b>18</b><span>Zili çal, bekleyeni uyandır.</span></li>
+    </ul>
+    <p class="kod-ad">Ekran çıktısı</p>
+<pre class="code out"><code>Aşçı: Yemek hazır!
+Garson: Zili duydum, yemeği götürüyorum!</code></pre>
+    <div class="callout "><p><b>Gerçek hayat:</b> Mesajlaşma uygulaması yeni mesaj gelene kadar bekler, gelince hemen gösterir.</p></div>
   </section>
 
   <section id="olay">
-    <h2>7. Olay (Event)</h2>
-    <p>Hakem ve koşucular gibi: thread'ler <code>wait()</code> satırında bekletilir. Ana program (hakem) <code>set()</code> ile yeşil ışığı yaktığı anda hepsi <b>aynı anda</b> çalışmaya başlar.</p>
-<pre class="code" data-run="olay"><code>import threading, time
-
-<span class="k">baslangic_silahi = threading.Event()</span>
-
-def kosucu(isim):
-    print(f"[{isim}] çizgide bekliyor...")
-    <span class="k">baslangic_silahi.wait()</span>             <span class="c"># Sinyali bekle</span>
-    print(f"[{isim}] KOŞMAYA BAŞLADI!")
-
-for isim in ["Usain", "Tyson", "Justin"]:
-    threading.Thread(target=kosucu, args=(isim,)).start()
-
-time.sleep(2)
-print("Hakem: Başla!")
-<span class="k">baslangic_silahi.set()</span>                  <span class="c"># Hepsi aynı anda başlar</span></code></pre>
-    <p><b>Gerçek hayat:</b> Sistem açılırken veritabanı ve ayarlar yüklenene kadar servisler bekler; sistem hazır olunca hepsi birlikte başlar.</p>
+    <h2>10. Olay (Event): hakem ve koşucular</h2>
+    <p>Koşucular çizgide bekler. Hakem işareti verince hepsi birden başlar. <b>Olay</b>, tek sinyalle bekleyen bütün thread'leri başlatır.</p>
+    <p class="kod-ad">Python: yarış başlangıcı</p>
+<pre class="code num" data-run="olay"><code style="counter-reset:satir 0"><span class="ln"><span class="w">import</span> threading, time
+</span><span class="ln">
+</span><span class="ln">baslangic_silahi = threading.Event()
+</span><span class="ln">
+</span><span class="ln"><span class="w">def</span> kosucu(isim):
+</span><span class="ln">    print(<span class="s">f"[{isim}] çizgide bekliyor..."</span>)
+</span><span class="ln iyi">    baslangic_silahi.wait()
+</span><span class="ln">    print(<span class="s">f"[{isim}] KOŞMAYA BAŞLADI!"</span>)
+</span><span class="ln">
+</span><span class="ln"><span class="w">for</span> isim <span class="w">in</span> [<span class="s">"Usain"</span>, <span class="s">"Tyson"</span>, <span class="s">"Justin"</span>]:
+</span><span class="ln">    threading.Thread(target=kosucu, args=(isim,)).start()
+</span><span class="ln">
+</span><span class="ln">time.sleep(<span class="n">2</span>)
+</span><span class="ln">print(<span class="s">"Hakem: Başla!"</span>)
+</span><span class="ln iyi">baslangic_silahi.set()
+</span></code></pre>
+    <h3>Satır satır ne yapıyor?</h3>
+    <ul class="satirlar">
+      <li><b>3</b><span>Başlangıç işareti. Başta kapalıdır.</span></li>
+      <li><b>7</b><span>İşaret verilene kadar bekle.</span></li>
+      <li><b>15</b><span>İşareti ver, hepsi başlasın.</span></li>
+    </ul>
+    <p class="kod-ad">Ekran çıktısı</p>
+<pre class="code out"><code>[Usain] çizgide bekliyor...
+[Tyson] çizgide bekliyor...
+[Justin] çizgide bekliyor...
+Hakem: Başla!
+[Usain] KOŞMAYA BAŞLADI!
+[Tyson] KOŞMAYA BAŞLADI!
+[Justin] KOŞMAYA BAŞLADI!</code></pre>
+    <div class="callout "><p><b>Gerçek hayat:</b> Ayarlar yüklenene kadar servisler bekler, sistem hazır olunca birlikte başlar.</p></div>
   </section>
 
   <section id="bariyer">
-    <h2>8. Bariyer (Barrier)</h2>
-    <p>Belirlenen sayıdaki thread'in ortak buluşma noktasıdır. Erken gelen thread tek başına devam edemez; son thread gelene kadar bariyerde bekler.</p>
-<pre class="code" data-run="bariyer"><code>import threading, time
+    <h2>11. Bariyer (Barrier): sinema</h2>
+    <p>Dört arkadaş sinemada buluşacak. Erken gelen tek başına girmez, dördüncü gelene kadar bekler. <b>Bariyer</b> bu buluşma noktasıdır.</p>
+    <p class="kod-ad">Python: sinemada buluşma</p>
+<pre class="code num" data-run="bariyer"><code style="counter-reset:satir 0"><span class="ln"><span class="w">import</span> threading, time
+</span><span class="ln">
+</span><span class="ln iyi">bariyer = threading.Barrier(<span class="n">4</span>)
+</span><span class="ln">
+</span><span class="ln"><span class="w">def</span> sinema(isim):
+</span><span class="ln">    print(isim, <span class="s">"sinemaya geldi."</span>)
+</span><span class="ln">    time.sleep(<span class="n">2</span>)
+</span><span class="ln">    print(isim, <span class="s">"arkadaşlarını bekliyor."</span>)
+</span><span class="ln iyi">    bariyer.wait()
+</span><span class="ln">    print(isim, <span class="s">"sinemaya girdi!"</span>)
+</span><span class="ln">
+</span><span class="ln"><span class="w">for</span> isim <span class="w">in</span> [<span class="s">"Ali"</span>, <span class="s">"Ayşe"</span>, <span class="s">"Mehmet"</span>, <span class="s">"Zeynep"</span>]:
+</span><span class="ln">    threading.Thread(target=sinema, args=(isim,)).start()
+</span></code></pre>
+    <h3>Satır satır ne yapıyor?</h3>
+    <ul class="satirlar">
+      <li><b>3</b><span>4 kişi toplanınca açılır.</span></li>
+      <li><b>9</b><span>Burada bekle. Dördüncü gelince hepsi devam eder.</span></li>
+    </ul>
+    <p class="kod-ad">Ekran çıktısı</p>
+<pre class="code out"><code>Ali sinemaya geldi.
+Ayşe sinemaya geldi.
+Mehmet sinemaya geldi.
+Zeynep sinemaya geldi.
+Zeynep arkadaşlarını bekliyor.
+Mehmet arkadaşlarını bekliyor.
+Ali arkadaşlarını bekliyor.
+Ayşe arkadaşlarını bekliyor.
+Ayşe sinemaya girdi!
+Ali sinemaya girdi!
+Zeynep sinemaya girdi!
+Mehmet sinemaya girdi!</code></pre>
+    <p><b>Olaydan farkı:</b> Olayda herkes bir işaret bekler. Bariyerde thread'ler birbirini bekler.</p>
+    <div class="callout "><p><b>Gerçek hayat:</b> Paralel hesaplamalarda (ör. hava durumu simülasyonu) 1. aşama herkes tarafından bitmeden kimse 2. aşamaya geçmez.</p></div>
+  </section>
 
-<span class="k">bariyer = threading.Barrier(4)</span>
-
-def sinema(isim):
-    print(isim, "sinemaya geldi.")
-    time.sleep(2)
-    print(isim, "arkadaşlarını bekliyor.")
-    <span class="k">bariyer.wait()</span>                       <span class="c"># 4 kişi olana kadar bekle</span>
-    print(isim, "sinemaya girdi!")
-
-for isim in ["Ali", "Ayşe", "Mehmet", "Zeynep"]:
-    threading.Thread(target=sinema, args=(isim,)).start()</code></pre>
-    <p><b>Gerçek hayat:</b> Paralel hesaplamalarda (ör. hava durumu simülasyonu) 1. aşama herkes tarafından bitmeden kimse 2. aşamaya geçmez.</p>
+  <section id="kilitlenme">
+    <h2>12. Dikkat: kilitlenme (deadlock)</h2>
+    <p>Masada bir çatal ve bir bıçak var. Yemek için ikisi de gerekiyor. Ali çatalı, Ayşe bıçağı aldı. Ali bıçağı, Ayşe çatalı bekliyor. İkisi de elindekini bırakmazsa <b>sonsuza kadar beklerler</b>. Buna <b>kilitlenme</b> denir.</p>
+    <div class="callout iyi"><p><b>Basit çözüm:</b> Herkes aynı sırayla alsın: önce çatal, sonra bıçak. Çatalı alamayan bıçağa da dokunmaz, böylece kimse takılı kalmaz. Programda da kilitler hep aynı sırayla alınır.</p></div>
   </section>
 
   <section id="ozet">
-    <h2>9. Özet tablo</h2>
-    <div class="tbl">
-    <table>
-      <thead><tr><th>Araç</th><th>Ne yapar?</th><th>Python</th><th>Örnek</th></tr></thead>
+    <h2>13. Kısa özet</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>Kavram</th><th>Tek cümleyle</th><th>Benzetme</th></tr></thead>
       <tbody>
-        <tr><td>Mutex</td><td>Kritik bölgeye aynı anda tek thread</td><td><code>Lock()</code></td><td>Banka hesabı</td></tr>
-        <tr><td>Semafor</td><td>Aynı anda en fazla N thread</td><td><code>Semaphore(n)</code></td><td>Otopark</td></tr>
-        <tr><td>Koşul</td><td>Bir durum gerçekleşene kadar uyur</td><td><code>Condition()</code></td><td>Garson ve aşçı</td></tr>
-        <tr><td>Olay</td><td>Tek sinyalle herkes başlar</td><td><code>Event()</code></td><td>Başlangıç silahı</td></tr>
-        <tr><td>Bariyer</td><td>N thread buluşunca birlikte devam</td><td><code>Barrier(n)</code></td><td>Sinema</td></tr>
+        <tr><td>Süreç</td><td>Çalışan program</td><td>Mutfak</td></tr>
+        <tr><td>Thread</td><td>Programın içinde iş yapan çalışan</td><td>Aşçı</td></tr>
+        <tr><td>Yarış koşulu</td><td>Aynı veriye aynı anda dokununca sonucun bozulması</td><td>Banka hesabı</td></tr>
+        <tr><td>Kritik bölge</td><td>Aynı anda tek thread'in girmesi gereken kod</td><td>Kabinin içi</td></tr>
+        <tr><td>Mutex</td><td>Tek kişilik kilit</td><td>Kabinin kilidi</td></tr>
+        <tr><td>Semafor</td><td>Belirli sayıda kişiye izin veren sayaç</td><td>Otopark</td></tr>
+        <tr><td>Koşul değişkeni</td><td>Bir şey olana kadar uyutur</td><td>Garson ve aşçı</td></tr>
+        <tr><td>Olay</td><td>Tek sinyalle herkesi başlatır</td><td>Hakem ve koşucular</td></tr>
+        <tr><td>Bariyer</td><td>Herkes gelince birlikte devam ettirir</td><td>Sinema</td></tr>
+        <tr><td>Kilitlenme</td><td>Thread'lerin birbirini sonsuza kadar beklemesi</td><td>Çatal ve bıçak</td></tr>
       </tbody>
-    </table>
-    </div>
+    </table></div>
   </section>
 
-  <section id="sss" class="faq">
-    <h2>Sık sorulan sorular</h2>
-    <details><summary>Süreç ile thread arasındaki fark nedir?</summary><p>Süreç kendi izole belleği olan bağımsız bir programdır. Thread bir sürecin içinde çalışır ve diğer thread'lerle ortak belleği paylaşır. Thread oluşturmak ve aralarında geçiş yapmak çok daha hızlıdır.</p></details>
-    <details><summary>Yarış koşulu nasıl önlenir?</summary><p>Ortak veriye erişen kod kritik bölge olarak kilitlenir. Python'da bunun en basit yolu <code>threading.Lock()</code> ile <code>with kilit:</code> bloğudur.</p></details>
-    <details><summary>Mutex ile semafor arasındaki fark nedir?</summary><p>Mutex aynı anda tek thread'e izin verir. Semafor belirlenen sayıda thread'e izin verir ve sayı dolunca yeni gelenleri bekletir.</p></details>
-    <details><summary>Event ile Barrier arasındaki fark nedir?</summary><p>Event'te thread'ler ana programın sinyalini bekler. Barrier'da thread'ler birbirini bekler ve belirlenen sayıya ulaşınca birlikte devam eder.</p></details>
+  <section id="sss">
+    <h2>14. Sorulabilecek sorular</h2>
+    <div class="faq">
+      <details><summary>Süreç ile thread arasındaki fark nedir?</summary><p>Süreçlerin belleği ayrıdır. Aynı sürecin thread'leri ise belleği paylaşır.</p></details>
+      <details><summary>Yarış koşulu neden oluşur?</summary><p>Bir thread veriyi okuyup yazmayı bitirmeden başka bir thread aynı veriyi kullandığı için.</p></details>
+      <details><summary>Her çalıştırmada neden farklı sonuç çıkabilir?</summary><p>Thread'lerin ne zaman çalışacağına işletim sistemi karar verir ve bu sıra her seferinde değişebilir.</p></details>
+      <details><summary>Mutex ile semaforun farkı nedir?</summary><p>Mutex aynı anda bir thread'e, semafor ise belirlenen sayıda thread'e izin verir.</p></details>
+      <details><summary>Olay ile bariyerin farkı nedir?</summary><p>Olayda thread'ler bir işaret bekler. Bariyerde birbirlerini bekler.</p></details>
+      <details><summary>Neden her yere kilit koymuyoruz?</summary><p>Kilit beklemeye yol açar ve programı yavaşlatır. Sadece ortak verinin değiştiği yere konur.</p></details>
+      <details><summary>Bu projede ne gösterdik?</summary><p>Kilit yokken sonuç 20.000 yerine 10141 çıktı. Kilit ekleyince tam 20.000 oldu.</p></details>
+    </div>
+    <h3 class="kaynak">Kaynaklar</h3>
+    <ul>
+      <li>Silberschatz, Galvin, Gagne: <i>Operating System Concepts</i></li>
+      <li>Python belgeleri, threading modülü: <a href="https://docs.python.org/3/library/threading.html" target="_blank" rel="noopener">docs.python.org</a></li>
+    </ul>
   </section>
 
   <p class="art-actions end"><a class="btn" href="/sunum/thread-ve-senkronizasyon/thread-basit-anlatim.pdf" target="_blank" rel="noopener">Basit anlatım (PDF)</a> <a class="btn btn-ghost" href="/sunum/thread-ve-senkronizasyon/thread-ayrintili-anlatim.pdf" target="_blank" rel="noopener">Ayrıntılı anlatım (PDF)</a> <a class="btn btn-ghost" href="/">Ana sayfaya dön</a></p>
@@ -368,8 +637,8 @@ for isim in ["Ali", "Ayşe", "Mehmet", "Zeynep"]:
 <script src="/js/main.js?v=20261218a"></script>
 <script>
 (function(){
-  /* Kayıt: [başlangıçtan geçen ms, satır] */
-  var K={"yaris":{"ad":"Banka kilitsiz","dosya":"banka_kilitsiz.py","cikti":[[102,"Eşi 800 TL çekti. Kalan: 200 TL"],[102,"Ahmet 800 TL çekti. Kalan: -600 TL"]]},"mutex":{"ad":"Banka kilitli","dosya":"banka_kilitli.py","cikti":[[102,"Ahmet 800 TL çekti. Kalan: 200 TL"],[102,"Eşi: Yetersiz bakiye"]]},"semafor":{"ad":"Otopark","dosya":"otopark.py","cikti":[[1,"[Araba 1] yer arıyor..."],[1,"[Araba 1] PARK ETTİ."],[1,"[Araba 2] yer arıyor..."],[1,"[Araba 2] PARK ETTİ."],[2,"[Araba 3] yer arıyor..."],[2,"[Araba 4] yer arıyor..."],[2,"[Araba 5] yer arıyor..."],[2002,"[Araba 1] çıktı, yer boşaldı."],[2002,"[Araba 3] PARK ETTİ."],[2002,"[Araba 2] çıktı, yer boşaldı."],[2002,"[Araba 4] PARK ETTİ."],[4002,"[Araba 3] çıktı, yer boşaldı."],[4003,"[Araba 5] PARK ETTİ."],[4003,"[Araba 4] çıktı, yer boşaldı."],[6003,"[Araba 5] çıktı, yer boşaldı."]]},"kosul":{"ad":"Garson ve aşçı","dosya":"garson_asci.py","cikti":[[2002,"Aşçı: Yemek hazır!"],[2002,"Garson: Zili duydum, yemeği götürüyorum!"]]},"olay":{"ad":"Hakem ve koşucular","dosya":"yaris_basla.py","cikti":[[1,"[Usain] çizgide bekliyor..."],[1,"[Tyson] çizgide bekliyor..."],[1,"[Justin] çizgide bekliyor..."],[2002,"Hakem: Başla!"],[2002,"[Usain] KOŞMAYA BAŞLADI!"],[2002,"[Tyson] KOŞMAYA BAŞLADI!"],[2002,"[Justin] KOŞMAYA BAŞLADI!"]]},"bariyer":{"ad":"Sinema","dosya":"sinema.py","cikti":[[1,"Ali sinemaya geldi."],[2,"Ayşe sinemaya geldi."],[2,"Mehmet sinemaya geldi."],[2,"Zeynep sinemaya geldi."],[2001,"Ali arkadaşlarını bekliyor."],[2002,"Ayşe arkadaşlarını bekliyor."],[2002,"Zeynep arkadaşlarını bekliyor."],[2002,"Mehmet arkadaşlarını bekliyor."],[2002,"Mehmet sinemaya girdi!"],[2003,"Ali sinemaya girdi!"],[2003,"Ayşe sinemaya girdi!"],[2003,"Zeynep sinemaya girdi!"]]}};
+  /* Satırlar PDF'teki kayıtlı çıktılardır. [ms, satır]: süreler aynı kodun ayrı bir çalıştırmasından ölçüldü. */
+  var K={"asci":{"ad":"İki aşçı","dosya":"iki_asci.py","cikti":[[2,"Çorba başladı"],[2,"Salata başladı"],[1003,"Salata hazır"],[2002,"Çorba hazır"],[2002,"Yemekler tamam"]]},"sayac1":{"ad":"Sayaç kilitsiz","dosya":"sayac_kilitsiz.py","cikti":[[16,"Beklenen: 20000"],[16,"Çıkan: 10141"]]},"yaris":{"ad":"Banka kilitsiz","dosya":"banka_kilitsiz.py","cikti":[[102,"Eşi 800 TL çekti. Kalan: 200 TL"],[102,"Ahmet 800 TL çekti. Kalan: -600 TL"]]},"mutex":{"ad":"Banka kilitli","dosya":"banka_kilitli.py","cikti":[[102,"Ahmet 800 TL çekti. Kalan: 200 TL"],[102,"Eşi: Yetersiz bakiye"]]},"sayac2":{"ad":"Sayaç kilitli","dosya":"sayac_kilitli.py","cikti":[[40,"Beklenen: 20000"],[40,"Çıkan: 20000"]]},"semafor":{"ad":"Otopark","dosya":"otopark.py","cikti":[[2,"[Araba 1] yer arıyor..."],[2,"[Araba 1] PARK ETTİ."],[3,"[Araba 2] yer arıyor..."],[3,"[Araba 2] PARK ETTİ."],[3,"[Araba 3] yer arıyor..."],[3,"[Araba 4] yer arıyor..."],[4,"[Araba 5] yer arıyor..."],[2003,"[Araba 1] çıktı, yer boşaldı."],[2003,"[Araba 3] PARK ETTİ."],[2003,"[Araba 2] çıktı, yer boşaldı."],[2003,"[Araba 4] PARK ETTİ."],[4004,"[Araba 3] çıktı, yer boşaldı."],[4004,"[Araba 4] çıktı, yer boşaldı."],[4004,"[Araba 5] PARK ETTİ."],[6004,"[Araba 5] çıktı, yer boşaldı."]]},"kosul":{"ad":"Garson ve aşçı","dosya":"garson_asci.py","cikti":[[2002,"Aşçı: Yemek hazır!"],[2002,"Garson: Zili duydum, yemeği götürüyorum!"]]},"olay":{"ad":"Hakem ve koşucular","dosya":"yaris_basla.py","cikti":[[1,"[Usain] çizgide bekliyor..."],[2,"[Tyson] çizgide bekliyor..."],[2,"[Justin] çizgide bekliyor..."],[2003,"Hakem: Başla!"],[2003,"[Usain] KOŞMAYA BAŞLADI!"],[2003,"[Tyson] KOŞMAYA BAŞLADI!"],[2003,"[Justin] KOŞMAYA BAŞLADI!"]]},"bariyer":{"ad":"Sinema","dosya":"sinema.py","cikti":[[1,"Ali sinemaya geldi."],[2,"Ayşe sinemaya geldi."],[2,"Mehmet sinemaya geldi."],[2,"Zeynep sinemaya geldi."],[2002,"Zeynep arkadaşlarını bekliyor."],[2002,"Mehmet arkadaşlarını bekliyor."],[2002,"Ali arkadaşlarını bekliyor."],[2003,"Ayşe arkadaşlarını bekliyor."],[2003,"Ayşe sinemaya girdi!"],[2003,"Ali sinemaya girdi!"],[2003,"Zeynep sinemaya girdi!"],[2003,"Mehmet sinemaya girdi!"]]}};
   var $=function(i){return document.getElementById(i)},el=$('term'),log=$('term-log'),fab=$('term-open'),ex=$('term-ex'),durum=$('term-durum');
   var genis=matchMedia('(min-width:1100px)'),bekleyen=[];
   function goster(a){
@@ -379,12 +648,13 @@ for isim in ["Ali", "Ayşe", "Mehmet", "Zeynep"]:
   function durdur(){bekleyen.forEach(clearTimeout);bekleyen=[];durum.textContent='';sec('')}
   function sec(id){[].forEach.call(ex.children,function(b){b.setAttribute('aria-pressed',b.dataset.id===id)})}
   function yaz(s,c){var p=document.createElement('p');p.textContent=s;if(c)p.className=c;log.appendChild(p);log.scrollTop=log.scrollHeight}
+  function kotu(s){return /Kalan: -/.test(s)||(/^Çıkan: /.test(s)&&s!=='Çıkan: 20000')}
   function calistir(id){
     var k=K[id],son=k.cikti[k.cikti.length-1][0];
     durdur();goster(true);sec(id);durum.textContent='çalışıyor…';
     yaz('python '+k.dosya,'cmd');
-    k.cikti.forEach(function(x){bekleyen.push(setTimeout(function(){yaz(x[1],/Kalan: -/.test(x[1])?'bad':'')},x[0]))});
-    bekleyen.push(setTimeout(function(){yaz('Bitti · '+(son/1000).toFixed(1).replace('.',',')+' sn','msg');durdur()},son+60));
+    k.cikti.forEach(function(x){bekleyen.push(setTimeout(function(){yaz(x[1],kotu(x[1])?'bad':'')},x[0]))});
+    bekleyen.push(setTimeout(function(){yaz('Bitti · '+(son/1000).toFixed(son<95?2:1).replace('.',',')+' sn','msg');durdur()},son+60));
   }
   Object.keys(K).forEach(function(id){
     var b=document.createElement('button');b.type='button';b.textContent=K[id].ad;b.dataset.id=id;b.setAttribute('aria-pressed','false');
