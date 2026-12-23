@@ -71,6 +71,35 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Onest:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="/css/style.css?v=20261218a">
+  <style>
+/* ---- Python terminali: kayıtlı çıktıları oynatır (görünüm SQL sunumuyla aynı) ---- */
+.term{--tbg:#070d1b;--tbar:#0d1628;--tfg:#e6ebf5;--tmut:#8d9ab5;--tline:#1d2a45;--mono:ui-monospace,"Cascadia Code",Consolas,monospace;position:fixed;z-index:30;background:var(--tbg);color:var(--tfg);display:flex;flex-direction:column;font:14px/1.6 var(--mono)}
+.term[hidden],.term-fab[hidden]{display:none}
+@media(min-width:1100px){.term{top:0;right:0;bottom:0;width:420px;border-left:1px solid var(--tline)}body.term-on{padding-right:420px}}
+@media(max-width:1099px){.term{left:0;right:0;bottom:0;height:min(65vh,560px);border-top:1px solid var(--tline);border-radius:18px 18px 0 0;overflow:hidden;box-shadow:0 -24px 60px -12px rgba(0,0,0,.55)}}
+.term-head{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--tbar);border-bottom:1px solid var(--tline);font-family:var(--body)}
+.term-head i{width:11px;height:11px;border-radius:50%;flex:none}
+.term-head b{font-weight:600;font-size:14px;margin-left:6px}
+.term-head span{flex:1;color:var(--tmut);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.term button{font:600 14px var(--body);border:1px solid var(--tline);background:none;color:var(--tfg);border-radius:10px;min-height:36px;padding:4px 12px;cursor:pointer}
+.term button:hover{border-color:var(--tmut)}
+.term-head #term-close{width:36px;padding:0;font-size:20px;line-height:1}
+.term-ex{display:flex;flex-wrap:wrap;gap:6px;padding:12px;border-bottom:1px solid var(--tline)}
+.term .term-ex button[aria-pressed=true]{background:linear-gradient(135deg,#FF8A3D,#F36F21);color:#1a0d03;border-color:transparent}
+.term-log{flex:1;overflow:auto;padding:12px 14px;overscroll-behavior:contain}
+.term-log p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.term-log .cmd{margin-top:16px}
+.term-log .cmd:first-child{margin-top:0}
+.term-log .cmd::before{content:"$ ";color:#FF8A3D}
+.term-log .bad{color:#ff7a59;font-weight:600}
+.term-log .msg{color:var(--tmut);font-size:13px}
+.term-note{margin:0;padding:10px 14px;border-top:1px solid var(--tline);background:var(--tbar);color:var(--tmut);font:13px/1.5 var(--body)}
+.term :focus-visible{outline:2px solid #FFC857;outline-offset:2px}
+.term-fab{position:fixed;right:16px;bottom:16px;z-index:29;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 18px;border-radius:999px;border:1px solid #1d2a45;background:#070d1b;color:#e6ebf5;font:600 15px var(--body);cursor:pointer;box-shadow:0 12px 30px -8px rgba(0,0,0,.5)}
+.term-fab span{font-family:ui-monospace,Consolas,monospace;color:#FF8A3D}
+.run-bar{margin:-10px 0 22px}
+.run-bar .btn{padding:10px 18px;font-size:15px}
+  </style>
 </head>
 <body>
 
@@ -161,7 +190,7 @@
       <p>Ortak hesapta 1000 TL var. Biri ATM'den, diğeri telefondan aynı anda 800 TL çekiyor. İki işlem de bakiyeyi 1000 okur, ikisi de onay alır ve banka toplam 1600 TL öder.</p>
       <p class="big">−600 TL</p>
     </div>
-<pre class="code"><code><span class="c"># Kilit YOK: iki thread aynı bakiyeyi okur</span>
+<pre class="code" data-run="yaris"><code><span class="c"># Kilit YOK: iki thread aynı bakiyeyi okur</span>
 import threading, time
 
 bakiye = 1000
@@ -181,7 +210,7 @@ for isim in ["Ahmet", "Eşi"]:
   <section id="mutex">
     <h2>4. Mutex (Lock / Kilit)</h2>
     <p>Çözüm <b>karşılıklı dışlama</b>dır (mutual exclusion). Mutex, kritik bölgenin kapısındaki kilittir: içeri giren ilk thread kapıyı kilitler, işi bitene kadar diğerleri kapıda bekler.</p>
-<pre class="code"><code>import threading, time
+<pre class="code" data-run="mutex"><code>import threading, time
 
 bakiye = 1000
 <span class="k">kilit = threading.Lock()</span>
@@ -205,7 +234,7 @@ for isim in ["Ahmet", "Eşi"]:
   <section id="semafor">
     <h2>5. Semafor (Semaphore)</h2>
     <p>Mutex içeri bir thread alır. Semafor ise <b>belirli sayıda</b> thread alır: sayaç dolana kadar girişe izin verir, dolunca yeni gelenleri bekletir. Kapasitesi sınırlı bir otopark gibi.</p>
-<pre class="code"><code>import threading, time
+<pre class="code" data-run="semafor"><code>import threading, time
 
 <span class="k">otopark = threading.Semaphore(2)</span>     <span class="c"># Sadece 2 araçlık otopark</span>
 
@@ -224,7 +253,7 @@ for i in range(1, 6):                   <span class="c"># 5 araba aynı anda gel
   <section id="kosul">
     <h2>6. Koşul değişkeni (Condition)</h2>
     <p>Thread bir durumu "oldu mu?" diye sürekli kontrol edip işlemciyi yormaz. <code>wait()</code> ile uyur; diğer thread işini bitirince <code>notify()</code> ile onu uyandırır.</p>
-<pre class="code"><code>import threading, time
+<pre class="code" data-run="kosul"><code>import threading, time
 
 <span class="k">mutfak_zili = threading.Condition()</span>
 yemek_hazir = False
@@ -251,7 +280,7 @@ threading.Thread(target=asci).start()</code></pre>
   <section id="olay">
     <h2>7. Olay (Event)</h2>
     <p>Hakem ve koşucular gibi: thread'ler <code>wait()</code> satırında bekletilir. Ana program (hakem) <code>set()</code> ile yeşil ışığı yaktığı anda hepsi <b>aynı anda</b> çalışmaya başlar.</p>
-<pre class="code"><code>import threading, time
+<pre class="code" data-run="olay"><code>import threading, time
 
 <span class="k">baslangic_silahi = threading.Event()</span>
 
@@ -272,7 +301,7 @@ print("Hakem: Başla!")
   <section id="bariyer">
     <h2>8. Bariyer (Barrier)</h2>
     <p>Belirlenen sayıdaki thread'in ortak buluşma noktasıdır. Erken gelen thread tek başına devam edemez; son thread gelene kadar bariyerde bekler.</p>
-<pre class="code"><code>import threading, time
+<pre class="code" data-run="bariyer"><code>import threading, time
 
 <span class="k">bariyer = threading.Barrier(4)</span>
 
@@ -316,6 +345,14 @@ for isim in ["Ali", "Ayşe", "Mehmet", "Zeynep"]:
 </article>
 </main>
 
+<aside class="term" id="term" aria-label="Python terminali" hidden>
+  <div class="term-head"><i style="background:#F36F21"></i><i style="background:#FF8A3D"></i><i style="background:#FFD95A"></i><b>Python terminali</b><span id="term-durum" role="status"></span><button type="button" id="term-sil">Temizle</button><button type="button" id="term-close" aria-label="Terminali kapat">×</button></div>
+  <div class="term-ex" id="term-ex" role="group" aria-label="Hazır örnekler"></div>
+  <div class="term-log" id="term-log" aria-live="polite" tabindex="0" aria-label="Çıktı"></div>
+  <p class="term-note">Çıktılar bu kodların gerçek Python çalıştırmasından kaydedildi. Kendi bilgisayarında satırların sırası değişebilir.</p>
+</aside>
+<button class="term-fab" id="term-open" type="button" hidden><span>&gt;_</span>Terminal</button>
+
 <footer class="foot">
   <div class="wrap foot-grid">
     <div>
@@ -329,5 +366,42 @@ for isim in ["Ali", "Ayşe", "Mehmet", "Zeynep"]:
 </footer>
 
 <script src="/js/main.js?v=20261218a"></script>
+<script>
+(function(){
+  /* Kayıt: [başlangıçtan geçen ms, satır] */
+  var K={"yaris":{"ad":"Banka kilitsiz","dosya":"banka_kilitsiz.py","cikti":[[102,"Eşi 800 TL çekti. Kalan: 200 TL"],[102,"Ahmet 800 TL çekti. Kalan: -600 TL"]]},"mutex":{"ad":"Banka kilitli","dosya":"banka_kilitli.py","cikti":[[102,"Ahmet 800 TL çekti. Kalan: 200 TL"],[102,"Eşi: Yetersiz bakiye"]]},"semafor":{"ad":"Otopark","dosya":"otopark.py","cikti":[[1,"[Araba 1] yer arıyor..."],[1,"[Araba 1] PARK ETTİ."],[1,"[Araba 2] yer arıyor..."],[1,"[Araba 2] PARK ETTİ."],[2,"[Araba 3] yer arıyor..."],[2,"[Araba 4] yer arıyor..."],[2,"[Araba 5] yer arıyor..."],[2002,"[Araba 1] çıktı, yer boşaldı."],[2002,"[Araba 3] PARK ETTİ."],[2002,"[Araba 2] çıktı, yer boşaldı."],[2002,"[Araba 4] PARK ETTİ."],[4002,"[Araba 3] çıktı, yer boşaldı."],[4003,"[Araba 5] PARK ETTİ."],[4003,"[Araba 4] çıktı, yer boşaldı."],[6003,"[Araba 5] çıktı, yer boşaldı."]]},"kosul":{"ad":"Garson ve aşçı","dosya":"garson_asci.py","cikti":[[2002,"Aşçı: Yemek hazır!"],[2002,"Garson: Zili duydum, yemeği götürüyorum!"]]},"olay":{"ad":"Hakem ve koşucular","dosya":"yaris_basla.py","cikti":[[1,"[Usain] çizgide bekliyor..."],[1,"[Tyson] çizgide bekliyor..."],[1,"[Justin] çizgide bekliyor..."],[2002,"Hakem: Başla!"],[2002,"[Usain] KOŞMAYA BAŞLADI!"],[2002,"[Tyson] KOŞMAYA BAŞLADI!"],[2002,"[Justin] KOŞMAYA BAŞLADI!"]]},"bariyer":{"ad":"Sinema","dosya":"sinema.py","cikti":[[1,"Ali sinemaya geldi."],[2,"Ayşe sinemaya geldi."],[2,"Mehmet sinemaya geldi."],[2,"Zeynep sinemaya geldi."],[2001,"Ali arkadaşlarını bekliyor."],[2002,"Ayşe arkadaşlarını bekliyor."],[2002,"Zeynep arkadaşlarını bekliyor."],[2002,"Mehmet arkadaşlarını bekliyor."],[2002,"Mehmet sinemaya girdi!"],[2003,"Ali sinemaya girdi!"],[2003,"Ayşe sinemaya girdi!"],[2003,"Zeynep sinemaya girdi!"]]}};
+  var $=function(i){return document.getElementById(i)},el=$('term'),log=$('term-log'),fab=$('term-open'),ex=$('term-ex'),durum=$('term-durum');
+  var genis=matchMedia('(min-width:1100px)'),bekleyen=[];
+  function goster(a){
+    el.hidden=!a;fab.hidden=a;document.body.classList.toggle('term-on',a);
+    if(!a)durdur();
+  }
+  function durdur(){bekleyen.forEach(clearTimeout);bekleyen=[];durum.textContent='';sec('')}
+  function sec(id){[].forEach.call(ex.children,function(b){b.setAttribute('aria-pressed',b.dataset.id===id)})}
+  function yaz(s,c){var p=document.createElement('p');p.textContent=s;if(c)p.className=c;log.appendChild(p);log.scrollTop=log.scrollHeight}
+  function calistir(id){
+    var k=K[id],son=k.cikti[k.cikti.length-1][0];
+    durdur();goster(true);sec(id);durum.textContent='çalışıyor…';
+    yaz('python '+k.dosya,'cmd');
+    k.cikti.forEach(function(x){bekleyen.push(setTimeout(function(){yaz(x[1],/Kalan: -/.test(x[1])?'bad':'')},x[0]))});
+    bekleyen.push(setTimeout(function(){yaz('Bitti · '+(son/1000).toFixed(1).replace('.',',')+' sn','msg');durdur()},son+60));
+  }
+  Object.keys(K).forEach(function(id){
+    var b=document.createElement('button');b.type='button';b.textContent=K[id].ad;b.dataset.id=id;b.setAttribute('aria-pressed','false');
+    b.onclick=function(){calistir(id)};ex.appendChild(b);
+  });
+  document.querySelectorAll('pre[data-run]').forEach(function(p){
+    var d=document.createElement('div'),b=document.createElement('button');
+    d.className='run-bar';b.type='button';b.className='btn btn-ghost';b.textContent='Terminalde çalıştır';
+    b.onclick=function(){calistir(p.dataset.run)};d.appendChild(b);p.after(d);
+  });
+  $('term-close').onclick=function(){goster(false);fab.focus({preventScroll:true})};
+  $('term-sil').onclick=function(){durdur();log.textContent=''};
+  fab.onclick=function(){goster(true);ex.firstChild.focus({preventScroll:true})};
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!el.hidden&&!genis.matches){goster(false);fab.focus({preventScroll:true})}});
+  yaz('Bir örnek seç, çıktısı burada gerçek süresiyle aksın.','msg');
+  goster(genis.matches);
+})();
+</script>
 </body>
 </html>
