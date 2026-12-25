@@ -85,6 +85,8 @@ section{margin-top:22px;display:grid;gap:12px}
 .tag.hi{background:var(--hi);color:var(--hi-ink)}
 .flash{min-height:clamp(260px,52vh,440px);border-radius:24px;background:var(--hi);color:var(--hi-ink);padding:24px;display:grid;align-content:center;gap:18px;text-align:center;font-size:clamp(20px,5vw,28px);font-weight:600;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 10px 0 -2px light-dark(#e6b71f,#8f7414)}
 .flash .ans{font-size:clamp(18px,4.4vw,24px);font-weight:500;border-top:2px dashed #17171c55;padding-top:18px}
+.flash .uzun{font-size:16px;font-weight:500;line-height:1.5;text-align:start}
+.flash .sik{font-size:16px;font-weight:500;line-height:1.6;text-align:start}
 .flash .meta{font-size:14px;font-weight:500;color:#3d3a2c}
 .grades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .grades button{display:grid;gap:0;padding:6px 4px;line-height:1.2}
@@ -814,6 +816,17 @@ function editCourse(c) {
 function parseBulk(txt) {
   const out = [];
   for (const line of String(txt).split(/\r?\n/)) {
+    // JSON satırı: {f: soru, o: [şıklar, sırası korunur], a: doğru şıkkın sırası, t: test no}
+    if (line.trim()[0] === '{') {
+      try {
+        const j = JSON.parse(line);
+        if (typeof j.f === 'string' && Array.isArray(j.o) && j.o.length > 1 && j.o.length < 9 && j.o.every(s => typeof s === 'string') && j.o[j.a]) {
+          const r = { f: j.f.trim(), b: j.o[j.a], o: j.o }; if (j.t > 0 && j.t < 100) r.t = Math.floor(j.t);
+          out.push(r);
+        }
+      } catch (er) {}
+      continue;
+    }
     const p = line.split('|').map(s => s.trim()); if (p.length < 2) continue;
     const f = p[0], b = p[1].replace(/\\n/g, '\n');
     if (!f || !b) continue;
@@ -826,20 +839,23 @@ function parseBulk(txt) {
   return out;
 }
 function bulkAdd(c) {
-  ask(`<h2>Toplu kart ekle</h2><p class="small">Her satıra bir kart yaz: soru | cevap. Cevapta alt satır için \\n kullanabilirsin. Test şıkları için: soru | cevap | doğru şık ; yanlış ; yanlış ; yanlış | test no. Aynı soru zaten varsa kart güncellenir, ilerlemesi korunur.</p><label>Kartlar<textarea name="t" required style="min-height:180px" placeholder="Ohm yasası | V = I · R"></textarea></label>${btns('Ekle')}`, f => {
+  ask(`<h2>Toplu kart ekle</h2><p class="small">Her satıra bir kart yaz: soru | cevap. Cevapta alt satır için \\n kullanabilirsin. Test şıkları için: soru | cevap | doğru şık ; yanlış ; yanlış ; yanlış | test no. Aynı soru zaten varsa kart güncellenir, ilerlemesi korunur.</p><label>Kartlar<textarea name="t" required style="min-height:180px" placeholder="Ohm yasası | V = I · R"></textarea></label><label>Ya da dosyadan al<input type="file" name="d" accept=".txt,text/plain"></label>${btns('Ekle')}`, f => {
     const rows = parseBulk(f.elements.namedItem('t').value);
     if (!rows.length) { f.elements.namedItem('t').setCustomValidity('Satırlarda | işareti bulunamadı'); f.elements.namedItem('t').reportValidity(); f.elements.namedItem('t').oninput = () => f.elements.namedItem('t').setCustomValidity(''); return false; }
     let added = 0, updated = 0;
     for (const r of rows) {
-      const x = c.cards.find(k => k.f === r.f);
-      if (x) { x.b = r.b; if (r.w) { x.k = r.k; x.w = r.w; } if (r.t) x.t = r.t; updated++; }
+      const x = c.cards.find(k => k.f === r.f && (!r.o || (k.o || []).join('\n') === r.o.join('\n')));
+      if (x) { x.b = r.b; if (r.w) { x.k = r.k; x.w = r.w; } if (r.o) x.o = r.o; if (r.t) x.t = r.t; updated++; }
       else { c.cards.push(Object.assign({ id: uid(), ease: 2.5, iv: 0, reps: 0, lapses: 0, due: 0 }, r)); added++; }
     }
     touch(c.id); render(); toast([added ? added + ' kart eklendi' : '', updated ? updated + ' kart güncellendi' : ''].filter(Boolean).join(', '));
   });
+  dlgF.elements.namedItem('d').onchange = async e => { const d = e.target.files[0]; if (d) { dlgF.elements.namedItem('t').value = await d.text(); dlgF.elements.namedItem('t').setCustomValidity(''); } };
 }
 
 /* Tekrar oturumu */
+const LET = 'ABCDEFGH';
+const longQ = x => x.f.length > 160 || /\n/.test(x.f) ? 'uzun' : '';
 let sess = null;
 function buildQueue(cid, now) {
   const cs = cid ? [course(cid)].filter(Boolean) : live();
@@ -871,7 +887,7 @@ function rStudy() {
   if (!x) { sess.q.shift(); return rStudy(); }
   $('#s-left').textContent = sess.q.length + ' kart kaldı';
   const now = Date.now();
-  $('#s-body').innerHTML = `<div class="flash ${sess.shown ? 'turn' : ''}" id="s-card"><span class="stamp no">TEKRAR</span><span class="stamp yes">BİLDİM</span><span class="meta">${esc(c.name)}${cur.isNew ? ' · yeni kart' : ''}</span><div>${esc(x.f)}</div>${sess.shown ? `<div class="ans">${esc(x.b)}</div><span class="hint">Sağa kaydır: bildim · sola kaydır: tekrar</span>` : '<span class="hint">Cevabı görmek için dokun</span>'}</div>`;
+  $('#s-body').innerHTML = `<div class="flash ${sess.shown ? 'turn' : ''}" id="s-card"><span class="stamp no">TEKRAR</span><span class="stamp yes">BİLDİM</span><span class="meta">${esc(c.name)}${cur.isNew ? ' · yeni kart' : ''}</span><div class="${longQ(x)}">${esc(x.f)}</div>${x.o ? `<div class="sik">${x.o.map((o, i) => LET[i] + ') ' + esc(o)).join('\n')}</div>` : ''}${sess.shown ? `<div class="ans">${x.o && x.o.includes(x.b) ? LET[x.o.indexOf(x.b)] + ') ' : ''}${esc(x.b)}</div><span class="hint">Sağa kaydır: bildim · sola kaydır: tekrar</span>` : '<span class="hint">Cevabı görmek için dokun</span>'}</div>`;
   dock.hidden = false;
   $('#s-dockin').innerHTML = sess.shown
     ? `<div class="grades">${['Tekrar', 'Zor', 'Bildim', 'Kolay'].map((l, g) => `<button class="g${g}" data-g="${g}">${l}<small>${preview(x, g, now)}</small></button>`).join('')}</div>`
@@ -944,9 +960,10 @@ const testNos = c => [...new Set(c.cards.filter(x => x.t).map(x => x.t))].sort((
 function makeQuiz(c, n, t) {
   let pool = c.cards.filter(x => x.f && x.b && (!t || x.t === t));
   const backs = [...new Set(pool.map(quizAns))];
-  if (pool.length < 1 || (backs.length < 4 && !pool.every(x => x.w && x.w.length >= 3))) return null;
+  if (pool.length < 1 || (backs.length < 4 && !pool.every(x => x.o || (x.w && x.w.length >= 3)))) return null;
   pool = t ? pool : shuffle(pool).slice(0, Math.min(n, pool.length));
   const qs = pool.map(x => {
+    if (x.o && x.o.includes(x.b)) return { id: x.id, f: x.f, ans: x.b, opts: x.o, fix: 1, pick: null }; // hazır şıklar: sıra değişmez
     const ans = quizAns(x);
     const wrong = (x.w && x.w.length >= 3 ? shuffle(x.w) : shuffle(backs.filter(b => b !== ans))).filter(o => o !== ans).slice(0, 3);
     return { id: x.id, f: x.f, ans, opts: shuffle([ans, ...wrong]), pick: null };
@@ -990,8 +1007,8 @@ function rQuiz() {
   const q = quiz.qs[quiz.i];
   el.innerHTML = `<div class="fullbar"><button class="x" data-q="quit" aria-label="Testi bırak">✕</button><div><div class="row"><b>Soru ${quiz.i + 1} / ${quiz.qs.length}</b><span class="sp"></span><span class="tag hi">${quiz.score} doğru</span></div>
   <div class="bar mt"><i style="width:${(quiz.i / quiz.qs.length * 100).toFixed(1)}%"></i></div></div><span></span></div>
-  <div class="flash static mt" style="min-height:180px;margin-top:14px"><span class="meta">${esc(c ? c.name : '')}${quiz.t ? ' · Test ' + quiz.t : ''}</span><div>${esc(q.f)}</div></div>
-  <div class="opts" style="margin-top:18px">${q.opts.map((o, i) => `<button data-o="${i}" class="${q.pick == null ? '' : o === q.ans ? 'ok' : o === q.pick ? 'no' : ''}" ${q.pick == null ? '' : 'disabled'}><span class="ot">${esc(o)}</span></button>`).join('')}</div>
+  <div class="flash static mt" style="min-height:180px;margin-top:14px"><span class="meta">${esc(c ? c.name : '')}${quiz.t ? ' · Test ' + quiz.t : ''}</span><div class="${longQ(q)}">${esc(q.f)}</div></div>
+  <div class="opts" style="margin-top:18px">${q.opts.map((o, i) => `<button data-o="${i}" class="${q.pick == null ? '' : o === q.ans ? 'ok' : o === q.pick ? 'no' : ''}" ${q.pick == null ? '' : 'disabled'}><span class="ot">${q.fix ? LET[i] + ') ' : ''}${esc(o)}</span></button>`).join('')}</div>
   ${q.pick == null ? '' : `<div class="dock"><div><button class="pri" data-q="next">${quiz.i + 1 < quiz.qs.length ? 'Sonraki soru' : 'Sonucu gör'}</button></div></div>`}`;
 }
 $('#v-test').addEventListener('click', e => {
