@@ -474,6 +474,76 @@ S = normalize(JSON.parse(lsGet(LS) || 'null'));
 const live = () => S.main.order.map(k => S.courses[k]).filter(c => c && !c.deleted);
 const course = id => (S.courses[id] && !S.courses[id].deleted) ? S.courses[id] : null;
 
+/* ---------- değişiklik damgaları ----------
+   Her kart, plan maddesi ve kayıt değiştiği anı (m), silinenler silindiği anı (del) taşır.
+   İki cihaz ayrı ayrı değiştiyse eşitleme bunlara bakıp öğe öğe birleştirir. */
+const LISTS = { main: [['todos', x => x.id]], log: [['sessions', x => x.id], ['quizzes', x => x.d + '.' + x.c]], ders: [['cards', x => x.id]] };
+const META = ['name', 'color', 'sample', 'note'];
+const listsOf = k => LISTS[k === 'main' || k === 'log' ? k : 'ders'];
+const part = k => k === 'main' ? S.main : k === 'log' ? S.log : S.courses[k];
+const stable = v => JSON.stringify(v, (k, x) => x && typeof x === 'object' && !Array.isArray(x) ? Object.fromEntries(Object.entries(x).sort((a, b) => a[0] < b[0] ? -1 : 1)) : x);
+const bare = x => stable(Object.assign({}, x, { m: 0 }));
+const metaOf = o => stable(META.map(f => o[f] || ''));
+let base = {};
+function snap(k) {
+  const o = part(k); if (!o) { delete base[k]; return; }
+  base[k] = { meta: metaOf(o), reviews: Object.assign({}, o.reviews), deleted: !!o.deleted };
+  for (const [n, id] of listsOf(k)) base[k][n] = new Map((o[n] || []).map(x => [id(x), bare(x)]));
+}
+const snapAll = () => { base = {}; for (const k of ['main', 'log', ...Object.keys(S.courses)]) snap(k); };
+function stamp(k, now) {
+  const o = part(k), b = base[k]; if (!o || o.deleted) return;
+  for (const [n, id] of listsOf(k)) {
+    const old = b && b[n] || new Map(), ids = new Set();
+    for (const x of o[n]) { const i = id(x); ids.add(i); if (old.get(i) !== bare(x)) x.m = now; }
+    for (const i of old.keys()) if (!ids.has(i)) { o.del = o.del || {}; (o.del[n] = o.del[n] || {})[i] = now; }
+  }
+  if (k === 'log') { if (b && Object.entries(b.reviews).some(([d, n]) => (o.reviews[d] || 0) < n)) o.rr = now; }
+  else if (k !== 'main' && (!b || b.meta !== metaOf(o))) o.mu = now;
+}
+function capLog(l) {
+  if (l.sessions.length > 1500) l.sessions = l.sessions.slice(-1500);
+  if (l.quizzes.length > 300) l.quizzes = l.quizzes.slice(-300);
+  const rk = Object.keys(l.reviews).sort();
+  for (const k of rk.slice(0, Math.max(0, rk.length - 400))) delete l.reviews[k];
+}
+const ver = x => Math.max(+x.m || 0, +x.last || 0);
+function mergeList(out, nw, od, n, id) {
+  const del = {}, lim = Date.now() - 180 * 864e5;
+  for (const o of [nw, od]) for (const [i, t] of Object.entries(o.del && o.del[n] || {})) if (t > lim) del[i] = Math.max(del[i] || 0, t);
+  const all = new Map((nw[n] || []).map(x => [id(x), x]));
+  for (const x of od[n] || []) { const i = id(x), y = all.get(i); if (!y || ver(x) > ver(y)) all.set(i, x); }
+  out[n] = [...all].filter(([i, x]) => !(del[i] >= ver(x))).map(e => e[1]);
+  if (out.del) { out.del = Object.assign({}, out.del); delete out.del[n]; }
+  if (Object.keys(del).length) (out.del = out.del || {})[n] = del;
+}
+// İki kopyayı birleştirir. Dönen parçanın içeriği uzaktakiyle aynıysa göndermeye gerek yoktur.
+function mergePart(k, loc, rem) {
+  if (!loc) return rem;
+  const lu = +loc.u || 0, ru = +rem.u || 0;
+  if (stable(Object.assign({}, loc, { u: 0 })) === stable(Object.assign({}, rem, { u: 0 }))) return rem;
+  const nw = lu > ru ? loc : rem, od = nw === loc ? rem : loc;
+  if (loc.deleted || rem.deleted) return nw;
+  const out = Object.assign({}, nw);
+  for (const [n, id] of listsOf(k)) mergeList(out, nw, od, n, id);
+  if (k === 'log') {
+    const a = +nw.rr || 0, b = +od.rr || 0;
+    if (b > a) { out.reviews = Object.assign({}, od.reviews); out.rr = b; }
+    else { out.reviews = Object.assign({}, nw.reviews); if (a === b) for (const [d, c] of Object.entries(od.reviews || {})) out.reviews[d] = Math.max(out.reviews[d] || 0, c); }
+    out.sessions.sort((x, y) => x.start - y.start); out.quizzes.sort((x, y) => x.d - y.d);
+    capLog(out);
+  } else if (k !== 'main') {
+    const a = +nw.mu || 0, b = +od.mu || 0;
+    if (b > a) { for (const f of META) if (od[f] == null) delete out[f]; else out[f] = od[f]; out.mu = b; }
+    else if (a === b && !nw.note && od.note) out.note = od.note;
+  }
+  const same = o => stable(Object.assign({}, out, { u: 0 })) === stable(Object.assign({}, o, { u: 0 }));
+  if (same(rem)) return rem;
+  out.u = same(loc) && lu > ru ? lu : Math.max(lu, ru) + 1;
+  return out;
+}
+snapAll();
+
 const dirty = new Set();
 function saveLocal() { lsSet(LS, JSON.stringify(S)); }
 function touch(...keys) {
@@ -482,12 +552,11 @@ function touch(...keys) {
     if (k === 'main') S.main.u = now;
     else if (k === 'log') S.log.u = now;
     else if (S.courses[k]) S.courses[k].u = now;
+    stamp(k, now);
     dirty.add(k);
   }
-  if (S.log.sessions.length > 1500) S.log.sessions = S.log.sessions.slice(-1500);
-  if (S.log.quizzes.length > 300) S.log.quizzes = S.log.quizzes.slice(-300);
-  const rk = Object.keys(S.log.reviews).sort();
-  if (rk.length > 400) for (const k of rk.slice(0, rk.length - 400)) delete S.log.reviews[k];
+  capLog(S.log);
+  keys.forEach(snap);
   saveLocal();
   sync.schedule();
 }
@@ -495,7 +564,7 @@ function touch(...keys) {
 /* ---------- GitHub ile eşitleme ----------
    Veri, kullanıcının kendi özel GitHub deposunda tek bir JSON dosyası olarak tutulur.
    Erişim anahtarı yalnızca bu cihazda saklanır ve yalnızca api.github.com'a gönderilir.
-   Birleştirme: main, log ve her ders ayrı parçadır; her parçada "u" zamanı yeni olan kazanır. */
+   Birleştirme: main, log ve her ders ayrı parçadır; kartlar, plan maddeleri ve kayıtlar öğe öğe birleşir (mergePart). */
 const GH = 'calisma.github', GH_FILE = 'calisma-masasi.json', GH_API = 'https://api.github.com';
 const sync = (() => {
   let cfg = null;
@@ -529,33 +598,34 @@ const sync = (() => {
     let data = null; try { data = text ? JSON.parse(text) : null; } catch (e) { data = null; }
     return { data, sha: j.sha };
   }
-  const get = k => k === 'main' ? S.main : k === 'log' ? S.log : S.courses[k];
   const put = (k, v) => { if (k === 'main') S.main = v; else if (k === 'log') S.log = v; else S.courses[k] = v; };
   function merge(d) {
     if (!d || typeof d !== 'object') return { changed: false, push: true };
-    let changed = false, push = false;
+    let changed = false, push = false; const was = stable(S);
     const seen = new Set();
     const parts = [['main', d.main], ['log', d.log], ...Object.entries(d.courses || {})];
     for (const [k, rem] of parts) {
       if (!rem || typeof rem !== 'object') continue;
       seen.add(k);
-      const loc = get(k), ru = +rem.u || 0, lu = loc ? +loc.u || 0 : -1;
-      if (ru > lu) { put(k, JSON.parse(JSON.stringify(rem))); changed = true; }
-      else if (lu > ru) push = true;
+      const loc = part(k), res = mergePart(k, loc, rem);
+      if (res !== rem) push = true;
+      if (res !== loc && (!loc || stable(res) !== stable(loc))) { put(k, JSON.parse(JSON.stringify(res))); changed = true; }
     }
-    for (const k of ['main', 'log', ...Object.keys(S.courses)]) if (!seen.has(k) && (+(get(k) || {}).u || 0) > 0) push = true;
-    if (changed) { S = normalize(S); saveLocal(); }
+    for (const k of ['main', 'log', ...Object.keys(S.courses)]) if (!seen.has(k) && (+(part(k) || {}).u || 0) > 0) push = true;
+    if (changed) { S = normalize(S); snapAll(); saveLocal(); changed = stable(S) !== was; }
     return { changed, push };
   }
   async function run() {
     if (!cfg) { status('Bu cihazda kayıtlı'); return; }
     if (running) { again = true; return; }
+    if (dlg.open) { schedule(); return; } // açık pencere eski veriyi tutuyor: kapanınca eşitle
     clearTimeout(timer);
     if (navigator.onLine === false) { status('Çevrimdışı; bu cihazda kayıtlı'); return; }
     running = true; due = false; status('Eşitleniyor…');
     try {
       for (let i = 0; i < 3; i++) {
         const { data, sha } = await pull();
+        if (dlg.open) { again = true; break; }
         const m = merge(data);
         if (m.changed) renderAll();
         if (!m.push) break;
@@ -629,7 +699,7 @@ function restore(json) {
   for (const k of keys) next.courses[k] = prev.courses[k] || { id: k, deleted: true, u: 0, cards: [] };
   S = next;
   touch('main', 'log', ...keys);
-  S = normalize(S); saveLocal();
+  S = normalize(S); snapAll(); saveLocal();
 }
 $('#toast-b').onclick = () => {
   if (!undoSnap) return;
