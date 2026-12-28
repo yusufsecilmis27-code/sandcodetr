@@ -230,13 +230,14 @@ button.icon{border:0;background:none;padding:0}
     <p class="small" id="u-kural" hidden>En az 8 karakter; büyük harf, küçük harf ve rakam olsun. 1234 gibi sıralı olmasın.</p>
     <div id="u-ek" hidden style="display:grid;gap:14px">
       <label>Şifre, bir daha<input id="u-tekrar" type="password" autocomplete="new-password" maxlength="200"></label>
-      <label>Davet kodu<input id="u-davet" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80"></label>
-      <p class="small">Davet kodun yok mu? <a href="https://wa.me/905445452967?text=Merhaba%2C%20%C3%87al%C4%B1%C5%9Fma%20masas%C4%B1%20i%C3%A7in%20davet%20kodu%20istiyorum.%20B%C3%B6l%C3%BCm%C3%BCm%3A%20" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600">WhatsApp'tan iste</a></p>
+      <label><span id="u-kodad">Davet kodu</span><input id="u-davet" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80"></label>
+      <p class="small"><span id="u-kodsoru">Davet kodun yok mu?</span> <a id="u-wa" href="https://wa.me/905445452967?text=Merhaba%2C%20%C3%87al%C4%B1%C5%9Fma%20masas%C4%B1%20i%C3%A7in%20davet%20kodu%20istiyorum.%20B%C3%B6l%C3%BCm%C3%BCm%3A%20" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600">WhatsApp'tan iste</a></p>
     </div>
     <p class="small" id="u-msg" role="alert"></p>
     <button class="pri" id="u-gonder">Giriş yap</button>
   </form>
   <p class="small"><span id="u-soru">Hesabın yok mu?</span> <button type="button" class="duz" id="u-degis">Kayıt ol</button></p>
+  <p class="small" id="u-unut-p"><button type="button" class="duz" id="u-unut">Şifremi unuttum</button></p>
   <a class="insta" href="https://www.instagram.com/sand.code.tr/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg><span>@sand.code.tr</span></a>
 </div>
 
@@ -421,7 +422,7 @@ const HESAP = (() => {
   const NOT = {
     yanlis: 'Kullanıcı adı ya da şifre yanlış.', davet: 'Davet kodu yanlış ya da süresi dolmuş.', 'ad-dolu': 'Bu kullanıcı adı alınmış, başka bir ad dene.',
     dolu: 'Kayıtlar doldu. Davet kodunu veren kişiye haber ver.', 'cok-deneme': 'Çok fazla deneme yapıldı. 15 dakika sonra yeniden dene.',
-    yogun: 'Şu an yoğunluk var. Bir dakika sonra yeniden dene.', oturum: 'Oturumun kapanmış, yeniden giriş yap.', buyuk: 'Verin çok büyüdü, kaydedilemedi.', yetki: 'Bu hesabın yönetici yetkisi yok.', degismis: 'Bu arada başka yerden değişmiş. Liste yenilendi, yeniden dene.', ag: 'Bağlantı kurulamadı. İnternetini kontrol et.'
+    yogun: 'Şu an yoğunluk var. Bir dakika sonra yeniden dene.', oturum: 'Oturumun kapanmış, yeniden giriş yap.', buyuk: 'Verin çok büyüdü, kaydedilemedi.', yetki: 'Bu işlem için yetkin yok.', kod: 'Yenileme kodu yanlış ya da süresi dolmuş.', 'uye-yok': 'Bu üye artık yok.', degismis: 'Bu arada başka yerden değişmiş. Liste yenilendi, yeniden dene.', ag: 'Bağlantı kurulamadı. İnternetini kontrol et.'
   };
   let o = null; try { o = JSON.parse(localStorage.getItem(K) || 'null'); } catch (e) {}
   if (!o || !o.ad || !o.jeton) o = null;
@@ -464,26 +465,30 @@ TEMA.uygula();
 if (HESAP.ad) document.body.classList.remove('cikik');
 else {
   const $ = s => document.querySelector(s), msg = (t, hata) => { $('#u-msg').className = 'small' + (hata ? ' err-msg' : ''); $('#u-msg').textContent = t; };
-  let kayit = false;
-  const mod = k => {
-    kayit = k; const ad = k ? 'Kayıt ol' : 'Giriş yap';
-    $('#u-baslik').textContent = ad; $('#u-gonder').textContent = ad; $('#u-ek').hidden = $('#u-kural').hidden = !k; $('#u-tekrar').required = $('#u-davet').required = k;
-    $('#u-sifre').autocomplete = k ? 'new-password' : 'current-password';
-    $('#u-soru').textContent = k ? 'Hesabın var mı?' : 'Hesabın yok mu?'; $('#u-degis').textContent = k ? 'Giriş yap' : 'Kayıt ol'; msg('');
+  let kayit = false, yenile = false; // kayit: davet koduyla yeni hesap, yenile: şifresini unutan
+  const DAVET_WA = $('#u-wa').href;
+  const mod = (k, y) => {
+    kayit = k; yenile = !!y; const ek = k || yenile, ad = k ? 'Kayıt ol' : yenile ? 'Şifreni yenile' : 'Giriş yap';
+    $('#u-baslik').textContent = ad; $('#u-gonder').textContent = ad; $('#u-ek').hidden = $('#u-kural').hidden = !ek; $('#u-tekrar').required = $('#u-davet').required = ek;
+    $('#u-sifre').autocomplete = ek ? 'new-password' : 'current-password'; $('#u-davet').value = '';
+    $('#u-kodad').textContent = yenile ? 'Yenileme kodu' : 'Davet kodu'; $('#u-kodsoru').textContent = yenile ? 'Yenileme kodun yok mu?' : 'Davet kodun yok mu?';
+    $('#u-soru').textContent = ek ? 'Hesabın var mı?' : 'Hesabın yok mu?'; $('#u-degis').textContent = ek ? 'Giriş yap' : 'Kayıt ol'; $('#u-unut-p').hidden = ek; msg('');
   };
+  $('#u-wa').onclick = () => { $('#u-wa').href = yenile ? 'https://wa.me/905445452967?text=' + encodeURIComponent('Merhaba, Çalışma masası şifremi unuttum. Kullanıcı adım: ' + HESAP.sade($('#u-ad').value)) : DAVET_WA; };
+  $('#u-unut').onclick = () => { mod(false, true); $('#u-ad').focus(); };
   $('#giris').hidden = false; mod(false);
-  $('#u-degis').onclick = () => { mod(!kayit); $('#u-ad').focus(); };
+  $('#u-degis').onclick = () => { mod(!kayit && !yenile); $('#u-ad').focus(); };
   if (sessionStorage.getItem('sinif.not')) { msg(sessionStorage.getItem('sinif.not')); sessionStorage.removeItem('sinif.not'); }
   $('#u-form').onsubmit = async e => {
     e.preventDefault();
     const ad = HESAP.sade($('#u-ad').value), sifre = $('#u-sifre').value;
     if (!/^[a-z0-9][a-z0-9_-]{2,19}$/.test(ad)) return msg('Kullanıcı adı 3-20 karakter olmalı; harf, rakam, - ve _ kullan, boşluk bırakma.', true);
-    const z = kayit && HESAP.zayif(ad, sifre); if (z) return msg(z, true);
-    if (kayit && sifre !== $('#u-tekrar').value) return msg('İki şifre aynı değil.', true);
-    $('#u-gonder').disabled = true; msg(kayit ? 'Hesap açılıyor…' : 'Giriş yapılıyor…');
+    const z = (kayit || yenile) && HESAP.zayif(ad, sifre); if (z) return msg(z, true);
+    if ((kayit || yenile) && sifre !== $('#u-tekrar').value) return msg('İki şifre aynı değil.', true);
+    $('#u-gonder').disabled = true; msg(kayit ? 'Hesap açılıyor…' : yenile ? 'Şifren yenileniyor…' : 'Giriş yapılıyor…');
     try {
       const a = await HESAP.anahtar(ad, sifre);
-      HESAP.kaydet(await HESAP.iste('POST', kayit ? '/kayit' : '/giris', kayit ? { ad, anahtar: a, davet: $('#u-davet').value } : { ad, anahtar: a }));
+      HESAP.kaydet(await HESAP.iste('POST', kayit ? '/kayit' : yenile ? '/yenile' : '/giris', yenile ? { ad, anahtar: a, kod: $('#u-davet').value } : kayit ? { ad, anahtar: a, davet: $('#u-davet').value } : { ad, anahtar: a }));
       location.hash = ''; location.reload();
     } catch (er) { msg(HESAP.metin(er), true); $('#u-gonder').disabled = false; }
   };
@@ -851,7 +856,7 @@ function route() {
   const h = location.hash.slice(1);
   view = VIEWS.includes(h) ? h : 'bugun';
   if (view === 'calis' && !sess) view = 'bugun';
-  if (view === 'yonet') { if (!BOLUM.yonetici) view = 'yedek'; else yonetYukle(); }
+  if (view === 'yonet') { if (!BOLUM.yonetici) view = 'yedek'; else { yonetYukle(); uyeYukle(); } }
   if (view === 'ozet' && !(course(selC) && course(selC).note)) view = 'kartlar';
   for (const v of VIEWS) $('#v-' + v).classList.toggle('on', v === view);
   document.body.dataset.v = view;
@@ -1555,7 +1560,7 @@ $('#fab').onclick = () => {
 /* ---------- yönetici ----------
    Ders, yöneticinin kendi derslerinden biridir; gönderilince içeriği ortak depoya yazılır, kendi ilerlemesi gitmez.
    Kart kimlikleri aynı kaldığı için ders güncellenince kimsenin ilerlemesi silinmez. */
-let YO = null, yoHata = '', yoMesgul = false;
+let YO = null, yoHata = '', yoMesgul = false, UY = null, uyHata = '';
 const YD = new Map(); // ders sürümü -> içerik
 async function yonetYukle() {
   yoHata = '';
@@ -1569,6 +1574,17 @@ async function yonetYukle() {
   } catch (e) { yoHata = HESAP.metin(e); }
   if (view === 'yonet' && !dlg.open) rYonet();
 }
+async function uyeYukle() {
+  uyHata = '';
+  try { const l = []; let t = 1, n = 0; for (let i = 0; i * 25 < t; i++) { const d = await HESAP.iste('GET', '/yonet/uyeler/' + i); t = d.toplam; n = d.enCok; l.push(...d.uyeler); } UY = { l, n }; }
+  catch (e) { uyHata = HESAP.metin(e); }
+  if (view === 'yonet' && !dlg.open) rYonet();
+}
+const uyeBolum = b => b === 'yok' ? 'Bölümü listede yok' : !b ? 'Bölüm seçmemiş' : YO.bolumler[b] ? YO.bolumler[b].ad : 'Bölümü kaldırılmış';
+function kodGoster(ad, kod) {
+  const m = `Çalışma masası şifreni yenilemek için sandcodetr.com/sinif adresini aç, Şifremi unuttum'a bas.\nKullanıcı adın: ${ad}\nYenileme kodun: ${kod}\nKod 24 saat geçerli.`;
+  ask(`<h2>${esc(ad)}</h2><p class="small">Yenileme kodu. 24 saat geçerli, bir kez kullanılır.</p><p style="font-size:30px;font-weight:800;letter-spacing:.04em;user-select:all">${esc(kod)}</p><div class="row"><a class="btn" href="https://wa.me/?text=${encodeURIComponent(m)}" target="_blank" rel="noopener">WhatsApp'tan gönder</a><button value="no" class="ghost">Kapat</button></div>`);
+}
 const yoSay = d => { const t = d.cards.filter(x => x.o).length, k = d.cards.length - t; return [k ? k + ' kart' : '', t ? t + ' soru' : '', d.note ? 'not' : ''].filter(Boolean).join(' · ') || 'boş'; };
 const yoKimlik = (ad, var_) => { let t = HESAP.sade(ad).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 30).replace(/-+$/, ''); if (t.length < 2) t = 'ders' + t; let k = t, n = 2; while (var_.includes(k)) k = t + '-' + n++; return k; };
 const yoBolumleri = id => Object.entries(YO.bolumler).filter(([, b]) => b.dersler.includes(id));
@@ -1581,10 +1597,11 @@ function rYonet() {
   el.innerHTML = `<h1>Yönetici</h1>${yoHata ? `<p class="mt err-msg">${esc(yoHata)}</p>` : ''}
   <section><h3>Kendi derslerin</h3><p class="small">Dersi Kartlar bölümünde hazırla, buradan gönder.</p><div class="list mt">${benim.map(c => { const y = YO.dersler.some(x => x.id === c.yay); return `<div class="item"><div><div class="t">${esc(c.name)}</div><div class="s">${yoSay(c)}${y ? ' · gönderildi' : ''}</div></div><button class="pri" data-y="gonder" data-id="${esc(c.id)}" ${dis}>${y ? 'Güncelle' : 'Gönder'}</button></div>`; }).join('') || '<div class="empty">Kendi eklediğin ders yok.</div>'}</div></section>
   <section><h3>Herkese gönderilen dersler</h3><div class="list mt">${YO.dersler.map(x => { const b = yoBolumleri(x.id); return `<div class="item" style="grid-template-columns:minmax(0,1fr)"><div><div class="t">${esc(x.d.name)}</div><div class="s">${yoSay(x.d)}</div><div class="s">${b.length ? esc(b.map(e => e[1].ad).join(', ')) : 'Hiçbir bölümde görünmüyor'}</div></div><div class="row"><button class="ghost" data-y="bolum" data-id="${x.id}" ${dis}>Bölümleri</button><button class="ghost" data-y="duzenle" data-id="${x.id}" ${dis}>Düzenle</button></div></div>`; }).join('') || '<div class="empty">Henüz ders gönderilmedi.</div>'}</div></section>
-  <section><div class="row"><h3>Bölümler</h3><span class="sp"></span><button class="ghost" data-y="yeni" ${dis}>Bölüm ekle</button></div><div class="list mt">${Object.entries(YO.bolumler).map(([k, b]) => `<div class="item"><div><div class="t">${esc(b.ad)}</div><div class="s">${b.dersler.length} ders</div></div><button class="ghost" data-y="ad" data-id="${esc(k)}" ${dis}>Düzenle</button></div>`).join('') || '<div class="empty">Henüz bölüm yok.</div>'}</div></section>`;
+  <section><div class="row"><h3>Bölümler</h3><span class="sp"></span><button class="ghost" data-y="yeni" ${dis}>Bölüm ekle</button></div><div class="list mt">${Object.entries(YO.bolumler).map(([k, b]) => `<div class="item"><div><div class="t">${esc(b.ad)}</div><div class="s">${b.dersler.length} ders</div></div><button class="ghost" data-y="ad" data-id="${esc(k)}" ${dis}>Düzenle</button></div>`).join('') || '<div class="empty">Henüz bölüm yok.</div>'}</div></section>
+  <section><h3>Üyeler${UY ? ` (${UY.l.length}/${UY.n})` : ''}</h3>${uyHata ? `<p class="mt err-msg">${esc(uyHata)}</p>` : ''}<div class="list mt">${UY ? UY.l.map(u => `<div class="item" style="grid-template-columns:minmax(0,1fr)"><div><div class="t">${esc(u.ad)}${u.yonetici ? ' · yönetici' : ''}</div><div class="s">${esc(uyeBolum(u.bolum))}${Date.parse(u.acildi) ? ' · ' + fmtShort(Date.parse(u.acildi)) : ''}</div></div>${u.yonetici ? '' : `<div class="row"><button class="ghost" data-y="sifirla" data-id="${esc(u.ad)}" ${dis}>Şifre yenile</button><button class="ghost" data-y="uyesil" data-id="${esc(u.ad)}" ${dis}>Hesabı sil</button></div>`}</div>`).join('') : uyHata ? '' : '<p class="small">Yükleniyor…</p>'}</div></section>`;
 }
 async function yoYap(is, bitti) { // tek seferde bir işlem; sonunda listeyi ve kendi uygulamasını yeniler
-  if (yoMesgul) return; yoMesgul = true; rYonet(); toast('Gönderiliyor…'); let h = '';
+  if (yoMesgul) return; yoMesgul = true; rYonet(); toast('İşleniyor…'); let h = '';
   try { await is(); } catch (e) { h = HESAP.metin(e); }
   yoMesgul = false; await yonetYukle(); if (h) yoHata = h; if (view === 'yonet') rYonet();
   toast(h || bitti); if (!h) sync.now();
@@ -1600,6 +1617,17 @@ $('#v-yonet').addEventListener('click', e => {
   const id = b.dataset.id, is = b.dataset.y;
   if (is === 'yenile') { yoHata = ''; rYonet(); yonetYukle(); return; }
   if (!YO || yoMesgul) return;
+  if (is === 'sifirla') {
+    ask(`<h2>${esc(id)}</h2><p>Tek kullanımlık yenileme kodu üretilecek. Üye yeni şifresini koyana kadar eskisi çalışır.</p>${btns('Kod üret')}`, () => {
+      yoMesgul = true; rYonet(); toast('Kod üretiliyor…');
+      HESAP.iste('POST', '/yonet/sifirla', { ad: id }).then(d => { yoMesgul = false; rYonet(); $('#toast').hidden = true; kodGoster(d.ad, d.kod); }, er => { yoMesgul = false; rYonet(); toast(HESAP.metin(er)); });
+    });
+    return;
+  }
+  if (is === 'uyesil') {
+    ask(`<h2>${esc(id)} silinsin mi?</h2><p>Hesabı, kendi dersleri, ilerlemesi ve çalışma süreleri silinir. Geri alınamaz.</p>${btns('Hesabı sil', 'red')}`, () => { yoYap(async () => { await HESAP.iste('POST', '/yonet/sil', { ad: id }); await uyeYukle(); }, 'Hesap silindi'); });
+    return;
+  }
   if (is === 'gonder') {
     const c = course(id); if (!c) return;
     if (!c.cards.length && !c.note) { toast('Bu ders boş. Önce kart ya da not ekle.'); return; }
