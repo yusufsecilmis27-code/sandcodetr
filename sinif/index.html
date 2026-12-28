@@ -331,6 +331,9 @@ button.icon{border:0;background:none;padding:0}
   <details class="mt" id="p-donewrap"><summary id="p-donesum">Tamamlananlar</summary><div class="list" id="p-done"></div></details>
 </div>
 
+<!-- YÖNETİCİ -->
+<div class="view" id="v-yonet"><div id="yo-body"></div></div>
+
 <!-- YEDEK -->
 <div class="view" id="v-yedek">
   <h1>Yedek ve ayarlar</h1>
@@ -353,6 +356,11 @@ button.icon{border:0;background:none;padding:0}
         <p class="small" id="g-smsg" role="status"></p>
       </form>
     </details>
+  </section>
+  <section class="box" id="g-yonet" hidden>
+    <h3>Yönetici</h3>
+    <p class="small">Bölümleri düzenle, derslerini herkese gönder.</p>
+    <div class="row"><a class="btn" href="#yonet">Yönetici ekranını aç</a></div>
   </section>
   <section class="box">
     <h3>Görünüm</h3>
@@ -413,7 +421,7 @@ const HESAP = (() => {
   const NOT = {
     yanlis: 'Kullanıcı adı ya da şifre yanlış.', davet: 'Davet kodu yanlış ya da süresi dolmuş.', 'ad-dolu': 'Bu kullanıcı adı alınmış, başka bir ad dene.',
     dolu: 'Kayıtlar doldu. Davet kodunu veren kişiye haber ver.', 'cok-deneme': 'Çok fazla deneme yapıldı. 15 dakika sonra yeniden dene.',
-    yogun: 'Şu an yoğunluk var. Bir dakika sonra yeniden dene.', oturum: 'Oturumun kapanmış, yeniden giriş yap.', buyuk: 'Verin çok büyüdü, kaydedilemedi.', ag: 'Bağlantı kurulamadı. İnternetini kontrol et.'
+    yogun: 'Şu an yoğunluk var. Bir dakika sonra yeniden dene.', oturum: 'Oturumun kapanmış, yeniden giriş yap.', buyuk: 'Verin çok büyüdü, kaydedilemedi.', yetki: 'Bu hesabın yönetici yetkisi yok.', degismis: 'Bu arada başka yerden değişmiş. Liste yenilendi, yeniden dene.', ag: 'Bağlantı kurulamadı. İnternetini kontrol et.'
   };
   let o = null; try { o = JSON.parse(localStorage.getItem(K) || 'null'); } catch (e) {}
   if (!o || !o.ad || !o.jeton) o = null;
@@ -593,7 +601,7 @@ const live = () => S.main.order.map(course).filter(Boolean);
    Her kart, plan maddesi ve kayıt değiştiği anı (m), silinenler silindiği anı (del) taşır.
    İki cihaz ayrı ayrı değiştiyse eşitleme bunlara bakıp öğe öğe birleştirir. */
 const LISTS = { main: [['todos', x => x.id]], log: [['sessions', x => x.id], ['quizzes', x => x.d + '.' + x.c]], ders: [['cards', x => x.id]] };
-const META = ['name', 'color', 'sample', 'note'];
+const META = ['name', 'color', 'sample', 'note', 'yay', 'yayr']; // yay: herkese gönderilen dersin kimliği, yayr: gönderildiği sürüm
 const listsOf = k => LISTS[k === 'main' || k === 'log' ? k : 'ders'];
 const part = k => k === 'main' ? S.main : k === 'log' ? S.log : S.courses[k];
 const stable = v => JSON.stringify(v, (k, x) => x && typeof x === 'object' && !Array.isArray(x) ? Object.fromEntries(Object.entries(x).sort((a, b) => a[0] < b[0] ? -1 : 1)) : x);
@@ -703,7 +711,7 @@ const sync = (() => {
     return { changed, push };
   }
   async function hazirlar(d) { // yeni ya da değişen hazır dersleri indirir; inmezse eşitleme durur, ilerleme bozulmaz
-    const yeni = { bolum: d.bolum || null, bolumId: d.bolumId || null, dersler: d.dersler || [], bolumler: d.bolumler || [] }, gelen = {};
+    const yeni = { bolum: d.bolum || null, bolumId: d.bolumId || null, dersler: d.dersler || [], bolumler: d.bolumler || [], yonetici: !!d.yonetici }, gelen = {};
     for (const x of yeni.dersler) { const e = ICERIK['o_' + x.id]; if (e && e.rev === x.rev) continue; const r = await HESAP.iste('GET', '/ders/' + x.id); gelen['o_' + x.id] = Object.assign(JSON.parse(b64d(r.icerik)), { rev: x.rev }); }
     if (!Object.keys(gelen).length && JSON.stringify(yeni) === JSON.stringify(BOLUM)) return;
     const var_ = new Set(yeni.dersler.map(x => 'o_' + x.id));
@@ -750,7 +758,7 @@ const sync = (() => {
   function schedule(ms) { clearTimeout(timer); due = true; timer = setTimeout(run, ms || Math.max(1000, lastRun + ARA - Date.now())); status('Bu cihazda kayıtlı'); }
   async function now() { while (running) await new Promise(r => setTimeout(r, 150)); return run(); }
   function ui() {
-    $('#g-ad').textContent = HESAP.ad;
+    $('#g-ad').textContent = HESAP.ad; $('#g-yonet').hidden = !BOLUM.yonetici;
     const l = BOLUM.bolumler || [];
     $('#g-bolum-l').hidden = !l.length;
     $('#g-bolum').innerHTML = [...l, { id: 'yok', ad: 'Listede yok' }].map(b => `<option value="${esc(b.id)}" ${b.id === BOLUM.bolumId ? 'selected' : ''}>${esc(b.ad)}</option>`).join('');
@@ -770,7 +778,7 @@ const sync = (() => {
     BOLUM.bolumId = id; await now(); return '';
   }
   const unut = () => { clearTimeout(timer); for (const k of [LS, LT, LO, LB, ...Object.keys(ICERIK).map(k => LD + k.slice(2))]) try { localStorage.removeItem(k); } catch (e) {} };
-  return { start, schedule, run, now, ui, unut, bolumSec };
+  return { start, schedule, run, now, ui, unut, bolumSec, b64e, b64d };
 })();
 
 /* ---------- geri alma ---------- */
@@ -837,16 +845,17 @@ function logSession(cid, start, min) {
 }
 
 /* ---------- görünümler ---------- */
-const VIEWS = ['bugun', 'kartlar', 'ozet', 'calis', 'test', 'odak', 'plan', 'yedek'];
+const VIEWS = ['bugun', 'kartlar', 'ozet', 'calis', 'test', 'odak', 'plan', 'yedek', 'yonet'];
 let view = 'bugun';
 function route() {
   const h = location.hash.slice(1);
   view = VIEWS.includes(h) ? h : 'bugun';
   if (view === 'calis' && !sess) view = 'bugun';
+  if (view === 'yonet') { if (!BOLUM.yonetici) view = 'yedek'; else yonetYukle(); }
   if (view === 'ozet' && !(course(selC) && course(selC).note)) view = 'kartlar';
   for (const v of VIEWS) $('#v-' + v).classList.toggle('on', v === view);
   document.body.dataset.v = view;
-  const tabOf = { calis: 'kartlar', ozet: 'kartlar', yedek: 'bugun' }[view] || view;
+  const tabOf = { calis: 'kartlar', ozet: 'kartlar', yedek: 'bugun', yonet: 'bugun' }[view] || view;
   document.querySelectorAll('nav.tabs a').forEach(a => { a.classList.toggle('on', a.dataset.v === tabOf); a.setAttribute('aria-current', a.dataset.v === tabOf ? 'page' : 'false'); });
   render();
   window.scrollTo(0, 0);
@@ -855,7 +864,7 @@ function go(v) { if (location.hash.slice(1) === v) route(); else location.hash =
 function render() {
   document.body.classList.toggle('full', (view === 'calis' && !!sess) || (view === 'test' && !!quiz && quiz.i < quiz.qs.length));
   setTimeout(rKalan, 0);
-  ({ bugun: rHome, kartlar: rCards, ozet: rNote, calis: rStudy, test: rQuiz, odak: rTimer, plan: rPlan, yedek: rBackup })[view]();
+  ({ bugun: rHome, kartlar: rCards, ozet: rNote, calis: rStudy, test: rQuiz, odak: rTimer, plan: rPlan, yedek: rBackup, yonet: rYonet })[view]();
 }
 function renderAll() { render(); }
 
@@ -1542,6 +1551,88 @@ $('#fab').onclick = () => {
   if (view === 'plan') todoSheet(null);
   else if (view === 'kartlar') { const c = course(selC); if (c && !c.ortak) addCard(c); else addCourse(); }
 };
+
+/* ---------- yönetici ----------
+   Ders, yöneticinin kendi derslerinden biridir; gönderilince içeriği ortak depoya yazılır, kendi ilerlemesi gitmez.
+   Kart kimlikleri aynı kaldığı için ders güncellenince kimsenin ilerlemesi silinmez. */
+let YO = null, yoHata = '', yoMesgul = false;
+const YD = new Map(); // ders sürümü -> içerik
+async function yonetYukle() {
+  yoHata = '';
+  try {
+    const d = await HESAP.iste('GET', '/yonet');
+    const dersler = await Promise.all(d.dersler.map(async x => {
+      if (!YD.has(x.rev)) { const e = ICERIK['o_' + x.id]; YD.set(x.rev, e && e.rev === x.rev ? e : JSON.parse(sync.b64d((await HESAP.iste('GET', '/yonet/ders/' + x.id)).icerik))); }
+      return { id: x.id, rev: x.rev, d: YD.get(x.rev) };
+    }));
+    YO = { rev: d.rev, bolumler: d.icerik ? JSON.parse(sync.b64d(d.icerik)) : {}, dersler };
+  } catch (e) { yoHata = HESAP.metin(e); }
+  if (view === 'yonet' && !dlg.open) rYonet();
+}
+const yoSay = d => { const t = d.cards.filter(x => x.o).length, k = d.cards.length - t; return [k ? k + ' kart' : '', t ? t + ' soru' : '', d.note ? 'not' : ''].filter(Boolean).join(' · ') || 'boş'; };
+const yoKimlik = (ad, var_) => { let t = HESAP.sade(ad).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 30).replace(/-+$/, ''); if (t.length < 2) t = 'ders' + t; let k = t, n = 2; while (var_.includes(k)) k = t + '-' + n++; return k; };
+const yoBolumleri = id => Object.entries(YO.bolumler).filter(([, b]) => b.dersler.includes(id));
+const yoKutular = sec => Object.entries(YO.bolumler).map(([k, b]) => `<label class="chk"><input type="checkbox" name="b" value="${esc(k)}" ${sec.includes(k) ? 'checked' : ''}><span>${esc(b.ad)}</span></label>`).join('') || '<p class="small">Henüz bölüm yok. Önce bölüm ekle.</p>';
+const yoSecili = f => [...f.querySelectorAll('[name=b]:checked')].map(x => x.value);
+function rYonet() {
+  const el = $('#yo-body');
+  if (!YO) { el.innerHTML = `<h1>Yönetici</h1><p class="mt">${esc(yoHata || 'Yükleniyor…')}</p>${yoHata ? '<div class="row mt"><button data-y="yenile">Yeniden dene</button></div>' : ''}`; return; }
+  const benim = live().filter(c => !c.ortak), dis = yoMesgul ? 'disabled' : '';
+  el.innerHTML = `<h1>Yönetici</h1>${yoHata ? `<p class="mt err-msg">${esc(yoHata)}</p>` : ''}
+  <section><h3>Kendi derslerin</h3><p class="small">Dersi Kartlar bölümünde hazırla, buradan gönder.</p><div class="list mt">${benim.map(c => { const y = YO.dersler.some(x => x.id === c.yay); return `<div class="item"><div><div class="t">${esc(c.name)}</div><div class="s">${yoSay(c)}${y ? ' · gönderildi' : ''}</div></div><button class="pri" data-y="gonder" data-id="${esc(c.id)}" ${dis}>${y ? 'Güncelle' : 'Gönder'}</button></div>`; }).join('') || '<div class="empty">Kendi eklediğin ders yok.</div>'}</div></section>
+  <section><h3>Herkese gönderilen dersler</h3><div class="list mt">${YO.dersler.map(x => { const b = yoBolumleri(x.id); return `<div class="item" style="grid-template-columns:minmax(0,1fr)"><div><div class="t">${esc(x.d.name)}</div><div class="s">${yoSay(x.d)}</div><div class="s">${b.length ? esc(b.map(e => e[1].ad).join(', ')) : 'Hiçbir bölümde görünmüyor'}</div></div><div class="row"><button class="ghost" data-y="bolum" data-id="${x.id}" ${dis}>Bölümleri</button><button class="ghost" data-y="duzenle" data-id="${x.id}" ${dis}>Düzenle</button></div></div>`; }).join('') || '<div class="empty">Henüz ders gönderilmedi.</div>'}</div></section>
+  <section><div class="row"><h3>Bölümler</h3><span class="sp"></span><button class="ghost" data-y="yeni" ${dis}>Bölüm ekle</button></div><div class="list mt">${Object.entries(YO.bolumler).map(([k, b]) => `<div class="item"><div><div class="t">${esc(b.ad)}</div><div class="s">${b.dersler.length} ders</div></div><button class="ghost" data-y="ad" data-id="${esc(k)}" ${dis}>Düzenle</button></div>`).join('') || '<div class="empty">Henüz bölüm yok.</div>'}</div></section>`;
+}
+async function yoYap(is, bitti) { // tek seferde bir işlem; sonunda listeyi ve kendi uygulamasını yeniler
+  if (yoMesgul) return; yoMesgul = true; rYonet(); toast('Gönderiliyor…'); let h = '';
+  try { await is(); } catch (e) { h = HESAP.metin(e); }
+  yoMesgul = false; await yonetYukle(); if (h) yoHata = h; if (view === 'yonet') rYonet();
+  toast(h || bitti); if (!h) sync.now();
+}
+const yoBolumYaz = async b => { YO.rev = (await HESAP.iste('PUT', '/yonet/bolumler', { bolumler: b, rev: YO.rev })).rev; YO.bolumler = b; };
+function yoDersBolum(id, sec) { // dersin görüneceği bölümleri değiştirir
+  const b = JSON.parse(JSON.stringify(YO.bolumler)); let f = false;
+  for (const [k, x] of Object.entries(b)) { const v = x.dersler.includes(id), i = sec.includes(k); if (v === i) continue; f = true; x.dersler = i ? [...x.dersler, id] : x.dersler.filter(d => d !== id); }
+  return f ? yoBolumYaz(b) : null;
+}
+$('#v-yonet').addEventListener('click', e => {
+  const b = e.target.closest('[data-y]'); if (!b) return;
+  const id = b.dataset.id, is = b.dataset.y;
+  if (is === 'yenile') { yoHata = ''; rYonet(); yonetYukle(); return; }
+  if (!YO || yoMesgul) return;
+  if (is === 'gonder') {
+    const c = course(id); if (!c) return;
+    if (!c.cards.length && !c.note) { toast('Bu ders boş. Önce kart ya da not ekle.'); return; }
+    const x = YO.dersler.find(k => k.id === c.yay), yid = x ? x.id : yoKimlik(c.name, YO.dersler.map(k => k.id));
+    ask(`<h2>${esc(c.name)}</h2><p class="small">${yoSay(c)}. Seçtiğin bölümlerdeki herkese gider.</p>${x && c.yayr !== x.rev ? '<p class="err-msg">Bu ders senin kopyandan sonra başka yerden değişmiş. Gönderirsen seninki onun yerine geçer.</p>' : ''}${yoKutular(x ? yoBolumleri(yid).map(k => k[0]) : [])}${btns(x ? 'Güncelle' : 'Herkese gönder')}`, f => {
+      const sec = yoSecili(f);
+      const icerik = sync.b64e(JSON.stringify({ name: c.name, color: c.color, note: c.note || '', cards: c.cards.map(k => { const y = { id: k.id }; for (const a of ICALAN) if (k[a] != null) y[a] = k[a]; return y; }) }));
+      yoYap(async () => {
+        const d = await HESAP.iste('PUT', '/yonet/ders', { id: yid, icerik, rev: x ? x.rev : null });
+        const s = course(id); if (s) { s.yay = yid; s.yayr = d.rev; touch(id); }
+        await yoDersBolum(yid, sec);
+      }, sec.length ? 'Ders gönderildi' : 'Kaydedildi; hiçbir bölümde görünmüyor');
+    });
+  } else if (is === 'bolum') {
+    const x = YO.dersler.find(k => k.id === id);
+    ask(`<h2>${esc(x.d.name)}</h2><p class="small">Dersin görüneceği bölümler. İşareti kaldırırsan ders o bölümden kalkar, kimsenin ilerlemesi silinmez.</p>${yoKutular(yoBolumleri(id).map(k => k[0]))}${btns('Kaydet')}`, f => { const sec = yoSecili(f); yoYap(async () => yoDersBolum(id, sec), 'Kaydedildi'); });
+  } else if (is === 'duzenle') {
+    const x = YO.dersler.find(k => k.id === id); let c = live().find(k => !k.ortak && k.yay === id);
+    if (!c) {
+      c = { u: 0, id: 'c' + uid(), name: x.d.name, color: x.d.color, note: x.d.note || '', yay: id, yayr: x.rev, cards: x.d.cards.map(k => Object.assign({ ease: 2.5, iv: 0, reps: 0, lapses: 0, due: 0 }, k)) };
+      S.courses[c.id] = c; S.main.order.push(c.id); touch('main', c.id);
+    }
+    selC = c.id; go('kartlar'); toast('Düzenle, sonra Yönetici ekranından Güncelle\'ye bas');
+  } else if (is === 'yeni' || is === 'ad') {
+    const x = is === 'ad' ? YO.bolumler[id] : null;
+    ask(`<h2>${x ? 'Bölümü düzenle' : 'Bölüm ekle'}</h2><label>Bölümün adı<input name="n" required maxlength="80" value="${esc(x ? x.ad : '')}"></label>${x && !x.dersler.length ? '<label class="chk"><input type="checkbox" name="sil"><span>Bölümü sil</span></label>' : ''}${btns('Kaydet')}`, f => {
+      const n = f.elements.namedItem('n').value.trim(), sil = f.elements.namedItem('sil'); if (!n) return false;
+      const y = JSON.parse(JSON.stringify(YO.bolumler));
+      if (sil && sil.checked) delete y[id]; else if (x) y[id].ad = n; else y[yoKimlik(n, [...Object.keys(y), 'yok'])] = { ad: n, dersler: [] };
+      yoYap(() => yoBolumYaz(y), 'Kaydedildi');
+    });
+  }
+});
 
 /* ---------- ekranı açık tut (odak sırasında) ---------- */
 let lock = null, lockBusy = false, lockFail = 0;
