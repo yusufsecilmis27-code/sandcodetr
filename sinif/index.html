@@ -166,6 +166,8 @@ body.full{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
 .fullbar{position:sticky;top:0;z-index:6;background:var(--bg);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0}
 .fullbar .x{width:44px;padding:0;border-color:var(--line);font-size:20px}
 .fullbar .bar{height:10px}
+.kalan{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;border-radius:10px;padding:8px 10px;background:var(--red-bg);color:#fff;white-space:nowrap}
+.kalan.mola{background:var(--teal-bg)}.kalan:empty{display:none}
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:7;background:var(--bg);border-top:2px solid var(--line);padding:12px max(16px,env(safe-area-inset-left,0px)) calc(12px + env(safe-area-inset-bottom,0px))}
 .dock>div{max-width:860px;margin:0 auto}
 .dock .pri{width:100%;min-height:56px;font-size:18px}
@@ -287,7 +289,7 @@ button.icon{border:0;background:none;padding:0}
 
 <!-- ÇALIŞ (tekrar oturumu) -->
 <div class="view" id="v-calis">
-  <div class="fullbar"><button class="x" data-s="home" aria-label="Oturumu kapat">✕</button><div><div class="row"><b id="s-title">Tekrar</b><span class="sp"></span><span class="small" id="s-left"></span></div><div class="bar mt"><i id="s-prog" style="width:0"></i></div></div><span></span></div>
+  <div class="fullbar"><button class="x" data-s="home" aria-label="Oturumu kapat">✕</button><div><div class="row"><b id="s-title">Tekrar</b><span class="sp"></span><span class="small" id="s-left"></span></div><div class="bar mt"><i id="s-prog" style="width:0"></i></div></div><span class="kalan"></span></div>
   <div class="mt" id="s-body"></div>
   <div class="dock" id="s-dock" hidden><div id="s-dockin"></div></div>
 </div>
@@ -317,7 +319,8 @@ button.icon{border:0;background:none;padding:0}
   </section>
   <section>
     <div class="row"><h3>Son oturumlar</h3><span class="sp"></span><button class="ghost" id="t-manual">Elle ekle</button></div>
-    <div class="list" id="t-log"></div>
+    <p class="small">Sayaç kapalıyken kart ve testte geçen süren de buraya yazılır.</p>
+    <div class="list mt" id="t-log"></div>
   </section>
 </div>
 
@@ -354,6 +357,11 @@ button.icon{border:0;background:none;padding:0}
   <section class="box">
     <h3>Görünüm</h3>
     <div class="uclu" id="tema-s"><button type="button" data-tema="">Otomatik</button><button type="button" data-tema="light">Açık</button><button type="button" data-tema="dark">Koyu</button></div>
+  </section>
+  <section class="box">
+    <h3>Ders ya da özellik iste</h3>
+    <p class="small">Eklenmesini istediğin dersi ya da özelliği yaz.</p>
+    <div class="row"><a class="btn" href="https://wa.me/905445452967?text=Merhaba%2C%20%C3%87al%C4%B1%C5%9Fma%20masas%C4%B1%20i%C3%A7in%20%C3%B6nerim%20var.%20Eklenmesini%20istedi%C4%9Fim%20ders%20ya%20da%20%C3%B6zellik%3A%20" target="_blank" rel="noopener">WhatsApp'tan yaz</a></div>
   </section>
   <section class="box" id="n-box">
     <h3>Bildirimler</h3>
@@ -403,7 +411,7 @@ button.icon{border:0;background:none;padding:0}
 const HESAP = (() => {
   const K = 'sinif.oturum', API = document.querySelector('meta[name=kapici]').content.replace(/\/$/, '');
   const NOT = {
-    yanlis: 'Kullanıcı adı ya da şifre yanlış.', davet: 'Davet kodu yanlış.', 'ad-dolu': 'Bu kullanıcı adı alınmış, başka bir ad dene.',
+    yanlis: 'Kullanıcı adı ya da şifre yanlış.', davet: 'Davet kodu yanlış ya da süresi dolmuş.', 'ad-dolu': 'Bu kullanıcı adı alınmış, başka bir ad dene.',
     dolu: 'Kayıtlar doldu. Davet kodunu veren kişiye haber ver.', 'cok-deneme': 'Çok fazla deneme yapıldı. 15 dakika sonra yeniden dene.',
     yogun: 'Şu an yoğunluk var. Bir dakika sonra yeniden dene.', oturum: 'Oturumun kapanmış, yeniden giriş yap.', buyuk: 'Verin çok büyüdü, kaydedilemedi.', ag: 'Bağlantı kurulamadı. İnternetini kontrol et.'
   };
@@ -846,6 +854,7 @@ function route() {
 function go(v) { if (location.hash.slice(1) === v) route(); else location.hash = v; }
 function render() {
   document.body.classList.toggle('full', (view === 'calis' && !!sess) || (view === 'test' && !!quiz && quiz.i < quiz.qs.length));
+  setTimeout(rKalan, 0);
   ({ bugun: rHome, kartlar: rCards, ozet: rNote, calis: rStudy, test: rQuiz, odak: rTimer, plan: rPlan, yedek: rBackup })[view]();
 }
 function renderAll() { render(); }
@@ -1213,7 +1222,7 @@ function rQuiz() {
   }
   const q = quiz.qs[quiz.i];
   el.innerHTML = `<div class="fullbar"><button class="x" data-q="quit" aria-label="Testi bırak">✕</button><div><div class="row"><b>Soru ${quiz.i + 1} / ${quiz.qs.length}</b><span class="sp"></span><span class="tag hi">${quiz.score} doğru</span></div>
-  <div class="bar mt"><i style="width:${(quiz.i / quiz.qs.length * 100).toFixed(1)}%"></i></div></div><span></span></div>
+  <div class="bar mt"><i style="width:${(quiz.i / quiz.qs.length * 100).toFixed(1)}%"></i></div></div><span class="kalan"></span></div>
   <div class="flash static mt" style="min-height:180px;margin-top:14px"><span class="meta">${esc(c ? c.name : '')}${quizName()}</span><div class="${longQ(q)}">${esc(q.f)}</div></div>
   <div class="opts" style="margin-top:18px">${q.opts.map((o, i) => `<button data-o="${i}" class="${q.pick == null ? '' : o === q.ans ? 'ok' : o === q.pick ? 'no' : ''}" ${q.pick == null ? '' : 'disabled'}><span class="ot">${q.fix ? LET[i] + ') ' : ''}${esc(o)}</span></button>`).join('')}</div>
   ${q.pick == null ? '' : `<div class="dock"><div><button class="pri" data-q="next">${quiz.i + 1 < quiz.qs.length ? 'Sonraki soru' : 'Sonucu gör'}</button></div></div>`}`;
@@ -1310,6 +1319,37 @@ function rTimerFace(now) {
   const el = idle ? 0 : T.total - left;
   $('#t-note').textContent = T.mode === 'focus' ? 'Şimdiye kadar ' + Math.floor(el / 60e3) + ' dk. "Bitir ve kaydet" geçen süreyi kaydeder.' : T.mode === 'break' ? 'Kalk, su iç, gözlerini dinlendir.' : 'Süre dolunca oturum kendiliğinden kaydedilir.';
 }
+// Kart ve test ekranının üstündeki kalan süre
+function rKalan() {
+  const acik = T.mode !== 'idle' && (view === 'calis' || view === 'test'), dur = T.left != null;
+  const sec = acik ? Math.ceil(remaining(Date.now()) / 1000) : 0;
+  const t = acik ? (dur ? 'Durdu ' : T.mode === 'break' ? 'Mola ' : '') + pad(Math.floor(sec / 60)) + ':' + pad(sec % 60) : '';
+  document.querySelectorAll('.kalan').forEach(e => { if (e.textContent !== t) e.textContent = t; e.classList.toggle('mola', T.mode === 'break'); });
+}
+/* Sayaç kapalıyken kart ve testte geçen süre. Yalnızca dokunuşlar arası sayılır, bir dokunuş en çok 2 dakika ekler;
+   uygulama arkaya alınınca durur. Odak sayacı açıkken sayılmaz, yoksa aynı süre iki kez yazılır. */
+const OTO = { c: null, id: null, start: 0, ms: 0, son: 0 };
+function otoDers() {
+  if (T.mode === 'focus') return null;
+  if (view === 'calis' && sess && sess.q.length) return sess.cid || '';
+  if (view === 'test' && quiz && quiz.i < quiz.qs.length) return quiz.c;
+  return null;
+}
+function otoSay() { // son dokunuştan bu yana geçeni ekler
+  const now = Date.now(), c = otoDers();
+  if (c == null) { OTO.son = 0; return; }
+  const yeni = OTO.c !== c || !OTO.start || now - (OTO.start + OTO.ms) > 15 * 60e3 + (OTO.bos || 0) || dkey(OTO.start) !== dkey(now);
+  if (yeni) Object.assign(OTO, { c, id: null, start: OTO.son || now, ms: 0, bos: 0 });
+  if (OTO.son) { const g = Math.max(0, now - OTO.son), e = Math.min(g, 120e3); OTO.ms += e; OTO.bos = (OTO.bos || 0) + g - e; }
+  OTO.son = now;
+  const min = Math.floor(OTO.ms / 60e3); if (min < 1) return;
+  const x = OTO.id && S.log.sessions.find(k => k.id === OTO.id);
+  if (x) { if (x.min !== min) { x.min = min; touch('log'); } }
+  else if (OTO.id) Object.assign(OTO, { id: null, start: now, ms: 0, bos: 0 }); // kayıt silinmiş
+  else if (logSession(c, OTO.start, min)) OTO.id = S.log.sessions[S.log.sessions.length - 1].id;
+}
+for (const ad of ['pointerdown', 'keydown']) document.addEventListener(ad, () => { if (OTO.son) otoSay(); }, true);
+document.addEventListener('visibilitychange', () => { if (document.hidden) { if (OTO.son) otoSay(); OTO.son = 0; } });
 $('#t-start').onclick = () => {
   unlockAudio();
   const now = Date.now();
@@ -1347,6 +1387,8 @@ setInterval(() => {
   const now = Date.now();
   if (tickTimer(now, false)) { if (view === 'odak') rTimer(); else if (view === 'bugun') rHome(); }
   if (view === 'odak' && T.mode !== 'idle') rTimerFace(now);
+  rKalan();
+  if (otoDers() == null) OTO.son = 0; else if (!OTO.son && !document.hidden) otoSay();
   const want = view === 'odak' && T.mode !== 'idle' && T.left == null;
   if (want !== !!lock) wake(want);
 }, 250);
