@@ -179,6 +179,9 @@ body.full{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
   .opts button,.grades button,.fab{transition:transform .12s}
   .opts button:active,.grades button:active,.fab:active{transform:scale(.97)}
 }
+body.secim main,body.secim nav.tabs,body.secim .fab,body.secim header.top .icon{display:none}
+.secenek{display:grid;gap:10px}
+.secenek button{text-align:start;min-height:56px}
 body.cikik header.top .icon,body.cikik header.top .sync,body.cikik main,body.cikik nav.tabs,body.cikik .fab{display:none}
 .giris{max-width:420px;margin:0 auto;padding-block:clamp(16px,8vh,72px) 32px;display:grid;gap:18px}
 .giris form{display:grid;gap:14px}
@@ -203,6 +206,12 @@ body.cikik header.top .icon,body.cikik header.top .sync,body.cikik main,body.cik
     <button class="pri" id="u-gonder">Giriş yap</button>
   </form>
   <p class="small"><span id="u-soru">Hesabın yok mu?</span> <button type="button" class="duz" id="u-degis">Kayıt ol</button></p>
+</div>
+
+<div class="giris" id="secim" hidden>
+  <h1>Bölümünü seç</h1>
+  <div class="secenek" id="b-liste"></div>
+  <p class="small" id="b-msg" role="status"></p>
 </div>
 
 <main>
@@ -298,6 +307,7 @@ body.cikik header.top .icon,body.cikik header.top .sync,body.cikik main,body.cik
     <p class="small" id="g-last"></p>
     <p class="small">Aynı kullanıcı adı ve şifreyle girdiğin her cihazda derslerin ve sürelerin görünür. Yaptıkların bu cihaza hemen, hesabına birkaç dakikada bir kaydedilir.</p>
     <div class="row"><button class="pri" id="g-now">Şimdi kaydet</button><button class="ghost" id="g-out">Çıkış yap</button></div>
+    <label id="g-bolum-l">Bölüm<select id="g-bolum"></select></label>
     <p class="small" id="g-msg" role="status"></p>
     <details><summary>Şifreyi değiştir</summary>
       <form id="g-sifre" style="display:grid;gap:12px">
@@ -491,9 +501,36 @@ function normalize(d) {
   main.order = main.order.filter(k => courses[k] && !courses[k].deleted);
   return { v: 1, main, courses, log };
 }
-S = normalize(JSON.parse(lsGet(LS) || 'null'));
-const live = () => S.main.order.map(k => S.courses[k]).filter(c => c && !c.deleted);
-const course = id => (S.courses[id] && !S.courses[id].deleted) ? S.courses[id] : null;
+/* ---------- hazır dersler ----------
+   Bölümün dersleri kapıcıdan gelir ve bu cihazda ayrı saklanır. Kişinin kaydında yalnızca ilerlemesi durur:
+   ince() içeriği çıkarır, dolu() geri koyar. Hazır ders kimliği: 'o_' + ders. */
+const LD = 'sinif.ders.', LB = 'sinif.bolum.' + HESAP.ad;
+let BOLUM = { bolum: null, bolumId: null, dersler: [], bolumler: [] };
+try { BOLUM = JSON.parse(lsGet(LB) || 'null') || BOLUM; } catch (e) {}
+const ICERIK = {};
+for (const d of BOLUM.dersler) try { const j = JSON.parse(lsGet(LD + d.id) || 'null'); if (j) ICERIK['o_' + d.id] = j; } catch (e) {}
+const ICALAN = ['f', 'b', 'k', 'w', 'o', 't'];
+function doluDers(k, c) {
+  const i = ICERIK[k], il = new Map(((c && c.cards) || []).map(x => [x.id, x]));
+  return { u: (c && +c.u) || 0, id: k, ortak: 1, name: i.name, color: i.color, note: i.note || '', cards: i.cards.map(x => {
+    const y = Object.assign({ ease: 2.5, iv: 0, reps: 0, lapses: 0, due: 0 }, il.get(x.id), { id: x.id });
+    for (const a of ICALAN) if (x[a] == null) delete y[a]; else y[a] = x[a];
+    return y;
+  }) };
+}
+function dolu(courses) {
+  const s = Object.assign({}, courses);
+  for (const k of Object.keys(ICERIK)) s[k] = doluDers(k, s[k]);
+  return s;
+}
+function ince(courses) {
+  const s = {};
+  for (const [k, c] of Object.entries(courses)) s[k] = !c.ortak ? c : { u: c.u, id: k, ortak: 1, cards: c.cards.filter(x => x.m || x.last || x.reps || x.y).map(x => { const y = Object.assign({}, x); for (const a of ICALAN) delete y[a]; return y; }) };
+  return s;
+}
+{ const d = JSON.parse(lsGet(LS) || 'null') || starter(); d.courses = dolu(d.courses || {}); S = normalize(d); }
+const course = id => { const c = S.courses[id]; return c && !c.deleted && (!c.ortak || ICERIK[id]) ? c : null; };
+const live = () => S.main.order.map(course).filter(Boolean);
 
 /* ---------- değişiklik damgaları ----------
    Her kart, plan maddesi ve kayıt değiştiği anı (m), silinenler silindiği anı (del) taşır.
@@ -566,7 +603,7 @@ function mergePart(k, loc, rem) {
 snapAll();
 
 const dirty = new Set();
-function saveLocal() { lsSet(LS, JSON.stringify(S)); }
+function saveLocal() { lsSet(LS, JSON.stringify(Object.assign({}, S, { courses: ince(S.courses) }))); }
 function touch(...keys) {
   const now = Date.now();
   for (const k of keys) {
@@ -596,7 +633,7 @@ const sync = (() => {
     if (!d || typeof d !== 'object') return { changed: false, push: true };
     let changed = false, push = false; const was = stable(S);
     const seen = new Set();
-    const parts = [['main', d.main], ['log', d.log], ...Object.entries(d.courses || {})];
+    const parts = [['main', d.main], ['log', d.log], ...Object.entries(dolu(d.courses || {}))];
     for (const [k, rem] of parts) {
       if (!rem || typeof rem !== 'object') continue;
       seen.add(k);
@@ -607,6 +644,17 @@ const sync = (() => {
     for (const k of ['main', 'log', ...Object.keys(S.courses)]) if (!seen.has(k) && (+(part(k) || {}).u || 0) > 0) push = true;
     if (changed) { S = normalize(S); snapAll(); saveLocal(); changed = stable(S) !== was; }
     return { changed, push };
+  }
+  async function hazirlar(d) { // yeni ya da değişen hazır dersleri indirir; inmezse eşitleme durur, ilerleme bozulmaz
+    const yeni = { bolum: d.bolum || null, bolumId: d.bolumId || null, dersler: d.dersler || [], bolumler: d.bolumler || [] }, gelen = {};
+    for (const x of yeni.dersler) { const e = ICERIK['o_' + x.id]; if (e && e.rev === x.rev) continue; const r = await HESAP.iste('GET', '/ders/' + x.id); gelen['o_' + x.id] = Object.assign(JSON.parse(b64d(r.icerik)), { rev: x.rev }); }
+    if (!Object.keys(gelen).length && JSON.stringify(yeni) === JSON.stringify(BOLUM)) return;
+    const var_ = new Set(yeni.dersler.map(x => 'o_' + x.id));
+    for (const k of Object.keys(ICERIK)) if (!var_.has(k)) { delete ICERIK[k]; try { localStorage.removeItem(LD + k.slice(2)); } catch (e) {} }
+    for (const [k, j] of Object.entries(gelen)) { ICERIK[k] = j; lsSet(LD + k.slice(2), JSON.stringify(j)); }
+    BOLUM = yeni; lsSet(LB, JSON.stringify(BOLUM));
+    S.courses = dolu(S.courses); S = normalize(S); snapAll(); saveLocal();
+    if (!dlg.open) renderAll();
   }
   async function run() {
     if (running) { again = true; return false; }
@@ -619,12 +667,13 @@ const sync = (() => {
       for (let i = 0; i < 4; i++) {
         const d = await HESAP.iste('GET', '/veri');
         const data = d.icerik ? JSON.parse(b64d(d.icerik)) : null; // bozuksa hata verir, üstüne yazmaz
+        await hazirlar(d);
         if (dlg.open) { again = true; break; }
         const m = merge(data);
         if (m.changed) renderAll();
         due = false;
         if (!m.push) { ok = true; break; }
-        try { await HESAP.iste('PUT', '/veri', { icerik: b64e(JSON.stringify({ app: 'calisma-masasi', v: 1, main: S.main, log: S.log, courses: S.courses })), rev: d.rev }); ok = true; break; }
+        try { await HESAP.iste('PUT', '/veri', { icerik: b64e(JSON.stringify({ app: 'calisma-masasi', v: 1, main: S.main, log: S.log, courses: ince(S.courses) })), rev: d.rev }); ok = true; break; }
         catch (e) { due = true; if (e.status !== 409) throw e; } // başka cihaz araya girdi: yeniden oku, birleştir, yaz
       }
       if (ok) { lastOk = Date.now(); lsSet(LO, String(lastOk)); if (!due) status('Kaydedildi'); }
@@ -644,7 +693,13 @@ const sync = (() => {
   function schedule(ms) { clearTimeout(timer); due = true; timer = setTimeout(run, ms || Math.max(1000, lastRun + ARA - Date.now())); status('Bu cihazda kayıtlı'); }
   async function now() { while (running) await new Promise(r => setTimeout(r, 150)); return run(); }
   function ui() {
-    $('#g-ad').textContent = HESAP.ad; $('#g-gizliad').value = HESAP.ad;
+    $('#g-ad').textContent = HESAP.ad;
+    const l = BOLUM.bolumler || [];
+    $('#g-bolum-l').hidden = !l.length;
+    $('#g-bolum').innerHTML = [...l, { id: 'yok', ad: 'Listede yok' }].map(b => `<option value="${esc(b.id)}" ${b.id === BOLUM.bolumId ? 'selected' : ''}>${esc(b.ad)}</option>`).join('');
+    const sec = !BOLUM.bolumId && l.length > 0;
+    document.body.classList.toggle('secim', sec); $('#secim').hidden = !sec;
+    if (sec) $('#b-liste').innerHTML = l.map(b => `<button data-b="${esc(b.id)}">${esc(b.ad)}</button>`).join('') + '<button class="ghost" data-b="yok">Bölümüm listede yok</button>'; $('#g-gizliad').value = HESAP.ad;
     $('#g-last').textContent = lastOk ? 'Son kayıt: ' + fmtShort(lastOk) + ' ' + pad(new Date(lastOk).getHours()) + ':' + pad(new Date(lastOk).getMinutes()) : 'Henüz kaydedilmedi';
   }
   function start() {
@@ -653,8 +708,12 @@ const sync = (() => {
     window.addEventListener('online', () => run());
     setInterval(() => { if (!document.hidden && !running && Date.now() - lastRun >= ARA) run(); }, 60e3);
   }
-  const unut = () => { clearTimeout(timer); for (const k of [LS, LT, LO]) try { localStorage.removeItem(k); } catch (e) {} };
-  return { start, schedule, run, now, ui, unut };
+  async function bolumSec(id) {
+    try { await HESAP.iste('POST', '/bolum', { bolum: id }); } catch (e) { return HESAP.metin(e); }
+    BOLUM.bolumId = id; await now(); return '';
+  }
+  const unut = () => { clearTimeout(timer); for (const k of [LS, LT, LO, LB, ...Object.keys(ICERIK).map(k => LD + k.slice(2))]) try { localStorage.removeItem(k); } catch (e) {} };
+  return { start, schedule, run, now, ui, unut, bolumSec };
 })();
 
 /* ---------- geri alma ---------- */
@@ -671,7 +730,8 @@ function restore(json) {
   const prev = normalize(JSON.parse(json));
   const keys = new Set([...Object.keys(S.courses), ...Object.keys(prev.courses)]);
   const next = { v: 1, main: prev.main, log: prev.log, courses: {} };
-  for (const k of keys) next.courses[k] = prev.courses[k] || { id: k, deleted: true, u: 0, cards: [] };
+  // Hazır dersler silinmez, yalnızca ilerlemesi yedektekine döner.
+  for (const k of keys) next.courses[k] = ICERIK[k] ? doluDers(k, prev.courses[k]) : prev.courses[k] || { id: k, deleted: true, u: 0, cards: [] };
   S = next;
   touch('main', 'log', ...keys);
   S = normalize(S); snapAll(); saveLocal();
@@ -814,7 +874,7 @@ function rCards() {
   <section>
     <div class="row"><h2>${esc(c.name)}</h2></div>
     <p class="small">${info.length || !nQ ? `${info.length} bilgi kartı · ${nDue} şimdi tekrar bekliyor · ${nNew} hiç çalışılmamış` : 'Bilgi kartı yok'}${nQ ? ` · ${nQ} soru Test bölümünde` : ''}${c.sample ? ' · Bunlar örnek kartlar; düzenleyebilir ya da silebilirsin.' : ''}</p>
-    <div class="row"><button class="pri" data-a="study" ${nDue ? '' : 'disabled'}>Tekrara başla</button><button data-a="quiz">Test çöz</button><button ${c.note ? '' : 'class="ghost" '}data-a="note">${c.note ? 'Özeti oku' : 'Özet ekle'}</button><button class="ghost" data-a="edit">Dersi düzenle</button><button class="ghost" data-a="bulk">Toplu ekle</button></div>
+    <div class="row"><button class="pri" data-a="study" ${nDue ? '' : 'disabled'}>Tekrara başla</button><button data-a="quiz">Test çöz</button>${c.ortak && !c.note ? '' : `<button ${c.note ? '' : 'class="ghost" '}data-a="note">${c.note ? 'Özeti oku' : 'Özet ekle'}</button>`}${c.ortak ? '' : '<button class="ghost" data-a="edit">Dersi düzenle</button><button class="ghost" data-a="bulk">Toplu ekle</button>'}</div>
   </section>
   <section>
     <label>Kartlarda ara<input id="k-q" type="search" value="${esc(cardQ)}" placeholder="Kelime yaz"></label>
@@ -841,7 +901,7 @@ $('#v-kartlar').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   const c = course(selC);
   if (b.dataset.sel) { selC = b.dataset.sel; cardQ = ''; rCards(); return; }
-  if (b.dataset.card && c) { editCard(c, b.dataset.card); return; }
+  if (b.dataset.card && c) { if (!c.ortak) editCard(c, b.dataset.card); return; }
   const a = b.dataset.a;
   if (a === 'addc') addCourse();
   else if (a === 'study') startStudy(c.id);
@@ -867,7 +927,7 @@ function noteHTML(t) {
 }
 function rNote() {
   const c = course(selC); if (!c || !c.note) return;
-  $('#o-body').innerHTML = `<div class="row"><button class="ghost" data-n="back">‹ Kartlar</button><span class="sp"></span><button class="ghost" data-n="all">Hepsini aç</button><button class="ghost" data-n="edit">Düzenle</button></div><h1 class="ozh">${esc(c.name)}</h1><section class="oz">${noteHTML(c.note)}</section>`;
+  $('#o-body').innerHTML = `<div class="row"><button class="ghost" data-n="back">‹ Kartlar</button><span class="sp"></span><button class="ghost" data-n="all">Hepsini aç</button>${c.ortak ? '' : '<button class="ghost" data-n="edit">Düzenle</button>'}</div><h1 class="ozh">${esc(c.name)}</h1><section class="oz">${noteHTML(c.note)}</section>`;
 }
 $('#v-ozet').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
@@ -1331,6 +1391,19 @@ $('#y-dl').onclick = () => {
     $('#y-msg').textContent = 'Yedek dosyası indirildi.';
   } catch (e) { $('#y-msg').textContent = 'Dosya indirilemedi; "Yedeği kopyala"yı kullan.'; }
 };
+$('#b-liste').onclick = async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const hepsi = [...$('#b-liste').children]; hepsi.forEach(x => { x.disabled = true; }); $('#b-msg').className = 'small'; $('#b-msg').textContent = 'Derslerin hazırlanıyor…';
+  const err = await sync.bolumSec(b.dataset.b);
+  [...$('#b-liste').children].forEach(x => { x.disabled = false; });
+  $('#b-msg').className = 'small err-msg'; $('#b-msg').textContent = err;
+  if (!err) { go('bugun'); render(); }
+};
+$('#g-bolum').onchange = async e => {
+  $('#g-msg').className = 'small'; $('#g-msg').textContent = 'Bölüm değiştiriliyor…';
+  const err = await sync.bolumSec(e.target.value);
+  $('#g-msg').className = 'small ' + (err ? 'err-msg' : 'ok-msg'); $('#g-msg').textContent = err || 'Bölümün değişti.'; sync.ui();
+};
 $('#g-now').onclick = async () => { const ok = await sync.now(); $('#g-msg').className = 'small ' + (ok ? 'ok-msg' : 'err-msg'); $('#g-msg').textContent = ok ? 'Kaydedildi.' : 'Kaydedilemedi. İnternetini kontrol edip yeniden dene.'; };
 $('#g-out').onclick = async () => {
   if (T.mode !== 'idle') { toast('Önce odak sayacını bitir'); return; }
@@ -1369,14 +1442,14 @@ $('#y-load').onclick = () => {
   });
 };
 $('#y-reset').onclick = () => {
-  ask(`<h2>Her şeyi sil</h2><p>Tüm derslerin, kartların, planın ve süre kayıtların silinir.</p>${btns('Her şeyi sil', 'red')}`, () => {
+  ask(`<h2>Her şeyi sil</h2><p>Tüm derslerin, kartların, planın ve süre kayıtların silinir. Bölümünün hazır dersleri kalır, onlardaki ilerlemen sıfırlanır.</p>${btns('Her şeyi sil', 'red')}`, () => {
     remember(); restore(JSON.stringify(starter())); T = { mode: 'idle' }; saveT(); render(); toast('Sıfırlandı', true);
   });
 };
 
 $('#fab').onclick = () => {
   if (view === 'plan') todoSheet(null);
-  else if (view === 'kartlar') { const c = course(selC); if (c) addCard(c); else addCourse(); }
+  else if (view === 'kartlar') { const c = course(selC); if (c && !c.ortak) addCard(c); else addCourse(); }
 };
 
 /* ---------- ekranı açık tut (odak sırasında) ---------- */
