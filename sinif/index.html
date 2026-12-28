@@ -46,6 +46,8 @@ TEMA.uygula(); matchMedia('(prefers-color-scheme: dark)').addEventListener('chan
 .qrbox img,.qrbox video{width:min(100%,300px);aspect-ratio:1;border-radius:16px;background:#fff;object-fit:cover}
 .qrbox img{padding:12px;image-rendering:pixelated}
 .secenek button .small{display:block;font-weight:400;margin-top:2px}
+.liste{display:grid;gap:8px;max-height:45vh;overflow:auto}
+.chk input:disabled{opacity:.5}
 .chk{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:center;color:inherit;font-size:15px}
 .chk input{width:24px;min-height:24px;flex:none}
 .chk select{width:auto;min-height:40px;padding:6px 10px}
@@ -925,14 +927,32 @@ $('#v-bugun').addEventListener('click', e => {
 
 /* Kartlar */
 let selC = null, cardQ = '';
+// Tek listeden toplu ekleme: bölümün hazır dersleri işaretlenir, kendi dersleri satır satır yazılır.
+const hepsiDugme = '<div class="row"><button type="button" class="ghost" data-hepsi>Hepsini seç</button></div>';
+function hepsiBagla() {
+  const b = dlgF.querySelector('[data-hepsi]'); if (!b) return;
+  const k = () => [...dlgF.querySelectorAll('.liste input[type=checkbox]:not(:disabled)')], yaz = () => { b.textContent = k().every(x => x.checked) ? 'Seçimi kaldır' : 'Hepsini seç'; };
+  b.onclick = () => { const v = !k().every(x => x.checked); k().forEach(x => { x.checked = v; }); yaz(); };
+  dlgF.querySelector('.liste').onchange = yaz; yaz();
+}
 function addCourse() {
-  ask(`<h2>Yeni ders</h2><label>Ders adı<input name="n" required maxlength="80"></label><label>Renk<select name="c">${COLORS.map((c, i) => `<option value="${c}">${['Deniz','Domates','Mavi','Mor','Hardal','Yeşil','Gri'][i]}</option>`).join('')}</select></label>${btns('Ekle')}`, f => {
-    const n = f.elements.namedItem('n').value.trim(); if (!n) return false;
-    const id = 'c' + uid();
-    S.courses[id] = { u: 0, id, name: n, color: f.elements.namedItem('c').value, cards: [] };
-    S.main.order.push(id); selC = id;
-    touch('main', id); go('kartlar'); render();
+  const b = (BOLUM.bolumler || []).find(x => x.id === BOLUM.bolumId), sn = BOLUM.sinif;
+  const l = b ? b.dersler.slice().sort((x, y) => x.yil - y.yil) : [], benim = x => !b.sinif || !sn || !x.yil || x.yil === sn, sec = l.filter(x => !benim(x));
+  ask(`<h2>Ders ekle</h2>${l.length ? `<h3>Hazır dersler</h3><div class="liste">${l.map(x => `<label class="chk"><input type="checkbox" value="${esc(x.id)}" ${benim(x) ? 'checked disabled' : BOLUM.ek.includes(x.id) ? 'checked' : ''}><span>${esc(x.ad)}</span><span class="small">${benim(x) ? 'Ekli' : x.yil + '. sınıf'}</span></label>`).join('')}</div>${sec.length > 1 ? hepsiDugme : ''}` : ''}
+  <label>Kendi derslerin<textarea name="n" rows="3" maxlength="2000" placeholder="Her satıra bir ders adı"></textarea></label>${btns('Kaydet')}`, f => {
+    const ad = [...new Set(f.elements.namedItem('n').value.split(/\r?\n/).map(x => x.trim().slice(0, 80)).filter(Boolean))].slice(0, 30);
+    const ek = [...f.querySelectorAll('.liste input:not(:disabled):checked')].map(x => x.value), ekD = sec.length > 0 && ek.slice().sort().join() !== BOLUM.ek.filter(k => sec.some(x => x.id === k)).sort().join();
+    if (!ad.length && !ekD) return false;
+    for (const n of ad) {
+      const id = 'c' + uid(); S.courses[id] = { u: 0, id, name: n, color: COLORS[live().length % COLORS.length], cards: [] };
+      S.main.order.push(id); touch('main', id); selC = id;
+    }
+    if (ad.length) go('kartlar');
+    render();
+    if (ekD) { toast('Dersler hazırlanıyor…'); setTimeout(async () => { const h = await sync.bolumSec(BOLUM.bolumId, sn, ek); render(); toast(h || 'Derslerin güncellendi'); }, 0); }
+    else toast(ad.length > 1 ? ad.length + ' ders eklendi' : 'Ders eklendi');
   });
+  hepsiBagla();
 }
 $('#k-addc').onclick = addCourse;
 function rCards() {
@@ -1627,7 +1647,7 @@ function rYonet() {
   el.innerHTML = `<h1>Yönetici</h1>${yoHata ? `<p class="mt err-msg">${esc(yoHata)}</p>` : ''}
   <section><h3>Kendi derslerin</h3><p class="small">Dersi Kartlar bölümünde hazırla, buradan gönder.</p><div class="list mt">${benim.map(c => { const y = YO.dersler.some(x => x.id === c.yay); return `<div class="item"><div><div class="t">${esc(c.name)}</div><div class="s">${yoSay(c)}${y ? ' · gönderildi' : ''}</div></div><button class="pri" data-y="gonder" data-id="${esc(c.id)}" ${dis}>${y ? 'Güncelle' : 'Gönder'}</button></div>`; }).join('') || '<div class="empty">Kendi eklediğin ders yok.</div>'}</div></section>
   <section><h3>Herkese gönderilen dersler</h3><div class="list mt">${YO.dersler.map(x => { const b = yoBolumleri(x.id); return `<div class="item" style="grid-template-columns:minmax(0,1fr)"><div><div class="t">${esc(x.d.name)}</div><div class="s">${yoSay(x.d)}</div><div class="s">${b.length ? esc(b.map(e => yoYeri(e, x.id)).join(' · ')) : 'Hiçbir bölümde görünmüyor'}</div></div><div class="row"><button class="ghost" data-y="bolum" data-id="${x.id}" ${dis}>Bölümleri</button><button class="ghost" data-y="duzenle" data-id="${x.id}" ${dis}>Düzenle</button></div></div>`; }).join('') || '<div class="empty">Henüz ders gönderilmedi.</div>'}</div></section>
-  <section><div class="row"><h3>Bölümler</h3><span class="sp"></span><button class="ghost" data-y="yeni" ${dis}>Bölüm ekle</button></div><div class="list mt">${Object.entries(YO.bolumler).map(([k, b]) => `<div class="item"><div><div class="t">${esc(b.ad)}</div><div class="s">${[b.tur, b.sinif ? b.sinif + ' sınıf' : '', b.dersler.length + ' ders'].filter(Boolean).map(esc).join(' · ')}</div></div><button class="ghost" data-y="ad" data-id="${esc(k)}" ${dis}>Düzenle</button></div>`).join('') || '<div class="empty">Henüz bölüm yok.</div>'}</div></section>
+  <section><div class="row"><h3>Bölümler</h3><span class="sp"></span><button class="ghost" data-y="yeni" ${dis}>Bölüm ekle</button></div><div class="list mt">${Object.entries(YO.bolumler).map(([k, b]) => `<div class="item" style="grid-template-columns:minmax(0,1fr)"><div><div class="t">${esc(b.ad)}</div><div class="s">${[b.tur, b.sinif ? b.sinif + ' sınıf' : '', b.dersler.length + ' ders'].filter(Boolean).map(esc).join(' · ')}</div></div><div class="row"><button class="ghost" data-y="dersleri" data-id="${esc(k)}" ${dis}>Dersleri seç</button><button class="ghost" data-y="ad" data-id="${esc(k)}" ${dis}>Düzenle</button></div></div>`).join('') || '<div class="empty">Henüz bölüm yok.</div>'}</div></section>
   <section><h3>Üyeler${UY ? ` (${UY.l.length}/${UY.n})` : ''}</h3>${uyHata ? `<p class="mt err-msg">${esc(uyHata)}</p>` : ''}<div class="list mt">${UY ? UY.l.map(u => `<div class="item" style="grid-template-columns:minmax(0,1fr)"><div><div class="t">${esc(u.ad)}${u.yonetici ? ' · yönetici' : ''}</div><div class="s">${esc(uyeBolum(u.bolum))}${u.sinif ? ', ' + u.sinif + '. sınıf' : ''}${Date.parse(u.acildi) ? ' · ' + fmtShort(Date.parse(u.acildi)) : ''}</div></div>${u.yonetici ? '' : `<div class="row"><button class="ghost" data-y="sifirla" data-id="${esc(u.ad)}" ${dis}>Şifre yenile</button><button class="ghost" data-y="uyesil" data-id="${esc(u.ad)}" ${dis}>Hesabı sil</button></div>`}</div>`).join('') : uyHata ? '' : '<p class="small">Yükleniyor…</p>'}</div></section>`;
 }
 async function yoYap(is, bitti) { // tek seferde bir işlem; sonunda listeyi ve kendi uygulamasını yeniler
@@ -1686,6 +1706,18 @@ $('#v-yonet').addEventListener('click', e => {
       S.courses[c.id] = c; S.main.order.push(c.id); touch('main', c.id);
     }
     selC = c.id; go('kartlar'); toast('Düzenle, sonra Yönetici ekranından Güncelle\'ye bas');
+  } else if (is === 'dersleri') { // bir bölümün bütün dersleri ve sınıfları tek kayıtta
+    const x = YO.bolumler[id];
+    ask(`<h2>${esc(x.ad)}</h2><p class="small">Dersleri işaretle, sınıflarını seç.</p><div class="liste">${YO.dersler.map(k => `<label class="chk"><input type="checkbox" value="${esc(k.id)}" ${x.dersler.includes(k.id) ? 'checked' : ''}><span>${esc(k.d.name)}</span>${x.sinif ? `<select data-yil="${esc(k.id)}" aria-label="${esc(k.d.name)} sınıfı"><option value="0">Her sınıf</option>${Array.from({ length: x.sinif }, (_, i) => `<option value="${i + 1}" ${(x.yil || {})[k.id] === i + 1 ? 'selected' : ''}>${i + 1}. sınıf</option>`).join('')}</select>` : ''}</label>`).join('') || '<p class="small">Henüz ders gönderilmedi.</p>'}</div>${YO.dersler.length > 1 ? hepsiDugme : ''}${btns('Kaydet')}`, f => {
+      const y = JSON.parse(JSON.stringify(YO.bolumler)), o = Object.assign(y[id], { dersler: x.dersler.filter(k => !YO.dersler.some(q => q.id === k)), yil: {}, adlar: {} });
+      const secili = [...f.querySelectorAll('.liste input:checked')].map(k => k.value);
+      for (const k of [...x.dersler.filter(k => secili.includes(k)), ...secili.filter(k => !x.dersler.includes(k))]) {
+        o.dersler.push(k); o.adlar[k] = YO.dersler.find(q => q.id === k).d.name;
+        const v = f.querySelector(`[data-yil="${k}"]`); if (v && +v.value) o.yil[k] = +v.value;
+      }
+      yoYap(() => yoBolumYaz(y), 'Kaydedildi');
+    });
+    hepsiBagla();
   } else if (is === 'yeni' || is === 'ad') {
     const x = is === 'ad' ? YO.bolumler[id] : null;
     ask(`<h2>${x ? 'Bölümü düzenle' : 'Bölüm ekle'}</h2><label>Bölümün adı<input name="n" required maxlength="80" value="${esc(x ? x.ad : '')}"></label><label>Türü<select name="t">${['Lisans', 'Ön lisans'].map(t => `<option ${x && x.tur === t ? 'selected' : ''}>${t}</option>`).join('')}</select></label><label>Kaç sınıf var?<select name="s">${[1, 2, 3, 4, 5, 6].map(n => `<option ${n === ((x && x.sinif) || 4) ? 'selected' : ''}>${n}</option>`).join('')}</select></label>${x && !x.dersler.length ? '<label class="chk"><input type="checkbox" name="sil"><span>Bölümü sil</span></label>' : ''}${btns('Kaydet')}`, f => {

@@ -1,6 +1,6 @@
 // Çalışma masası: çevrimdışı açılabilmesi için uygulama dosyalarını önbelleğe alır,
 // odak bildirimine dokununca uygulamayı açar. Kapıcı isteklerine dokunmaz. Uygulamayı güncelleyince VERSION değerini artır.
-const VERSION = 'sinif-v8';
+const VERSION = 'sinif-v9';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/badge-96.png'];
 
 self.addEventListener('install', e => {
