@@ -212,11 +212,22 @@
         <div class="row">
           <a class="btn" href="/sinif/">Uygulamayı aç</a>
         </div>
-        <p class="muted">Kayıt davet koduyla yapılır.</p>
+        <form class="form" id="kod-iste" style="margin-top:28px">
+          <label>Kayıt için davet kodu gerekir. Bölümünü yaz, kodu WhatsApp'tan iste.<input name="bolum" required maxlength="80" placeholder="Bölümün" autocomplete="off"></label>
+          <button class="btn" type="submit">WhatsApp'tan kod iste</button>
+        </form>
+        <script>
+        document.getElementById('kod-iste').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var b = this.elements.bolum, v = b.value.trim();
+          if (!v) { b.value = ''; b.reportValidity(); return; }
+          window.open('https://wa.me/905445452967?text=' + encodeURIComponent('Merhaba, Çalışma masası için davet kodu istiyorum. Bölümüm: ' + v), '_blank', 'noopener');
+        });
+        </script>
       </div>
       <figure class="shots">
-        <img class="s1" src="/images/calisma-masasi-bugun.jpg" width="1280" height="696" alt="Çalışma masası bugün ekranı: bekleyen kartlar, çalışma süresi ve dersler" loading="lazy">
-        <img class="s2" src="/images/calisma-masasi-odak.jpg" width="1280" height="696" alt="Çalışma masası odak sayacı ekranı" loading="lazy">
+        <img class="s1" src="/images/calisma-masasi-bugun.jpg?v=2" width="1280" height="696" alt="Çalışma masası bugün ekranı: bekleyen kartlar, çalışma süresi ve dersler" loading="lazy">
+        <img class="s2" src="/images/calisma-masasi-odak.jpg?v=2" width="1280" height="696" alt="Çalışma masası odak sayacı ekranı" loading="lazy">
       </figure>
     </div>
   </section>

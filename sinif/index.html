@@ -6,8 +6,8 @@
 <title>Çalışma masası</title>
 <meta name="description" content="Kartlarla aralıklı tekrar, test, odak sayacı ve sınav planı.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121216" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3f0e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1d21" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -21,7 +21,7 @@ const TEMA = {
   uygula() {
     const t = this.oku(), h = document.documentElement;
     if (t) h.dataset.theme = t; else delete h.dataset.theme;
-    document.querySelectorAll('meta[name=theme-color]').forEach(m => { m.content = (t ? t === 'dark' : m.media.includes('dark')) ? '#121216' : '#ffffff'; });
+    document.querySelectorAll('meta[name=theme-color]').forEach(m => { m.content = (t ? t === 'dark' : m.media.includes('dark')) ? '#1c1d21' : '#f3f0e7'; });
     document.querySelectorAll('[data-tema]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tema === t)));
     const b = document.getElementById('tema-b'); if (b) b.setAttribute('aria-label', this.koyu() ? 'Açık temaya geç' : 'Koyu temaya geç');
     h.classList.toggle('koyu', this.koyu());
@@ -37,12 +37,8 @@ TEMA.uygula(); matchMedia('(prefers-color-scheme: dark)').addEventListener('chan
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap&text=sandcode.tr">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#121216);--ink:light-dark(#17171c,#f1f0ea);--mute:light-dark(#5d5d68,#a9a8b2);
---card:light-dark(#f5f4ef,#1d1d24);--line:light-dark(#e3e1d8,#2e2e38);
---hi:light-dark(#ffd23f,#e9bd2b);--hi-ink:#17171c;--red:light-dark(#d9361f,#ff6a52);--teal:light-dark(#0c6b6b,#5fc9c4);
---good:light-dark(#18794e,#4fd18f);--bad:light-dark(#c42b1c,#ff7a6b);
---red-bg:light-dark(#d9361f,#b8321c);--teal-bg:#0c6b6b}
+:root{color-scheme:light dark;--hi-ink:#1f1e1b;
+--bg:light-dark(#f3f0e7,#1c1d21);--ink:light-dark(#2a2925,#dddbd2);--mute:light-dark(#5f5c53,#a5a4aa);--card:light-dark(#e9e5d9,#26272c);--line:light-dark(#d6d0c0,#3a3c43);--hi:light-dark(#e3c46b,#c9a956);--red:light-dark(#a8432f,#e08f7c);--teal:light-dark(#2b6460,#7fbdb7);--good:light-dark(#2b6748,#7cc49c);--bad:light-dark(#a03828,#e8917f);--red-bg:light-dark(#a04a37,#8a4433);--teal-bg:light-dark(#2f625e,#2f625e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -123,7 +119,7 @@ section{margin-top:22px;display:grid;gap:12px}
 .timer button{border-color:#fff;color:#fff;background:transparent}
 .timer button.pri{background:#fff;color:var(--red-bg)}
 .timer.brk button.pri{color:var(--teal-bg)}
-.timer select{border-color:#ffffff88;background:transparent;color:#fff;max-width:320px}
+.timer select{border-color:#f3f0e788;background:transparent;color:#fff;max-width:320px}
 .timer select option{color:#17171c;background:#fff}
 .timer .small{color:#fff}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--bg);border-top:2px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px max(6px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px))}
@@ -233,6 +229,7 @@ button.icon{border:0;background:none;padding:0}
     <div id="u-ek" hidden style="display:grid;gap:14px">
       <label>Şifre, bir daha<input id="u-tekrar" type="password" autocomplete="new-password" maxlength="200"></label>
       <label>Davet kodu<input id="u-davet" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80"></label>
+      <p class="small">Davet kodun yok mu? <a href="https://wa.me/905445452967?text=Merhaba%2C%20%C3%87al%C4%B1%C5%9Fma%20masas%C4%B1%20i%C3%A7in%20davet%20kodu%20istiyorum.%20B%C3%B6l%C3%BCm%C3%BCm%3A%20" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600">WhatsApp'tan iste</a></p>
     </div>
     <p class="small" id="u-msg" role="alert"></p>
     <button class="pri" id="u-gonder">Giriş yap</button>
@@ -304,7 +301,7 @@ button.icon{border:0;background:none;padding:0}
 <div class="view" id="v-odak">
   <div class="timer" id="t-box">
     <p class="small" id="t-mode">Odak</p>
-    <div class="ring"><svg viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="96" fill="none" stroke="#ffffff33" stroke-width="14"/><circle id="t-ring" cx="110" cy="110" r="96" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" transform="rotate(-90 110 110)" stroke-dasharray="603.19" stroke-dashoffset="0"/></svg>
+    <div class="ring"><svg viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="96" fill="none" stroke="#f3f0e733" stroke-width="14"/><circle id="t-ring" cx="110" cy="110" r="96" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" transform="rotate(-90 110 110)" stroke-dasharray="603.19" stroke-dashoffset="0"/></svg>
     <div class="clock" id="t-clock">25:00</div></div>
     <label style="color:#fff;width:100%;max-width:320px">Ders<select id="t-course"></select></label>
     <div class="row" style="justify-content:center"><button class="pri" id="t-start">Başlat</button><button id="t-pause" hidden>Duraklat</button><button id="t-stop" hidden>Bitir ve kaydet</button><button id="t-skip" hidden>Molayı geç</button></div>
