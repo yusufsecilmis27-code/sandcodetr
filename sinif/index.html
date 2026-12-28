@@ -13,11 +13,29 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Çalışma">
 <meta name="kapici" content="https://calisma-kapici.yusufsecilmisedu.workers.dev">
+<script>
+// Tema: seçilmediyse cihazınkine uyar. Sayfa çizilmeden uygulanır ki ekran yanıp sönmesin.
+const TEMA = {
+  oku() { try { const t = localStorage.getItem('sinif.tema'); return t === 'light' || t === 'dark' ? t : ''; } catch (e) { return ''; } },
+  koyu() { const t = this.oku(); return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; },
+  uygula() {
+    const t = this.oku(), h = document.documentElement;
+    if (t) h.dataset.theme = t; else delete h.dataset.theme;
+    document.querySelectorAll('meta[name=theme-color]').forEach(m => { m.content = (t ? t === 'dark' : m.media.includes('dark')) ? '#121216' : '#ffffff'; });
+    document.querySelectorAll('[data-tema]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tema === t)));
+    const b = document.getElementById('tema-b'); if (b) b.setAttribute('aria-label', this.koyu() ? 'Açık temaya geç' : 'Koyu temaya geç');
+    h.classList.toggle('koyu', this.koyu());
+  },
+  sec(t) { try { if (t) localStorage.setItem('sinif.tema', t); else localStorage.removeItem('sinif.tema'); } catch (e) {} this.uygula(); }
+};
+TEMA.uygula(); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => TEMA.uygula());
+</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap&text=sandcode.tr">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#121216);--ink:light-dark(#17171c,#f1f0ea);--mute:light-dark(#5d5d68,#a9a8b2);
@@ -133,7 +151,7 @@ html,body{-webkit-tap-highlight-color:transparent}
 button,a,.chip,.flash{touch-action:manipulation;-webkit-user-select:none;user-select:none}
 header.top{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:12px;background:var(--bg);padding:calc(12px + env(safe-area-inset-top,0px)) 0 8px}
 header.top b{font-size:18px;font-weight:800;white-space:nowrap}
-header.top .sync{margin-inline-start:auto;text-align:end;line-height:1.25}
+header.top .sync,body.cikik #tema-b{margin-inline-start:auto}header.top .sync{text-align:end;line-height:1.25}
 .sync.err{color:var(--bad)}
 .ok-msg{color:var(--good)}.err-msg{color:var(--bad)}
 .logo{width:30px;height:30px;border-radius:9px;background:var(--hi);display:grid;place-items:center;flex:none}
@@ -179,11 +197,23 @@ body.full{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
   .opts button,.grades button,.fab{transition:transform .12s}
   .opts button:active,.grades button:active,.fab:active{transform:scale(.97)}
 }
-body.secim main,body.secim nav.tabs,body.secim .fab,body.secim header.top .icon{display:none}
+body.secim main,body.secim nav.tabs,body.secim .fab,body.secim header.top a.icon{display:none}
 .secenek{display:grid;gap:10px}
 .secenek button{text-align:start;min-height:56px}
-body.cikik header.top .icon,body.cikik header.top .sync,body.cikik main,body.cikik nav.tabs,body.cikik .fab{display:none}
+body.cikik header.top a.icon,body.cikik header.top .sync,body.cikik main,body.cikik nav.tabs,body.cikik .fab{display:none}
 .giris{max-width:420px;margin:0 auto;padding-block:clamp(16px,8vh,72px) 32px;display:grid;gap:18px}
+.marka{display:inline-flex;align-items:center;gap:12px;justify-self:start;text-decoration:none;color:var(--ink);font:500 30px/1 "Bricolage Grotesque",Lexend,sans-serif;letter-spacing:-.01em}
+.marka b{font-weight:800}.marka small{font-size:20px;color:var(--mute);margin-left:2px}
+.marka svg{width:62px;height:34px;flex:none}
+.insta{display:inline-flex;align-items:center;gap:8px;min-height:44px;justify-self:start;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
+.insta:hover span{text-decoration:underline;text-underline-offset:3px}
+.insta svg{width:22px;height:22px;flex:none}
+button.icon{border:0;background:none;padding:0}
+@media (max-width:480px){body:not(.cikik) #tema-b{display:none}}
+#tema-b .gun,html.koyu #tema-b .ay{display:none}html.koyu #tema-b .gun{display:block}
+.uclu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.uclu button{border-color:var(--line);padding:8px 6px}
+.uclu button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
 .giris form{display:grid;gap:14px}
 .giris .pri{min-height:52px}
 .duz{border:0;background:none;padding:0;text-decoration:underline;text-underline-offset:3px;color:var(--ink)}
@@ -191,13 +221,15 @@ body.cikik header.top .icon,body.cikik header.top .sync,body.cikik main,body.cik
 </head>
 <body class="cikik">
 <div class="wrap">
-<header class="top"><span class="logo"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="12" height="15" rx="2"/><path d="M8 2h10a2 2 0 0 1 2 2v13"/><path d="M7 10h6M7 14h4"/></svg></span><b>Çalışma masası</b><span class="sync" id="sync">Bu cihazda kayıtlı</span><a href="#yedek" class="icon" aria-label="Yedek ve ayarlar"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a></header>
+<header class="top"><span class="logo"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="12" height="15" rx="2"/><path d="M8 2h10a2 2 0 0 1 2 2v13"/><path d="M7 10h6M7 14h4"/></svg></span><b>Çalışma masası</b><span class="sync" id="sync">Bu cihazda kayıtlı</span><button type="button" class="icon" id="tema-b"><svg class="ay" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/></svg><svg class="gun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg></button><a href="#yedek" class="icon" aria-label="Yedek ve ayarlar"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a></header>
 
 <div class="giris" id="giris" hidden>
+  <a class="marka" href="https://sandcodetr.com/" aria-label="sandcode.tr"><svg viewBox="0 0 120 64" aria-hidden="true"><circle cx="30" cy="32" r="26" fill="#F36F21"/><circle cx="46" cy="32" r="26" fill="#FF8A3D"/><circle cx="68" cy="32" r="26" fill="#FFD95A"/></svg><span>sand<b>code</b><small>.tr</small></span></a>
   <h1 id="u-baslik">Giriş yap</h1>
   <form id="u-form">
     <label>Kullanıcı adı<input id="u-ad" autocomplete="username" autocapitalize="off" spellcheck="false" required maxlength="20"></label>
     <label>Şifre<input id="u-sifre" type="password" autocomplete="current-password" required maxlength="200"></label>
+    <p class="small" id="u-kural" hidden>En az 8 karakter; büyük harf, küçük harf ve rakam olsun. 1234 gibi sıralı olmasın.</p>
     <div id="u-ek" hidden style="display:grid;gap:14px">
       <label>Şifre, bir daha<input id="u-tekrar" type="password" autocomplete="new-password" maxlength="200"></label>
       <label>Davet kodu<input id="u-davet" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80"></label>
@@ -206,6 +238,7 @@ body.cikik header.top .icon,body.cikik header.top .sync,body.cikik main,body.cik
     <button class="pri" id="u-gonder">Giriş yap</button>
   </form>
   <p class="small"><span id="u-soru">Hesabın yok mu?</span> <button type="button" class="duz" id="u-degis">Kayıt ol</button></p>
+  <a class="insta" href="https://www.instagram.com/sand.code.tr/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg><span>@sand.code.tr</span></a>
 </div>
 
 <div class="giris" id="secim" hidden>
@@ -313,12 +346,17 @@ body.cikik header.top .icon,body.cikik header.top .sync,body.cikik main,body.cik
       <form id="g-sifre" style="display:grid;gap:12px">
         <input autocomplete="username" id="g-gizliad" hidden>
         <label>Şimdiki şifre<input id="g-eski" type="password" autocomplete="current-password" required maxlength="200"></label>
+        <p class="small">En az 8 karakter; büyük harf, küçük harf ve rakam olsun. 1234 gibi sıralı olmasın.</p>
         <label>Yeni şifre<input id="g-yeni" type="password" autocomplete="new-password" required maxlength="200"></label>
         <label>Yeni şifre, bir daha<input id="g-yeni2" type="password" autocomplete="new-password" required maxlength="200"></label>
         <div class="row"><button id="g-degistir">Değiştir</button></div>
         <p class="small" id="g-smsg" role="status"></p>
       </form>
     </details>
+  </section>
+  <section class="box">
+    <h3>Görünüm</h3>
+    <div class="uclu" id="tema-s"><button type="button" data-tema="">Otomatik</button><button type="button" data-tema="light">Açık</button><button type="button" data-tema="dark">Koyu</button></div>
   </section>
   <section class="box" id="n-box">
     <h3>Bildirimler</h3>
@@ -375,6 +413,17 @@ const HESAP = (() => {
   let o = null; try { o = JSON.parse(localStorage.getItem(K) || 'null'); } catch (e) {}
   if (!o || !o.ad || !o.jeton) o = null;
   const sade = s => s.trim().toLocaleLowerCase('tr').replace(/[çğıöşü]/g, c => ({ 'ç': 'c', 'ğ': 'g', 'ı': 'i', 'ö': 'o', 'ş': 's', 'ü': 'u' }[c]));
+  // Zayıf şifreyi geri çevirir; sorun yoksa boş döner.
+  function zayif(ad, s) {
+    const k = sade(s);
+    if (s.length < 8) return 'Şifre en az 8 karakter olmalı.';
+    if (!/\p{Lu}/u.test(s) || !/\p{Ll}/u.test(s) || !/\d/.test(s)) return 'Şifrede büyük harf, küçük harf ve rakam olmalı.';
+    if (ad && k.includes(ad)) return 'Şifrenin içinde kullanıcı adın geçmesin.';
+    for (const d of ['01234567890', 'abcdefghijklmnopqrstuvwxyz', 'qwertyuiop', 'asdfghjkl', 'zxcvbnm']) for (const y of [d, [...d].reverse().join('')]) for (let i = 0; i + 4 <= y.length; i++) if (k.includes(y.slice(i, i + 4))) return 'Şifrede 1234 ya da qwer gibi sıralı karakterler olmasın.';
+    if (/(.)\1{3}/.test(k)) return 'Şifrede aynı karakter art arda tekrar etmesin.';
+    if (/^(sifre|parola|password)/.test(k)) return 'Bu şifre çok kolay tahmin edilir, başka bir şifre seç.';
+    return '';
+  }
   async function anahtar(ad, sifre) {
     const e = new TextEncoder(), k = await crypto.subtle.importKey('raw', e.encode(sifre.normalize('NFC')), 'PBKDF2', false, ['deriveBits']);
     const b = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: e.encode('calisma-masasi:' + ad), iterations: 600000 }, k, 256);
@@ -394,15 +443,18 @@ const HESAP = (() => {
   const metin = e => NOT[e && e.neden] || 'Bir sorun çıktı. Biraz sonra yeniden dene.';
   // Aynı tarayıcıda başka sekmede hesap değişirse bu sekme eski hesapla yazmaya devam etmesin.
   window.addEventListener('storage', e => { if (e.key !== K && e.key !== null) return; let y = null; try { y = JSON.parse(localStorage.getItem(K) || 'null'); } catch (er) {} if ((y && y.ad) !== (o && o.ad)) location.reload(); else if (y) o = y; });
-  return { iste, anahtar, sade, kaydet, birak, metin, get ad() { return o && o.ad; } };
+  return { iste, anahtar, zayif, sade, kaydet, birak, metin, get ad() { return o && o.ad; } };
 })();
+document.querySelector('#tema-b').onclick = () => TEMA.sec(TEMA.koyu() ? 'light' : 'dark');
+document.querySelector('#tema-s').onclick = e => { const b = e.target.closest('button'); if (b) TEMA.sec(b.dataset.tema); };
+TEMA.uygula();
 if (HESAP.ad) document.body.classList.remove('cikik');
 else {
   const $ = s => document.querySelector(s), msg = (t, hata) => { $('#u-msg').className = 'small' + (hata ? ' err-msg' : ''); $('#u-msg').textContent = t; };
   let kayit = false;
   const mod = k => {
     kayit = k; const ad = k ? 'Kayıt ol' : 'Giriş yap';
-    $('#u-baslik').textContent = ad; $('#u-gonder').textContent = ad; $('#u-ek').hidden = !k; $('#u-tekrar').required = $('#u-davet').required = k;
+    $('#u-baslik').textContent = ad; $('#u-gonder').textContent = ad; $('#u-ek').hidden = $('#u-kural').hidden = !k; $('#u-tekrar').required = $('#u-davet').required = k;
     $('#u-sifre').autocomplete = k ? 'new-password' : 'current-password';
     $('#u-soru').textContent = k ? 'Hesabın var mı?' : 'Hesabın yok mu?'; $('#u-degis').textContent = k ? 'Giriş yap' : 'Kayıt ol'; msg('');
   };
@@ -413,7 +465,7 @@ else {
     e.preventDefault();
     const ad = HESAP.sade($('#u-ad').value), sifre = $('#u-sifre').value;
     if (!/^[a-z0-9][a-z0-9_-]{2,19}$/.test(ad)) return msg('Kullanıcı adı 3-20 karakter olmalı; harf, rakam, - ve _ kullan, boşluk bırakma.', true);
-    if (kayit && sifre.length < 8) return msg('Şifre en az 8 karakter olmalı.', true);
+    const z = kayit && HESAP.zayif(ad, sifre); if (z) return msg(z, true);
     if (kayit && sifre !== $('#u-tekrar').value) return msg('İki şifre aynı değil.', true);
     $('#u-gonder').disabled = true; msg(kayit ? 'Hesap açılıyor…' : 'Giriş yapılıyor…');
     try {
@@ -1415,7 +1467,7 @@ $('#g-out').onclick = async () => {
 $('#g-sifre').onsubmit = async e => {
   e.preventDefault();
   const m = (t, c) => { $('#g-smsg').className = 'small ' + (c || ''); $('#g-smsg').textContent = t; }, y = $('#g-yeni').value;
-  if (y.length < 8) return m('Yeni şifre en az 8 karakter olmalı.', 'err-msg');
+  const z = HESAP.zayif(HESAP.ad, y); if (z) return m(z, 'err-msg');
   if (y !== $('#g-yeni2').value) return m('İki yeni şifre aynı değil.', 'err-msg');
   $('#g-degistir').disabled = true; m('Değiştiriliyor…');
   try {
