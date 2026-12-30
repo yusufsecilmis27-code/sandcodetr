@@ -3,65 +3,95 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Akik Halı · Sosyal medya videoları | Sand.Code</title>
+<title>Akik Halı sosyal medya videoları | Sand.Code</title>
 <meta name="robots" content="noindex, nofollow, noarchive">
-<meta name="theme-color" content="#0a1122">
+<meta name="theme-color" content="#2b0c12">
 <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&display=swap">
 <style>
-:root{--bg:#0a1122;--bg2:#0f182d;--card:#131e37;--line:#223150;--fg:#f2f5fb;--muted:#9ba8c2;--o1:#F36F21;--o2:#FF8A3D;--y:#FFC857;--ink:#1a0d03;color-scheme:dark}
+:root{--ground:#2b0c12;--ground2:#3a121b;--wool:#f2e8d7;--wool2:#cdbca3;--gold:#d9a84e;--indigo:#1b2342;--line:rgba(242,232,215,.16);--serif:"Gloock",Georgia,"Times New Roman",serif;--sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:dark}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--fg);font:16px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--ground);color:var(--wool);font:16px/1.6 var(--sans)}
 a{color:inherit}
-:focus-visible{outline:2px solid var(--y);outline-offset:3px;border-radius:6px}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-header{padding:28px 0 8px}
-.brand{font-weight:700;text-decoration:none;color:var(--muted);font-size:14px}
-h1{font-size:clamp(30px,5vw,48px);line-height:1.1;letter-spacing:-.02em;margin:18px 0 10px}
-.lead{color:var(--muted);max-width:60ch}
-nav{position:sticky;top:0;z-index:5;background:rgba(10,17,34,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin-top:22px}
-nav .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
-nav a{flex:none;text-decoration:none;font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--line)}
-nav a:hover{box-shadow:inset 0 0 0 1.5px var(--muted)}
-section{padding:34px 0 10px;scroll-margin-top:60px}
-h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.01em;margin-bottom:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;margin-top:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-.play{position:relative;display:block;width:100%;padding:0;border:0;background:#000;cursor:pointer}
-.play img,.card video{width:100%;height:100%;object-fit:cover;display:block}
-.card video{background:#000}
-.pi{position:absolute;inset:0;margin:auto;width:58px;height:58px;border-radius:50%;background:rgba(10,17,34,.72);box-shadow:0 0 0 2px rgba(255,255,255,.8)}
-.pi::after{content:"";position:absolute;left:23px;top:18px;border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent}
-.play:hover .pi{background:var(--o1)}
-.cb{padding:14px 14px 16px;display:flex;flex-direction:column;gap:8px}
-h3{font-size:16px;line-height:1.3}
-.meta{color:var(--muted);font-size:13px}
-.dl{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border-radius:999px;background:linear-gradient(135deg,var(--o2),var(--o1));color:var(--ink);font-weight:700;font-size:14px;text-decoration:none}
-.dl::before{content:"↓"}
-.dl:hover{filter:brightness(1.08)}
-details summary{cursor:pointer;color:var(--y);font-size:14px;font-weight:600;padding:4px 0}
-.caps{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:10px 16px}
-.caps[open]{padding-bottom:16px}
-.txt{margin-top:10px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.txh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px 8px 14px;background:var(--bg2);font-size:13px;color:var(--muted)}
-.cp{flex:none;border:0;border-radius:999px;padding:6px 14px;font:600 13px inherit;font-family:inherit;background:var(--fg);color:var(--bg);cursor:pointer}
-.cp.ok{background:var(--y)}
-pre{white-space:pre-wrap;word-wrap:break-word;font:14px/1.6 inherit;font-family:inherit;padding:12px 14px;max-height:340px;overflow:auto;user-select:text}
-pre[dir=rtl]{text-align:right}
-footer{color:var(--muted);font-size:13px;padding:40px 0 50px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.band{height:30px;border-block:1px solid var(--wool2);background:
+ linear-gradient(135deg,var(--gold) 25%,transparent 25%) -14px 0/28px 28px,
+ linear-gradient(225deg,var(--gold) 25%,transparent 25%) -14px 0/28px 28px,
+ linear-gradient(315deg,var(--gold) 25%,transparent 25%) 0 0/28px 28px,
+ linear-gradient(45deg,var(--gold) 25%,transparent 25%) 0 0/28px 28px,var(--indigo);
+ background-position-y:1px;box-shadow:inset 0 0 0 3px var(--ground),inset 0 0 0 4px var(--wool2)}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:max(22px,env(safe-area-inset-left,0px))}
+.hero{padding:44px 0 56px;display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:end}
+.mark{grid-column:1/-1;font-size:14px;color:var(--wool2);text-decoration:none;letter-spacing:.02em}
+.mark:hover{color:var(--wool)}
+h1{font:400 clamp(64px,11vw,148px)/.9 var(--serif);letter-spacing:-.02em}
+h1 small{display:block;font-size:.3em;line-height:1.15;margin-top:.45em;color:var(--wool2);letter-spacing:0}
+.lead{max-width:46ch;color:var(--wool2);margin-top:22px;font-size:17px}
+.index{list-style:none;padding:0;border-top:1px solid var(--line)}
+.index a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:13px 2px;border-bottom:1px solid var(--line);text-decoration:none;font:400 24px/1.2 var(--serif)}
+.index small{font:13px var(--sans);color:var(--wool2)}
+.index a:hover span{color:var(--gold)}
+section{padding:12px 0 40px;scroll-margin-top:12px}
+.sh{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--wool2);padding-bottom:12px;margin:40px 0 8px}
+h2{font:400 clamp(36px,5vw,56px)/1 var(--serif);letter-spacing:-.01em}
+.v{display:grid;grid-template-columns:minmax(240px,340px) 1fr;gap:44px;padding:36px 0;border-bottom:1px solid var(--line)}
+.v:last-child{border-bottom:0}
+.play{position:relative;display:block;width:100%;padding:0;border:0;border-radius:14px;overflow:hidden;background:#000;cursor:pointer;box-shadow:0 0 0 1px var(--line),0 24px 48px -24px rgba(0,0,0,.7)}
+.play img{width:100%;height:100%;object-fit:cover;display:block}
+.media video{width:100%;display:block;border-radius:14px;background:#000}
+.pi{position:absolute;left:50%;top:50%;width:66px;height:66px;margin:-33px 0 0 -33px;border-radius:50%;background:rgba(43,12,18,.78);box-shadow:0 0 0 1.5px var(--wool)}
+.pi::after{content:"";position:absolute;left:26px;top:21px;border-left:20px solid var(--wool);border-block:12px solid transparent}
+.play:hover .pi{background:var(--gold)}
+.play:hover .pi::after{border-left-color:var(--ground)}
+.info{min-width:0;padding-top:4px}
+h3{font:400 30px/1.15 var(--serif)}
+.desc{color:var(--wool2);margin-top:8px;max-width:52ch}
+.langs{display:inline-flex;margin-top:20px;border:1px solid var(--wool2);border-radius:999px;padding:3px}
+.lb{border:0;background:transparent;color:var(--wool);font:600 14px var(--sans);padding:7px 16px;border-radius:999px;cursor:pointer}
+.lb[aria-pressed=true]{background:var(--wool);color:var(--ground)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:18px;font-size:14px;color:var(--wool2)}
+.dl{display:inline-flex;align-items:center;gap:10px;margin-top:16px;padding:13px 24px;border-radius:999px;background:var(--gold);color:#24100a;font-weight:700;text-decoration:none}
+.dl::before{content:"";width:12px;height:14px;background:linear-gradient(currentColor,currentColor) 50% 0/2px 9px no-repeat,linear-gradient(currentColor,currentColor) 50% 100%/12px 2px no-repeat;-webkit-mask:none}
+.dl:hover{background:#e6b860}
+.cap{margin-top:26px;border-top:1px solid var(--line)}
+.caph{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0}
+.caph span{font-size:14px;color:var(--wool2)}
+.cp{flex:none;border:1px solid var(--wool2);background:transparent;color:var(--wool);font:600 14px var(--sans);padding:8px 16px;border-radius:999px;cursor:pointer}
+.cp:hover{border-color:var(--wool)}
+.cp.ok{background:var(--wool);color:var(--ground);border-color:var(--wool)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.65 var(--sans);color:var(--wool);background:var(--ground2);border-radius:12px;padding:18px 20px;max-width:68ch}
+pre[dir=rtl]{font-family:"Segoe UI",Tahoma,var(--sans);text-align:right}
+footer{padding:36px 0 48px;color:var(--wool2);font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:820px){
+ .hero{grid-template-columns:1fr;gap:28px;padding:32px 0 36px}
+ .v{grid-template-columns:1fr;gap:22px;padding:28px 0}
+ .media{max-width:420px}
+ h3{font-size:26px}
+}
 </style>
 </head>
 <body>
-<header class="wrap">
-<a class="brand" href="/">Sand.Code</a>
-<h1>Akik Halı · Sosyal medya videoları</h1>
-<p class="lead">Videoları buradan izleyebilir ve orijinal kalitede indirebilirsiniz. Paylaşım ve seslendirme metinlerini “Kopyala” ile alabilirsiniz.</p>
+<div class="band" aria-hidden="true"></div>
+<header class="wrap hero">
+<a class="mark" href="/">Sand.Code</a>
+<div><h1>Akik Halı<small>Sosyal medya videoları</small></h1>
+<p class="lead">Videoları izleyin ve orijinal kalitede indirin. Her videonun paylaşım metni altında, tek dokunuşla kopyalanır.</p></div>
+<nav aria-label="Seriler"><ul class="index"><li><a href="#yol-tarifi"><span>Yol tarifi</span><small>2 video</small></a></li><li><a href="#sarayli-mercan"><span>Saraylı Mercan</span><small>2 video</small></a></li><li><a href="#ihracat"><span>İhracat</span><small>1 video</small></a></li><li><a href="#depo"><span>Depo</span><small>2 video</small></a></li><li><a href="#kaymaz-taban"><span>Kaymaz taban</span><small>2 video</small></a></li></ul></nav>
 </header>
-<nav aria-label="Bölümler"><div class="wrap"><a href="#konum">Konum</a> <a href="#sarayli-mercan">Saraylı Mercan</a> <a href="#ihracat">İhracat</a> <a href="#dukkan">Dükkan</a> <a href="#ilk-reels">İlk Reels</a></div></nav>
 <main class="wrap">
-<section id="konum"><h2>Konum</h2>
-<details class="caps"><summary>Paylaşım metinleri</summary>
-<div class="txt"><div class="txh"><span>Konum 2 · Türkçe</span><button class="cp" type="button" data-for="t1">Kopyala</button></div><pre id="t1">Akik Halı&#x27;ya nasıl gelinir? 📍
+<section id="yol-tarifi" aria-labelledby="h-yol-tarifi"><header class="sh"><h2 id="h-yol-tarifi">Yol tarifi</h2></header>
+<article class="v" id="konum-2">
+<div class="media"><button class="play" type="button" data-g="g1" style="aspect-ratio:1080 / 1920" aria-label="Adliye kavşağından videosunu oynat"><img src="img/konum-2.webp" alt="" loading="lazy" decoding="async" width="480" height="853"><span class="pi" aria-hidden="true"></span></button></div>
+<div class="info"><h3>Adliye kavşağından</h3><p class="desc">Adliye kavşağı, İpek Yolu ve Eski Dedeman kavşağı üzerinden depoya giden rota.</p><div class="langs" role="group" aria-label="Dil"><button type="button" class="lb" data-g="g1" data-l="TR" aria-pressed="true">Türkçe</button><button type="button" class="lb" data-g="g1" data-l="EN" aria-pressed="false">English</button><button type="button" class="lb" data-g="g1" data-l="AR" aria-pressed="false" lang="ar" dir="rtl">العربية</button></div><div class="pl" data-g="g1" data-l="TR" data-src="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-konum-reels-2-tr.mp4">
+<p class="meta"><span>47 saniye</span><span>1080×1920</span><span>119 MB</span></p>
+<a class="dl" href="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-konum-reels-2-tr.mp4" download>Videoyu indir<span class="sr"> (Türkçe)</span></a>
+<div class="cap"><div class="caph"><span>Paylaşım metni, Türkçe</span><button type="button" class="cp" data-t="g1TR">Metni kopyala</button></div>
+<pre id="g1TR">Akik Halı&#x27;ya nasıl gelinir? 📍
 Adliye kavşağından İpek Yolu&#x27;na çıkın. Eski Dedeman Otel&#x27;in önündeki döner kavşaktan Vali Muammer Güler Bulvarı&#x27;na girin. İş Bankası ve Kadoil Petrol&#x27;ü geçin, birinci organize sanayi bölgesinden ikinci organize sanayi bölgesine doğru devam edin. Depomuz bulvarın üzerinde, sağınızda.
 
 ✅ Polip, polyester, akrilik, sisal, kaymaz taban
@@ -69,11 +99,14 @@ Adliye kavşağından İpek Yolu&#x27;na çıkın. Eski Dedeman Otel&#x27;in ön
 ✅ Toptan satış ve ihracat
 
 Bizden fiyat almadan alışveriş yapmayın!
-📲 Konum ve sipariş için WhatsApp: +90 544 536 10 33
+📲 Sipariş ve bilgi için WhatsApp: +90 544 536 10 33
 📍 Başpınar OSB, Vali Muammer Güler Blv. 2. Bölge No:28/A, Şehitkamil / Gaziantep
 
-#akikhalı #halı #toptanhalı #halıtoptancısı #ihracat</pre></div>
-<div class="txt"><div class="txh"><span>Konum 2 · İngilizce</span><button class="cp" type="button" data-for="t2">Kopyala</button></div><pre id="t2">How to find Akik Halı 📍
+#akikhalı #halı #toptanhalı #halıtoptancısı #ihracat</pre></div></div><div class="pl" data-g="g1" data-l="EN" data-src="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-konum-reels-2-en.mp4" hidden>
+<p class="meta"><span>47 saniye</span><span>1080×1920</span><span>119 MB</span></p>
+<a class="dl" href="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-konum-reels-2-en.mp4" download>Videoyu indir<span class="sr"> (İngilizce)</span></a>
+<div class="cap"><div class="caph"><span>Paylaşım metni, İngilizce</span><button type="button" class="cp" data-t="g1EN">Metni kopyala</button></div>
+<pre id="g1EN">How to find Akik Halı 📍
 From the Courthouse junction, get onto İpek Yolu (Silk Road). At the roundabout in front of the old Dedeman Hotel, turn onto Vali Muammer Güler Boulevard. Pass İş Bankası and Kadoil Petrol and continue from the first organized industrial zone toward the second. Our warehouse is on the boulevard, on your right.
 
 ✅ Polypropylene, polyester, acrylic, sisal, non-slip
@@ -81,11 +114,14 @@ From the Courthouse junction, get onto İpek Yolu (Silk Road). At the roundabout
 ✅ Wholesale &amp; export
 
 Don&#x27;t buy before you get our price!
-📲 Location &amp; orders on WhatsApp: +90 544 536 10 33
+📲 Orders &amp; info on WhatsApp: +90 544 536 10 33
 📍 Başpınar OSB, Vali Muammer Güler Blvd. Zone 2 No:28/A, Şehitkamil / Gaziantep, Türkiye
 
-#akikhali #carpet #rugwholesale #carpetexport #turkishcarpet</pre></div>
-<div class="txt"><div class="txh"><span>Konum 2 · Arapça</span><button class="cp" type="button" data-for="t3">Kopyala</button></div><pre id="t3" dir="rtl">كيف تصلون إلى أكيك للسجاد؟ 📍
+#akikhali #carpet #rugwholesale #carpetexport #turkishcarpet</pre></div></div><div class="pl" data-g="g1" data-l="AR" data-src="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-konum-reels-2-ar.mp4" hidden>
+<p class="meta"><span>48 saniye</span><span>1080×1920</span><span>120 MB</span></p>
+<a class="dl" href="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-konum-reels-2-ar.mp4" download>Videoyu indir<span class="sr"> (Arapça)</span></a>
+<div class="cap"><div class="caph"><span>Paylaşım metni, Arapça</span><button type="button" class="cp" data-t="g1AR">Metni kopyala</button></div>
+<pre id="g1AR" dir="rtl" lang="ar">كيف تصلون إلى أكيك للسجاد؟ 📍
 من تقاطع العدلية اسلكوا طريق إيبك يولو (طريق الحرير). عند الدوّار أمام فندق ديدمان القديم ادخلوا شارع والي معمر غولر. تجاوزوا إيش بنكاسي ومحطة كادأويل وتابعوا من المنطقة الصناعية الأولى نحو المنطقة الصناعية الثانية. مستودعنا على الشارع، على يمينكم.
 
 ✅ بولي بروبيلين، بوليستر، أكريليك، سيزال، قاعدة مانعة للانزلاق
@@ -93,11 +129,18 @@ Don&#x27;t buy before you get our price!
 ✅ البيع بالجملة والتصدير
 
 لا تشتروا قبل أن تحصلوا على سعرنا!
-📲 للموقع والطلب عبر واتساب: ‎+90 544 536 10 33
+📲 للطلب والاستفسار عبر واتساب: ‎+90 544 536 10 33
 📍 Başpınar OSB, Vali Muammer Güler Blvd. Zone 2 No:28/A, Şehitkamil / Gaziantep, Türkiye
 
-#اكيك_للسجاد #سجاد #سجاد_تركي #سجاد_بالجملة #تصدير_سجاد</pre></div>
-<div class="txt"><div class="txh"><span>Konum (Dülük yolu) · Türkçe</span><button class="cp" type="button" data-for="t4">Kopyala</button></div><pre id="t4">Akik Halı&#x27;ya nasıl gelinir? 📍
+#اكيك_للسجاد #سجاد #سجاد_تركي #سجاد_بالجملة #تصدير_سجاد</pre></div></div></div>
+</article>
+<article class="v" id="konum-1">
+<div class="media"><button class="play" type="button" data-g="g2" style="aspect-ratio:1080 / 1920" aria-label="Dülük yolundan videosunu oynat"><img src="img/konum-1.webp" alt="" loading="lazy" decoding="async" width="480" height="853"><span class="pi" aria-hidden="true"></span></button></div>
+<div class="info"><h3>Dülük yolundan</h3><p class="desc">Dülük yolu ve organize sanayi bölgeleri üzerinden depoya giden rota.</p><div class="langs" role="group" aria-label="Dil"><button type="button" class="lb" data-g="g2" data-l="TR" aria-pressed="true">Türkçe</button><button type="button" class="lb" data-g="g2" data-l="EN" aria-pressed="false">English</button><button type="button" class="lb" data-g="g2" data-l="AR" aria-pressed="false" lang="ar" dir="rtl">العربية</button></div><div class="pl" data-g="g2" data-l="TR" data-src="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-konum-reels-tr.mp4">
+<p class="meta"><span>46 saniye</span><span>1080×1920</span><span>101 MB</span></p>
+<a class="dl" href="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-konum-reels-tr.mp4" download>Videoyu indir<span class="sr"> (Türkçe)</span></a>
+<div class="cap"><div class="caph"><span>Paylaşım metni, Türkçe</span><button type="button" class="cp" data-t="g2TR">Metni kopyala</button></div>
+<pre id="g2TR">Akik Halı&#x27;ya nasıl gelinir? 📍
 Dülük yolundan 1. OSB&#x27;yi geçin, 2. OSB&#x27;ye girin. Vali Muammer Güler Bulvarı&#x27;na sağa dönün, depomuz sağınızda.
 
 ✅ Polip, polyester, akrilik, sisal, kaymaz taban
@@ -105,181 +148,128 @@ Dülük yolundan 1. OSB&#x27;yi geçin, 2. OSB&#x27;ye girin. Vali Muammer Güle
 ✅ Toptan satış ve ihracat
 
 Bizden fiyat almadan alışveriş yapmayın!
-📲 Konum için WhatsApp: +90 544 536 10 33
+📲 Sipariş ve bilgi için WhatsApp: +90 544 536 10 33
 📍 Başpınar OSB, Vali Muammer Güler Blv. 2. Bölge No:28/A, Şehitkamil / Gaziantep
 
-#akikhalı #halı #toptanhalı #halıtoptancısı #ihracat</pre></div>
-</details>
-<div class="grid">
-<article class="card">
-<button class="play" type="button" data-src="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-konum-reels-2-tr.mp4" style="aspect-ratio:1080 / 1920" aria-label="Konum Reels 2 TR videosunu izle"><img src="img/akik-hali-konum-reels-2-tr.webp" alt="" loading="lazy" decoding="async" width="360" height="640"><span class="pi" aria-hidden="true"></span></button>
-<div class="cb"><h3>Konum Reels 2 TR</h3>
-<p class="meta">Türkçe · 47 sn · 1080×1920 · 119 MB</p>
-<a class="dl" href="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-konum-reels-2-tr.mp4" download>İndir</a>
-<details><summary>Seslendirme metni</summary><div class="txt"><div class="txh"><span>Seslendirme</span><button class="cp" type="button" data-for="t5">Kopyala</button></div><pre id="t5">Akik Halı&#x27;ya gelmek çok kolay
-Adliye kavşağından İpek Yolu&#x27;na çıkın
-Organize sanayi yönünde düz devam edin
-Eski Dedeman Otel&#x27;in önündeki döner kavşaktan
-Vali Muammer Güler Bulvarı&#x27;na girin
-İş Bankası ve Kadoil Petrol&#x27;ü geçin
-Birinci organize sanayi bölgesinden
-İkinci organize sanayi bölgesine doğru devam edin
-Akik Halı bulvarın üzerinde, sağınızda
-Depomuzda polip, polyester, akrilik
-Sisal ve kaymaz taban halılar
-Yüklemeye hazır stok, sipariş üzerine üretim
-Toptan satış ve ihracat</pre></div></details>
-</div></article>
-<article class="card">
-<button class="play" type="button" data-src="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-konum-reels-2-en.mp4" style="aspect-ratio:1080 / 1920" aria-label="Konum Reels 2 EN videosunu izle"><img src="img/akik-hali-konum-reels-2-en.webp" alt="" loading="lazy" decoding="async" width="360" height="640"><span class="pi" aria-hidden="true"></span></button>
-<div class="cb"><h3>Konum Reels 2 EN</h3>
-<p class="meta">İngilizce · 47 sn · 1080×1920 · 119 MB</p>
-<a class="dl" href="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-konum-reels-2-en.mp4" download>İndir</a>
-<details><summary>Seslendirme metni</summary><div class="txt"><div class="txh"><span>Seslendirme</span><button class="cp" type="button" data-for="t6">Kopyala</button></div><pre id="t6">Getting to Akik Halı is easy
-From the Courthouse junction,
-get onto İpek Yolu (Silk Road)
-Continue straight toward the organized industrial zone
-At the roundabout in front of the old Dedeman Hotel,
-turn onto Vali Muammer Güler Boulevard
-Pass İş Bankası and Kadoil Petrol
-Continue from the first organized industrial zone
-toward the second organized industrial zone
-Akik Halı is on the boulevard, on your right
-In our warehouse: polypropylene, polyester, acrylic
-sisal and non-slip rugs
-Ready-to-ship stock, made-to-order production
-Wholesale and export</pre></div></details>
-</div></article>
-<article class="card">
-<button class="play" type="button" data-src="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-konum-reels-2-ar.mp4" style="aspect-ratio:1080 / 1920" aria-label="Konum Reels 2 AR videosunu izle"><img src="img/akik-hali-konum-reels-2-ar.webp" alt="" loading="lazy" decoding="async" width="360" height="640"><span class="pi" aria-hidden="true"></span></button>
-<div class="cb"><h3>Konum Reels 2 AR</h3>
-<p class="meta">Arapça · 48 sn · 1080×1920 · 120 MB</p>
-<a class="dl" href="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-konum-reels-2-ar.mp4" download>İndir</a>
-<details><summary>Seslendirme metni</summary><div class="txt"><div class="txh"><span>Seslendirme</span><button class="cp" type="button" data-for="t7">Kopyala</button></div><pre id="t7" dir="rtl">الوصول إلى أكيك للسجاد سهل جداً
-من تقاطع العدلية،
-اسلكوا طريق إيبك يولو (طريق الحرير)
-تابعوا مباشرة باتجاه المنطقة الصناعية المنظمة
-عند الدوّار أمام فندق ديدمان القديم،
-ادخلوا شارع والي معمر غولر
-تجاوزوا إيش بنكاسي ومحطة كادأويل
-تابعوا من المنطقة الصناعية الأولى
-نحو المنطقة الصناعية الثانية
-أكيك للسجاد على الشارع، على يمينكم
-في مستودعنا: بولي بروبيلين، بوليستر، أكريليك
-سيزال، وسجاد بقاعدة مانعة للانزلاق
-مخزون جاهز للشحن وإنتاج حسب الطلب
-بيع بالجملة وتصدير</pre></div></details>
-</div></article>
-<article class="card">
-<button class="play" type="button" data-src="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-konum-reels-tr.mp4" style="aspect-ratio:1080 / 1920" aria-label="Konum Reels TR videosunu izle"><img src="img/akik-hali-konum-reels-tr.webp" alt="" loading="lazy" decoding="async" width="360" height="640"><span class="pi" aria-hidden="true"></span></button>
-<div class="cb"><h3>Konum Reels TR</h3>
-<p class="meta">Türkçe · 46 sn · 1080×1920 · 101 MB</p>
-<a class="dl" href="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-konum-reels-tr.mp4" download>İndir</a>
-<details><summary>Seslendirme metni</summary><div class="txt"><div class="txh"><span>Seslendirme</span><button class="cp" type="button" data-for="t8">Kopyala</button></div><pre id="t8">Akik Halı&#x27;ya gelmek çok kolay
-Gaziantep&#x27;ten Dülük yoluna çıkın
-Dülük yolu sizi organize sanayiye getirir
-Birinci organizeyi geçin
-İkinci organize sanayi bölgesine girin
-Vali Muammer Güler Bulvarı&#x27;na sağa dönün
-Akik Halı bulvarın üzerinde, sağınızda
-Depomuzda polip, polyester, akrilik
-Sisal ve kaymaz taban halılar
-Yüklemeye hazır stok, sipariş üzerine üretim
-Toptan satış ve ihracat</pre></div></details>
-</div></article>
-<article class="card">
-<button class="play" type="button" data-src="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-konum-reels-en.mp4" style="aspect-ratio:1080 / 1920" aria-label="Konum Reels EN videosunu izle"><img src="img/akik-hali-konum-reels-en.webp" alt="" loading="lazy" decoding="async" width="360" height="640"><span class="pi" aria-hidden="true"></span></button>
-<div class="cb"><h3>Konum Reels EN</h3>
-<p class="meta">İngilizce · 46 sn · 1080×1920 · 101 MB</p>
-<a class="dl" href="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-konum-reels-en.mp4" download>İndir</a>
-<details><summary>Seslendirme metni</summary><div class="txt"><div class="txh"><span>Seslendirme</span><button class="cp" type="button" data-for="t9">Kopyala</button></div><pre id="t9">Getting to Akik Halı is easy
-From Gaziantep, take the Dülük road
-It takes you to the organized industrial zone
-Pass the first industrial zone
-and enter the second industrial zone
-Turn right onto Vali Muammer Güler Boulevard
-Akik Halı is on the boulevard, on your right
-See our polypropylene, polyester, acrylic
-sisal and non-slip rugs in person
-Ready-to-ship stock, made-to-order production
-Wholesale and export</pre></div></details>
-</div></article>
-<article class="card">
-<button class="play" type="button" data-src="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-konum-reels-ar.mp4" style="aspect-ratio:1080 / 1920" aria-label="Konum Reels AR videosunu izle"><img src="img/akik-hali-konum-reels-ar.webp" alt="" loading="lazy" decoding="async" width="360" height="640"><span class="pi" aria-hidden="true"></span></button>
-<div class="cb"><h3>Konum Reels AR</h3>
-<p class="meta">Arapça · 46 sn · 1080×1920 · 101 MB</p>
-<a class="dl" href="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-konum-reels-ar.mp4" download>İndir</a>
-<details><summary>Seslendirme metni</summary><div class="txt"><div class="txh"><span>Seslendirme</span><button class="cp" type="button" data-for="t10">Kopyala</button></div><pre id="t10" dir="rtl">الوصول إلى أكيك للسجاد سهل جداً
-من غازي عنتاب، اسلكوا طريق دولوك
-يوصلكم إلى المنطقة الصناعية المنظمة
-تجاوزوا المنطقة الصناعية الأولى
-وادخلوا المنطقة الصناعية الثانية
-انعطفوا يميناً إلى شارع والي معمر غولر
-أكيك للسجاد على الشارع، على يمينكم
-في متجرنا: بولي بروبيلين، بوليستر، أكريليك
-سيزال وقاعدة مانعة للانزلاق
-مخزون جاهز للشحن وإنتاج حسب الطلب
-بيع بالجملة وتصدير</pre></div></details>
-</div></article>
-</div></section>
-<section id="sarayli-mercan"><h2>Saraylı Mercan</h2>
-<div class="grid">
-<article class="card">
-<button class="play" type="button" data-src="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-sarayli-mercan-edit-tr.mp4" style="aspect-ratio:1080 / 1920" aria-label="Saraylı Mercan Edit TR videosunu izle"><img src="img/akik-hali-sarayli-mercan-edit-tr.webp" alt="" loading="lazy" decoding="async" width="360" height="640"><span class="pi" aria-hidden="true"></span></button>
-<div class="cb"><h3>Saraylı Mercan Edit TR</h3>
-<p class="meta">Türkçe · 26 sn · 1080×1920 · 41 MB</p>
-<a class="dl" href="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-sarayli-mercan-edit-tr.mp4" download>İndir</a>
+#akikhalı #halı #toptanhalı #halıtoptancısı #ihracat</pre></div></div><div class="pl" data-g="g2" data-l="EN" data-src="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-konum-reels-en.mp4" hidden>
+<p class="meta"><span>46 saniye</span><span>1080×1920</span><span>101 MB</span></p>
+<a class="dl" href="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-konum-reels-en.mp4" download>Videoyu indir<span class="sr"> (İngilizce)</span></a>
+<div class="cap"><div class="caph"><span>Paylaşım metni, İngilizce</span><button type="button" class="cp" data-t="g2EN">Metni kopyala</button></div>
+<pre id="g2EN">How to find Akik Halı 📍
+From Gaziantep, take the Dülük road. Pass the first organized industrial zone and enter the second. Turn right onto Vali Muammer Güler Boulevard; our warehouse is on your right.
 
-</div></article>
-<article class="card">
-<button class="play" type="button" data-src="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-sarayli-mercan-reels-tr.mp4" style="aspect-ratio:1080 / 1920" aria-label="Saraylı Mercan Reels TR videosunu izle"><img src="img/akik-hali-sarayli-mercan-reels-tr.webp" alt="" loading="lazy" decoding="async" width="360" height="640"><span class="pi" aria-hidden="true"></span></button>
-<div class="cb"><h3>Saraylı Mercan Reels TR</h3>
-<p class="meta">Türkçe · 34 sn · 1080×1920 · 25 MB</p>
-<a class="dl" href="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-sarayli-mercan-reels-tr.mp4" download>İndir</a>
-<details><summary>Seslendirme metni</summary><div class="txt"><div class="txh"><span>Seslendirme</span><button class="cp" type="button" data-for="t11">Kopyala</button></div><pre id="t11">Akik Halı&#x27;dan Akik Saraylı Mercan serisi!
-Metrekarede 2300 gram ağırlık
-420.000 point sıklık, 20 lanset
-Polip ve floş polyester
-Klasik ve modern desen seçenekleri
-100×200, 100×300, 160×230
-200×290, 240×340, 300×400
-Seri üretim, toptan satış ve ihracat
-Bizden fiyat almadan alışveriş yapmayın!</pre></div></details>
-</div></article>
-<article class="card">
-<button class="play" type="button" data-src="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-sarayli-mercan-reels-en.mp4" style="aspect-ratio:1080 / 1920" aria-label="Saraylı Mercan Reels EN videosunu izle"><img src="img/akik-hali-sarayli-mercan-reels-en.webp" alt="" loading="lazy" decoding="async" width="360" height="640"><span class="pi" aria-hidden="true"></span></button>
-<div class="cb"><h3>Saraylı Mercan Reels EN</h3>
-<p class="meta">İngilizce · 38 sn · 1080×1920 · 25 MB</p>
-<a class="dl" href="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-sarayli-mercan-reels-en.mp4" download>İndir</a>
-<details><summary>Seslendirme metni</summary><div class="txt"><div class="txh"><span>Seslendirme</span><button class="cp" type="button" data-for="t12">Kopyala</button></div><pre id="t12">The Akik Saraylı Mercan series from Akik Halı!
-2,300 grams per square meter
-420,000 points density, 20 lancets
-Polypropylene and flash polyester
-Classic and modern designs
-100×200, 100×300, 160×230
-200×290, 240×340, 300×400
-Mass production, wholesale and export
-Don&#x27;t buy before you get our price!</pre></div></details>
-</div></article>
-<article class="card">
-<button class="play" type="button" data-src="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-sarayli-mercan-reels-ar.mp4" style="aspect-ratio:1080 / 1920" aria-label="Saraylı Mercan Reels AR videosunu izle"><img src="img/akik-hali-sarayli-mercan-reels-ar.webp" alt="" loading="lazy" decoding="async" width="360" height="640"><span class="pi" aria-hidden="true"></span></button>
-<div class="cb"><h3>Saraylı Mercan Reels AR</h3>
-<p class="meta">Arapça · 45 sn · 1080×1920 · 29 MB</p>
-<a class="dl" href="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-sarayli-mercan-reels-ar.mp4" download>İndir</a>
-<details><summary>Seslendirme metni</summary><div class="txt"><div class="txh"><span>Seslendirme</span><button class="cp" type="button" data-for="t13">Kopyala</button></div><pre id="t13" dir="rtl">سلسلة أكيك سارايلي مرجان من أكيك للسجاد!
-2300 غرام للمتر المربع
-كثافة 420 ألف نقطة، 20 لانسيت
-بولي بروبيلين وبوليستر فلاش
-تصاميم كلاسيكية وعصرية
-100×200, 100×300, 160×230
-200×290, 240×340, 300×400
-إنتاج بكميات كبيرة، بيع بالجملة وتصدير
-لا تشتروا قبل أن تحصلوا على سعرنا!</pre></div></details>
-</div></article>
-</div></section>
-<section id="ihracat"><h2>İhracat</h2>
-<details class="caps"><summary>Paylaşım metinleri</summary>
-<div class="txt"><div class="txh"><span>Türkçe</span><button class="cp" type="button" data-for="t14">Kopyala</button></div><pre id="t14">Akik Halı&#x27;dan dünyaya! 🌍🚛
+✅ Polypropylene, polyester, acrylic, sisal, non-slip
+✅ Ready-to-ship stock and made-to-order production
+✅ Wholesale &amp; export
+
+Don&#x27;t buy before you get our price!
+📲 Orders &amp; info on WhatsApp: +90 544 536 10 33
+📍 Başpınar OSB, Vali Muammer Güler Blvd. Zone 2 No:28/A, Şehitkamil / Gaziantep, Türkiye
+
+#akikhali #carpet #rugwholesale #carpetexport #turkishcarpet</pre></div></div><div class="pl" data-g="g2" data-l="AR" data-src="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-konum-reels-ar.mp4" hidden>
+<p class="meta"><span>46 saniye</span><span>1080×1920</span><span>101 MB</span></p>
+<a class="dl" href="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-konum-reels-ar.mp4" download>Videoyu indir<span class="sr"> (Arapça)</span></a>
+<div class="cap"><div class="caph"><span>Paylaşım metni, Arapça</span><button type="button" class="cp" data-t="g2AR">Metni kopyala</button></div>
+<pre id="g2AR" dir="rtl" lang="ar">كيف تصلون إلى أكيك للسجاد؟ 📍
+من غازي عنتاب اسلكوا طريق دولوك. تجاوزوا المنطقة الصناعية الأولى وادخلوا المنطقة الصناعية الثانية. انعطفوا يميناً إلى شارع والي معمر غولر، مستودعنا على يمينكم.
+
+✅ بولي بروبيلين، بوليستر، أكريليك، سيزال، قاعدة مانعة للانزلاق
+✅ مخزون جاهز للشحن وإنتاج حسب الطلب
+✅ البيع بالجملة والتصدير
+
+لا تشتروا قبل أن تحصلوا على سعرنا!
+📲 للطلب والاستفسار عبر واتساب: ‎+90 544 536 10 33
+📍 Başpınar OSB, Vali Muammer Güler Blvd. Zone 2 No:28/A, Şehitkamil / Gaziantep, Türkiye
+
+#اكيك_للسجاد #سجاد #سجاد_تركي #سجاد_بالجملة #تصدير_سجاد</pre></div></div></div>
+</article>
+</section>
+<section id="sarayli-mercan" aria-labelledby="h-sarayli-mercan"><header class="sh"><h2 id="h-sarayli-mercan">Saraylı Mercan</h2></header>
+<article class="v" id="mercan-reels">
+<div class="media"><button class="play" type="button" data-g="g3" style="aspect-ratio:1080 / 1920" aria-label="Saraylı Mercan serisi videosunu oynat"><img src="img/mercan-reels.webp" alt="" loading="lazy" decoding="async" width="480" height="853"><span class="pi" aria-hidden="true"></span></button></div>
+<div class="info"><h3>Saraylı Mercan serisi</h3><p class="desc">Ağırlık, sıklık, ölçüler ve desen seçenekleriyle seri tanıtımı.</p><div class="langs" role="group" aria-label="Dil"><button type="button" class="lb" data-g="g3" data-l="TR" aria-pressed="true">Türkçe</button><button type="button" class="lb" data-g="g3" data-l="EN" aria-pressed="false">English</button><button type="button" class="lb" data-g="g3" data-l="AR" aria-pressed="false" lang="ar" dir="rtl">العربية</button></div><div class="pl" data-g="g3" data-l="TR" data-src="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-sarayli-mercan-reels-tr.mp4">
+<p class="meta"><span>34 saniye</span><span>1080×1920</span><span>25 MB</span></p>
+<a class="dl" href="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-sarayli-mercan-reels-tr.mp4" download>Videoyu indir<span class="sr"> (Türkçe)</span></a>
+<div class="cap"><div class="caph"><span>Paylaşım metni, Türkçe</span><button type="button" class="cp" data-t="g3TR">Metni kopyala</button></div>
+<pre id="g3TR">Akik Halı&#x27;dan Akik Saraylı Mercan serisi ✨
+
+✅ Metrekarede 2300 gram ağırlık
+✅ 420.000 point sıklık, 20 lanset
+✅ Polip ve floş polyester
+✅ Klasik ve modern desen seçenekleri
+📐 100×200, 100×300, 160×230, 200×290, 240×340, 300×400
+✅ Seri üretim, toptan satış ve ihracat
+
+Bizden fiyat almadan alışveriş yapmayın!
+📲 Sipariş ve bilgi için WhatsApp: +90 544 536 10 33
+📍 Başpınar OSB, Vali Muammer Güler Blv. 2. Bölge No:28/A, Şehitkamil / Gaziantep
+
+#akikhalı #halı #toptanhalı #halıtoptancısı #ihracat</pre></div></div><div class="pl" data-g="g3" data-l="EN" data-src="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-sarayli-mercan-reels-en.mp4" hidden>
+<p class="meta"><span>38 saniye</span><span>1080×1920</span><span>25 MB</span></p>
+<a class="dl" href="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-sarayli-mercan-reels-en.mp4" download>Videoyu indir<span class="sr"> (İngilizce)</span></a>
+<div class="cap"><div class="caph"><span>Paylaşım metni, İngilizce</span><button type="button" class="cp" data-t="g3EN">Metni kopyala</button></div>
+<pre id="g3EN">The Akik Saraylı Mercan series from Akik Halı ✨
+
+✅ 2,300 grams per square meter
+✅ 420,000 points density, 20 lancets
+✅ Polypropylene and flash polyester
+✅ Classic and modern designs
+📐 100×200, 100×300, 160×230, 200×290, 240×340, 300×400
+✅ Mass production, wholesale &amp; export
+
+Don&#x27;t buy before you get our price!
+📲 Orders &amp; info on WhatsApp: +90 544 536 10 33
+📍 Başpınar OSB, Vali Muammer Güler Blvd. Zone 2 No:28/A, Şehitkamil / Gaziantep, Türkiye
+
+#akikhali #carpet #rugwholesale #carpetexport #turkishcarpet</pre></div></div><div class="pl" data-g="g3" data-l="AR" data-src="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-sarayli-mercan-reels-ar.mp4" hidden>
+<p class="meta"><span>45 saniye</span><span>1080×1920</span><span>29 MB</span></p>
+<a class="dl" href="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-sarayli-mercan-reels-ar.mp4" download>Videoyu indir<span class="sr"> (Arapça)</span></a>
+<div class="cap"><div class="caph"><span>Paylaşım metni, Arapça</span><button type="button" class="cp" data-t="g3AR">Metni kopyala</button></div>
+<pre id="g3AR" dir="rtl" lang="ar">سلسلة أكيك سارايلي مرجان من أكيك للسجاد ✨
+
+✅ 2300 غرام للمتر المربع
+✅ كثافة 420 ألف نقطة، 20 لانسيت
+✅ بولي بروبيلين وبوليستر فلاش
+✅ تصاميم كلاسيكية وعصرية
+📐 100×200، 100×300، 160×230، 200×290، 240×340، 300×400
+✅ إنتاج بكميات كبيرة، بيع بالجملة وتصدير
+
+لا تشتروا قبل أن تحصلوا على سعرنا!
+📲 للطلب والاستفسار عبر واتساب: ‎+90 544 536 10 33
+📍 Başpınar OSB, Vali Muammer Güler Blvd. Zone 2 No:28/A, Şehitkamil / Gaziantep, Türkiye
+
+#اكيك_للسجاد #سجاد #سجاد_تركي #سجاد_بالجملة #تصدير_سجاد</pre></div></div></div>
+</article>
+<article class="v" id="mercan-edit">
+<div class="media"><button class="play" type="button" data-g="g4" style="aspect-ratio:1080 / 1920" aria-label="Saraylı Mercan kurgusu videosunu oynat"><img src="img/mercan-edit.webp" alt="" loading="lazy" decoding="async" width="480" height="853"><span class="pi" aria-hidden="true"></span></button></div>
+<div class="info"><h3>Saraylı Mercan kurgusu</h3><p class="desc">Müzikli, seslendirmesiz kısa kurgu.</p><div class="pl" data-g="g4" data-l="TR" data-src="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-sarayli-mercan-edit-tr.mp4">
+<p class="meta"><span>26 saniye</span><span>1080×1920</span><span>41 MB</span></p>
+<a class="dl" href="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-sarayli-mercan-edit-tr.mp4" download>Videoyu indir<span class="sr"> (Türkçe)</span></a>
+<div class="cap"><div class="caph"><span>Paylaşım metni</span><button type="button" class="cp" data-t="g4TR">Metni kopyala</button></div>
+<pre id="g4TR">Akik Halı&#x27;dan Akik Saraylı Mercan serisi ✨
+
+✅ Metrekarede 2300 gram ağırlık
+✅ 420.000 point sıklık, 20 lanset
+✅ Polip ve floş polyester
+✅ Klasik ve modern desen seçenekleri
+📐 100×200, 100×300, 160×230, 200×290, 240×340, 300×400
+✅ Seri üretim, toptan satış ve ihracat
+
+Bizden fiyat almadan alışveriş yapmayın!
+📲 Sipariş ve bilgi için WhatsApp: +90 544 536 10 33
+📍 Başpınar OSB, Vali Muammer Güler Blv. 2. Bölge No:28/A, Şehitkamil / Gaziantep
+
+#akikhalı #halı #toptanhalı #halıtoptancısı #ihracat</pre></div></div></div>
+</article>
+</section>
+<section id="ihracat" aria-labelledby="h-ihracat"><header class="sh"><h2 id="h-ihracat">İhracat</h2></header>
+<article class="v" id="ihracat">
+<div class="media"><button class="play" type="button" data-g="g5" style="aspect-ratio:1080 / 1920" aria-label="Depodan dünyaya videosunu oynat"><img src="img/ihracat.webp" alt="" loading="lazy" decoding="async" width="480" height="853"><span class="pi" aria-hidden="true"></span></button></div>
+<div class="info"><h3>Depodan dünyaya</h3><p class="desc">Paketleme ve tır yüklemesi.</p><div class="langs" role="group" aria-label="Dil"><button type="button" class="lb" data-g="g5" data-l="TR" aria-pressed="true">Türkçe</button><button type="button" class="lb" data-g="g5" data-l="EN" aria-pressed="false">English</button><button type="button" class="lb" data-g="g5" data-l="AR" aria-pressed="false" lang="ar" dir="rtl">العربية</button></div><div class="pl" data-g="g5" data-l="TR" data-src="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-ihracat-reels-tr.mp4">
+<p class="meta"><span>25 saniye</span><span>1080×1920</span><span>15 MB</span></p>
+<a class="dl" href="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-ihracat-reels-tr.mp4" download>Videoyu indir<span class="sr"> (Türkçe)</span></a>
+<div class="cap"><div class="caph"><span>Paylaşım metni, Türkçe</span><button type="button" class="cp" data-t="g5TR">Metni kopyala</button></div>
+<pre id="g5TR">Akik Halı&#x27;dan dünyaya! 🌍🚛
 Ürünlerimiz depomuzda özenle paketlenip tırlara ve konteynerlere yükleniyor.
 
 ✅ Yüklemeye hazır stok
@@ -290,8 +280,11 @@ Bizden fiyat almadan alışveriş yapmayın!
 📲 Sipariş ve bilgi için WhatsApp: +90 544 536 10 33
 📍 Başpınar OSB, Vali Muammer Güler Blv. 2. Bölge No:28/A, Şehitkamil / Gaziantep
 
-#akikhalı #halı #toptanhalı #halıihracatı #ihracat</pre></div>
-<div class="txt"><div class="txh"><span>İngilizce</span><button class="cp" type="button" data-for="t15">Kopyala</button></div><pre id="t15">From Akik Halı to the world! 🌍🚛
+#akikhalı #halı #toptanhalı #halıtoptancısı #ihracat</pre></div></div><div class="pl" data-g="g5" data-l="EN" data-src="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-ihracat-reels-en.mp4" hidden>
+<p class="meta"><span>26 saniye</span><span>1080×1920</span><span>15 MB</span></p>
+<a class="dl" href="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-ihracat-reels-en.mp4" download>Videoyu indir<span class="sr"> (İngilizce)</span></a>
+<div class="cap"><div class="caph"><span>Paylaşım metni, İngilizce</span><button type="button" class="cp" data-t="g5EN">Metni kopyala</button></div>
+<pre id="g5EN">From Akik Halı to the world! 🌍🚛
 Our products are carefully packed in our warehouse and loaded onto trucks and containers.
 
 ✅ Ready-to-ship stock
@@ -302,8 +295,11 @@ Don&#x27;t buy before you get our price!
 📲 Orders &amp; info on WhatsApp: +90 544 536 10 33
 📍 Başpınar OSB, Vali Muammer Güler Blvd. Zone 2 No:28/A, Şehitkamil / Gaziantep, Türkiye
 
-#akikhali #carpet #rugwholesale #carpetexport #turkishcarpet</pre></div>
-<div class="txt"><div class="txh"><span>Arapça</span><button class="cp" type="button" data-for="t16">Kopyala</button></div><pre id="t16" dir="rtl">من أكيك للسجاد إلى العالم! 🌍🚛
+#akikhali #carpet #rugwholesale #carpetexport #turkishcarpet</pre></div></div><div class="pl" data-g="g5" data-l="AR" data-src="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-ihracat-reels-ar.mp4" hidden>
+<p class="meta"><span>29 saniye</span><span>1080×1920</span><span>16 MB</span></p>
+<a class="dl" href="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-ihracat-reels-ar.mp4" download>Videoyu indir<span class="sr"> (Arapça)</span></a>
+<div class="cap"><div class="caph"><span>Paylaşım metni, Arapça</span><button type="button" class="cp" data-t="g5AR">Metni kopyala</button></div>
+<pre id="g5AR" dir="rtl" lang="ar">من أكيك للسجاد إلى العالم! 🌍🚛
 تُغلَّف منتجاتنا بعناية في مستودعنا وتُحمَّل على الشاحنات والحاويات.
 
 ✅ مخزون جاهز للشحن
@@ -312,54 +308,19 @@ Don&#x27;t buy before you get our price!
 
 لا تشتروا قبل أن تحصلوا على سعرنا!
 📲 للطلب والاستفسار عبر واتساب: ‎+90 544 536 10 33
-📍 Başpınar OSB, Vali Muammer Güler Blv. 2. Bölge No:28/A, Şehitkamil / Gaziantep, Türkiye
+📍 Başpınar OSB, Vali Muammer Güler Blvd. Zone 2 No:28/A, Şehitkamil / Gaziantep, Türkiye
 
-#اكيك_للسجاد #سجاد #سجاد_تركي #سجاد_بالجملة #تصدير_سجاد</pre></div>
-</details>
-<div class="grid">
-<article class="card">
-<button class="play" type="button" data-src="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-ihracat-reels-tr.mp4" style="aspect-ratio:1080 / 1920" aria-label="İhracat Reels TR videosunu izle"><img src="img/akik-hali-ihracat-reels-tr.webp" alt="" loading="lazy" decoding="async" width="360" height="640"><span class="pi" aria-hidden="true"></span></button>
-<div class="cb"><h3>İhracat Reels TR</h3>
-<p class="meta">Türkçe · 25 sn · 1080×1920 · 15 MB</p>
-<a class="dl" href="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-ihracat-reels-tr.mp4" download>İndir</a>
-<details><summary>Seslendirme metni</summary><div class="txt"><div class="txh"><span>Seslendirme</span><button class="cp" type="button" data-for="t17">Kopyala</button></div><pre id="t17">Akik Halı&#x27;dan dünyaya!
-Ürünlerimiz depomuzda özenle paketlenip
-tırlara ve konteynerlere yükleniyor
-Yüklemeye hazır stok
-ya da sipariş üzerine üretim
-Toptan satış ve ihracatta güvenilir çözüm ortağınız
-Bizden fiyat almadan alışveriş yapmayın!</pre></div></details>
-</div></article>
-<article class="card">
-<button class="play" type="button" data-src="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-ihracat-reels-en.mp4" style="aspect-ratio:1080 / 1920" aria-label="İhracat Reels EN videosunu izle"><img src="img/akik-hali-ihracat-reels-en.webp" alt="" loading="lazy" decoding="async" width="360" height="640"><span class="pi" aria-hidden="true"></span></button>
-<div class="cb"><h3>İhracat Reels EN</h3>
-<p class="meta">İngilizce · 26 sn · 1080×1920 · 15 MB</p>
-<a class="dl" href="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-ihracat-reels-en.mp4" download>İndir</a>
-<details><summary>Seslendirme metni</summary><div class="txt"><div class="txh"><span>Seslendirme</span><button class="cp" type="button" data-for="t18">Kopyala</button></div><pre id="t18">From Akik Halı to the world!
-Our products are carefully packed in our warehouse
-and loaded onto trucks and containers
-Ready-to-ship stock
-or made-to-order production
-Your reliable partner in wholesale and export
-Don&#x27;t buy before you get our price!</pre></div></details>
-</div></article>
-<article class="card">
-<button class="play" type="button" data-src="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-ihracat-reels-ar.mp4" style="aspect-ratio:1080 / 1920" aria-label="İhracat Reels AR videosunu izle"><img src="img/akik-hali-ihracat-reels-ar.webp" alt="" loading="lazy" decoding="async" width="360" height="640"><span class="pi" aria-hidden="true"></span></button>
-<div class="cb"><h3>İhracat Reels AR</h3>
-<p class="meta">Arapça · 29 sn · 1080×1920 · 16 MB</p>
-<a class="dl" href="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-ihracat-reels-ar.mp4" download>İndir</a>
-<details><summary>Seslendirme metni</summary><div class="txt"><div class="txh"><span>Seslendirme</span><button class="cp" type="button" data-for="t19">Kopyala</button></div><pre id="t19" dir="rtl">من أكيك للسجاد إلى العالم!
-تغلف منتجاتنا بعناية في مستودعنا
-وتحمل على الشاحنات والحاويات
-مخزون جاهز للشحن
-أو إنتاج حسب الطلب
-شريككم الموثوق في البيع بالجملة والتصدير
-لا تشتروا قبل أن تحصلوا على سعرنا!</pre></div></details>
-</div></article>
-</div></section>
-<section id="dukkan"><h2>Dükkan</h2>
-<details class="caps"><summary>Paylaşım metinleri</summary>
-<div class="txt"><div class="txh"><span>Türkçe</span><button class="cp" type="button" data-for="t20">Kopyala</button></div><pre id="t20">Bizden fiyat almadan alışveriş yapmayın! 🔥
+#اكيك_للسجاد #سجاد #سجاد_تركي #سجاد_بالجملة #تصدير_سجاد</pre></div></div></div>
+</article>
+</section>
+<section id="depo" aria-labelledby="h-depo"><header class="sh"><h2 id="h-depo">Depo</h2></header>
+<article class="v" id="dukkan-2">
+<div class="media"><button class="play" type="button" data-g="g6" style="aspect-ratio:1080 / 1920" aria-label="Depo tanıtımı videosunu oynat"><img src="img/dukkan-2.webp" alt="" loading="lazy" decoding="async" width="480" height="853"><span class="pi" aria-hidden="true"></span></button></div>
+<div class="info"><h3>Depo tanıtımı</h3><p class="desc">Ürün çeşitleri ve stok.</p><div class="pl" data-g="g6" data-l="TR" data-src="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-dukkan-reels-2-tr.mp4">
+<p class="meta"><span>32 saniye</span><span>1080×1920</span><span>56 MB</span></p>
+<a class="dl" href="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-dukkan-reels-2-tr.mp4" download>Videoyu indir<span class="sr"> (Türkçe)</span></a>
+<div class="cap"><div class="caph"><span>Paylaşım metni</span><button type="button" class="cp" data-t="g6TR">Metni kopyala</button></div>
+<pre id="g6TR">Bizden fiyat almadan alışveriş yapmayın! 🔥
 Akik Halı, harikalar satıyoruz.
 
 Polip, polyester, akrilik, sisal, kaymaz taban ve tufting; serili ve spot olmak üzere onlarca renk, desen ve çeşit.
@@ -369,99 +330,147 @@ Polip, polyester, akrilik, sisal, kaymaz taban ve tufting; serili ve spot olmak 
 📲 Sipariş ve bilgi için WhatsApp: +90 544 536 10 33
 📍 Başpınar OSB, Vali Muammer Güler Blv. 2. Bölge No:28/A, Şehitkamil / Gaziantep
 
-#akikhalı #halı #toptanhalı #halıtoptancısı #ihracat</pre></div>
-</details>
-<div class="grid">
-<article class="card">
-<button class="play" type="button" data-src="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-dukkan-reels-2-tr.mp4" style="aspect-ratio:1080 / 1920" aria-label="Dükkan Reels 2 TR videosunu izle"><img src="img/akik-hali-dukkan-reels-2-tr.webp" alt="" loading="lazy" decoding="async" width="360" height="640"><span class="pi" aria-hidden="true"></span></button>
-<div class="cb"><h3>Dükkan Reels 2 TR</h3>
-<p class="meta">Türkçe · 32 sn · 1080×1920 · 56 MB</p>
-<a class="dl" href="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-dukkan-reels-2-tr.mp4" download>İndir</a>
-<details><summary>Seslendirme metni</summary><div class="txt"><div class="txh"><span>Seslendirme</span><button class="cp" type="button" data-for="t21">Kopyala</button></div><pre id="t21">Bizden fiyat almadan alışveriş yapmayın!
-Akik Halı, harikalar satıyoruz
-Polip, polyester, akrilik
-Sisal, kaymaz taban, tufting
-Serili ve spot, onlarca renk, desen ve çeşit
-Yüklemeye hazır stok
-ya da sipariş üzerine üretim
-Kendi üretimimizle toptan satış ve ihracat
-Başpınar Organize Sanayi Bölgesi</pre></div></details>
-</div></article>
-<article class="card">
-<button class="play" type="button" data-src="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-dukkan-reels-tr.mp4" style="aspect-ratio:1080 / 1920" aria-label="Dükkan Reels TR videosunu izle"><img src="img/akik-hali-dukkan-reels-tr.webp" alt="" loading="lazy" decoding="async" width="360" height="640"><span class="pi" aria-hidden="true"></span></button>
-<div class="cb"><h3>Dükkan Reels TR</h3>
-<p class="meta">Türkçe · 29 sn · 1080×1920 · 35 MB</p>
-<a class="dl" href="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-dukkan-reels-tr.mp4" download>İndir</a>
-<details><summary>Seslendirme metni</summary><div class="txt"><div class="txh"><span>Seslendirme</span><button class="cp" type="button" data-for="t22">Kopyala</button></div><pre id="t22">Bizden fiyat almadan alışveriş yapmayın!
-Akik Halı, harikalar satıyoruz
-Polip, polyester, akrilik
-Sisal, kaymaz taban, tufting
-Serili ve spot, onlarca renk, desen ve çeşit
-Yüklemeye hazır stok
-ya da sipariş üzerine üretim
-Kendi üretimimizle toptan satış ve ihracat
-Başpınar Organize Sanayi Bölgesi</pre></div></details>
-</div></article>
-</div></section>
-<section id="ilk-reels"><h2>İlk Reels</h2>
-<div class="grid">
-<article class="card">
-<button class="play" type="button" data-src="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-reels-2-tr.mp4" style="aspect-ratio:1080 / 1350" aria-label="Reels 2 TR videosunu izle"><img src="img/akik-hali-reels-2-tr.webp" alt="" loading="lazy" decoding="async" width="360" height="450"><span class="pi" aria-hidden="true"></span></button>
-<div class="cb"><h3>Reels 2 TR</h3>
-<p class="meta">Türkçe · 29 sn · 1080×1350 · 14 MB</p>
-<a class="dl" href="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-reels-2-tr.mp4" download>İndir</a>
+#akikhalı #halı #toptanhalı #halıtoptancısı #ihracat</pre></div></div></div>
+</article>
+<article class="v" id="dukkan-1">
+<div class="media"><button class="play" type="button" data-g="g7" style="aspect-ratio:1080 / 1920" aria-label="Depo tanıtımı, ilk sürüm videosunu oynat"><img src="img/dukkan-1.webp" alt="" loading="lazy" decoding="async" width="480" height="853"><span class="pi" aria-hidden="true"></span></button></div>
+<div class="info"><h3>Depo tanıtımı, ilk sürüm</h3><p class="desc">Ürün çeşitleri ve stok.</p><div class="pl" data-g="g7" data-l="TR" data-src="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-dukkan-reels-tr.mp4">
+<p class="meta"><span>29 saniye</span><span>1080×1920</span><span>35 MB</span></p>
+<a class="dl" href="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-dukkan-reels-tr.mp4" download>Videoyu indir<span class="sr"> (Türkçe)</span></a>
+<div class="cap"><div class="caph"><span>Paylaşım metni</span><button type="button" class="cp" data-t="g7TR">Metni kopyala</button></div>
+<pre id="g7TR">Bizden fiyat almadan alışveriş yapmayın! 🔥
+Akik Halı, harikalar satıyoruz.
 
-</div></article>
-<article class="card">
-<button class="play" type="button" data-src="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-reels-2-en.mp4" style="aspect-ratio:1080 / 1350" aria-label="Reels 2 EN videosunu izle"><img src="img/akik-hali-reels-2-en.webp" alt="" loading="lazy" decoding="async" width="360" height="450"><span class="pi" aria-hidden="true"></span></button>
-<div class="cb"><h3>Reels 2 EN</h3>
-<p class="meta">İngilizce · 34 sn · 1080×1350 · 16 MB</p>
-<a class="dl" href="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-reels-2-en.mp4" download>İndir</a>
+Polip, polyester, akrilik, sisal, kaymaz taban ve tufting; serili ve spot olmak üzere onlarca renk, desen ve çeşit.
+✅ Yüklemeye hazır stok ya da sipariş üzerine üretim
+✅ Kendi üretimimizle toptan satış ve ihracat
 
-</div></article>
-<article class="card">
-<button class="play" type="button" data-src="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-reels-2-ar.mp4" style="aspect-ratio:1080 / 1350" aria-label="Reels 2 AR videosunu izle"><img src="img/akik-hali-reels-2-ar.webp" alt="" loading="lazy" decoding="async" width="360" height="450"><span class="pi" aria-hidden="true"></span></button>
-<div class="cb"><h3>Reels 2 AR</h3>
-<p class="meta">Arapça · 38 sn · 1080×1350 · 17 MB</p>
-<a class="dl" href="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-reels-2-ar.mp4" download>İndir</a>
+📲 Sipariş ve bilgi için WhatsApp: +90 544 536 10 33
+📍 Başpınar OSB, Vali Muammer Güler Blv. 2. Bölge No:28/A, Şehitkamil / Gaziantep
 
-</div></article>
-<article class="card">
-<button class="play" type="button" data-src="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-reels-tr.mp4" style="aspect-ratio:1080 / 1350" aria-label="Reels TR videosunu izle"><img src="img/akik-hali-reels-tr.webp" alt="" loading="lazy" decoding="async" width="360" height="450"><span class="pi" aria-hidden="true"></span></button>
-<div class="cb"><h3>Reels TR</h3>
-<p class="meta">Türkçe · 28 sn · 1080×1350 · 17 MB</p>
-<a class="dl" href="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-reels-tr.mp4" download>İndir</a>
+#akikhalı #halı #toptanhalı #halıtoptancısı #ihracat</pre></div></div></div>
+</article>
+</section>
+<section id="kaymaz-taban" aria-labelledby="h-kaymaz-taban"><header class="sh"><h2 id="h-kaymaz-taban">Kaymaz taban</h2></header>
+<article class="v" id="reels-2">
+<div class="media"><button class="play" type="button" data-g="g8" style="aspect-ratio:1080 / 1350" aria-label="1200 gram kaymaz taban videosunu oynat"><img src="img/reels-2.webp" alt="" loading="lazy" decoding="async" width="480" height="600"><span class="pi" aria-hidden="true"></span></button></div>
+<div class="info"><h3>1200 gram kaymaz taban</h3><p class="desc">Rulo üretim, geniş desen ve renk seçeneği.</p><div class="langs" role="group" aria-label="Dil"><button type="button" class="lb" data-g="g8" data-l="TR" aria-pressed="true">Türkçe</button><button type="button" class="lb" data-g="g8" data-l="EN" aria-pressed="false">English</button><button type="button" class="lb" data-g="g8" data-l="AR" aria-pressed="false" lang="ar" dir="rtl">العربية</button></div><div class="pl" data-g="g8" data-l="TR" data-src="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-reels-2-tr.mp4">
+<p class="meta"><span>29 saniye</span><span>1080×1350</span><span>14 MB</span></p>
+<a class="dl" href="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-reels-2-tr.mp4" download>Videoyu indir<span class="sr"> (Türkçe)</span></a>
+<div class="cap"><div class="caph"><span>Paylaşım metni, Türkçe</span><button type="button" class="cp" data-t="g8TR">Metni kopyala</button></div>
+<pre id="g8TR">Akik Halı&#x27;dan kaymaz tabanlı halılar 🧶
 
-</div></article>
-<article class="card">
-<button class="play" type="button" data-src="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-reels-en.mp4" style="aspect-ratio:1080 / 1350" aria-label="Reels EN videosunu izle"><img src="img/akik-hali-reels-en.webp" alt="" loading="lazy" decoding="async" width="360" height="450"><span class="pi" aria-hidden="true"></span></button>
-<div class="cb"><h3>Reels EN</h3>
-<p class="meta">İngilizce · 34 sn · 1080×1350 · 19 MB</p>
-<a class="dl" href="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-reels-en.mp4" download>İndir</a>
+✅ 1200 gram ağırlığında, sağlam ve kaliteli
+✅ İstediğiniz ölçü ve ebatta rulo üretim
+✅ Çok geniş desen ve renk seçeneği
+✅ Toptan satış ve ihracat
 
-</div></article>
-<article class="card">
-<button class="play" type="button" data-src="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-reels-ar.mp4" style="aspect-ratio:1080 / 1350" aria-label="Reels AR videosunu izle"><img src="img/akik-hali-reels-ar.webp" alt="" loading="lazy" decoding="async" width="360" height="450"><span class="pi" aria-hidden="true"></span></button>
-<div class="cb"><h3>Reels AR</h3>
-<p class="meta">Arapça · 38 sn · 1080×1350 · 21 MB</p>
-<a class="dl" href="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-reels-ar.mp4" download>İndir</a>
+Bizden fiyat almadan alışveriş yapmayın!
+📲 Sipariş ve bilgi için WhatsApp: +90 544 536 10 33
+📍 Başpınar OSB, Vali Muammer Güler Blv. 2. Bölge No:28/A, Şehitkamil / Gaziantep
 
-</div></article>
-</div></section>
+#akikhalı #halı #toptanhalı #halıtoptancısı #ihracat</pre></div></div><div class="pl" data-g="g8" data-l="EN" data-src="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-reels-2-en.mp4" hidden>
+<p class="meta"><span>34 saniye</span><span>1080×1350</span><span>16 MB</span></p>
+<a class="dl" href="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-reels-2-en.mp4" download>Videoyu indir<span class="sr"> (İngilizce)</span></a>
+<div class="cap"><div class="caph"><span>Paylaşım metni, İngilizce</span><button type="button" class="cp" data-t="g8EN">Metni kopyala</button></div>
+<pre id="g8EN">Non-slip backed rugs by Akik Halı 🧶
+
+✅ 1,200 grams, durable and high quality
+✅ Rolls produced in any size you need
+✅ Wide range of designs and colors
+✅ Wholesale &amp; export
+
+Don&#x27;t buy before you get our price!
+📲 Orders &amp; info on WhatsApp: +90 544 536 10 33
+📍 Başpınar OSB, Vali Muammer Güler Blvd. Zone 2 No:28/A, Şehitkamil / Gaziantep, Türkiye
+
+#akikhali #carpet #rugwholesale #carpetexport #turkishcarpet</pre></div></div><div class="pl" data-g="g8" data-l="AR" data-src="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-reels-2-ar.mp4" hidden>
+<p class="meta"><span>38 saniye</span><span>1080×1350</span><span>17 MB</span></p>
+<a class="dl" href="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-reels-2-ar.mp4" download>Videoyu indir<span class="sr"> (Arapça)</span></a>
+<div class="cap"><div class="caph"><span>Paylaşım metni, Arapça</span><button type="button" class="cp" data-t="g8AR">Metni kopyala</button></div>
+<pre id="g8AR" dir="rtl" lang="ar">سجاد بقاعدة مانعة للانزلاق من أكيك للسجاد 🧶
+
+✅ بوزن 1200 غرام، متين وعالي الجودة
+✅ إنتاج لفّات بالمقاس الذي تريدونه
+✅ تشكيلة واسعة من التصاميم والألوان
+✅ البيع بالجملة والتصدير
+
+لا تشتروا قبل أن تحصلوا على سعرنا!
+📲 للطلب والاستفسار عبر واتساب: ‎+90 544 536 10 33
+📍 Başpınar OSB, Vali Muammer Güler Blvd. Zone 2 No:28/A, Şehitkamil / Gaziantep, Türkiye
+
+#اكيك_للسجاد #سجاد #سجاد_تركي #سجاد_بالجملة #تصدير_سجاد</pre></div></div></div>
+</article>
+<article class="v" id="reels-1">
+<div class="media"><button class="play" type="button" data-g="g9" style="aspect-ratio:1080 / 1350" aria-label="900 gram kaymaz taban videosunu oynat"><img src="img/reels-1.webp" alt="" loading="lazy" decoding="async" width="480" height="600"><span class="pi" aria-hidden="true"></span></button></div>
+<div class="info"><h3>900 gram kaymaz taban</h3><p class="desc">Rulo üretim, geniş desen ve renk seçeneği.</p><div class="langs" role="group" aria-label="Dil"><button type="button" class="lb" data-g="g9" data-l="TR" aria-pressed="true">Türkçe</button><button type="button" class="lb" data-g="g9" data-l="EN" aria-pressed="false">English</button><button type="button" class="lb" data-g="g9" data-l="AR" aria-pressed="false" lang="ar" dir="rtl">العربية</button></div><div class="pl" data-g="g9" data-l="TR" data-src="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-reels-tr.mp4">
+<p class="meta"><span>28 saniye</span><span>1080×1350</span><span>17 MB</span></p>
+<a class="dl" href="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-reels-tr.mp4" download>Videoyu indir<span class="sr"> (Türkçe)</span></a>
+<div class="cap"><div class="caph"><span>Paylaşım metni, Türkçe</span><button type="button" class="cp" data-t="g9TR">Metni kopyala</button></div>
+<pre id="g9TR">Akik Halı&#x27;dan kaymaz tabanlı halılar 🧶
+
+✅ 900 gram ağırlığında, sağlam ve kaliteli
+✅ İstediğiniz ölçü ve ebatta rulo üretim
+✅ Çok geniş desen ve renk seçeneği
+✅ Toptan satış ve ihracat
+
+Bizden fiyat almadan alışveriş yapmayın!
+📲 Sipariş ve bilgi için WhatsApp: +90 544 536 10 33
+📍 Başpınar OSB, Vali Muammer Güler Blv. 2. Bölge No:28/A, Şehitkamil / Gaziantep
+
+#akikhalı #halı #toptanhalı #halıtoptancısı #ihracat</pre></div></div><div class="pl" data-g="g9" data-l="EN" data-src="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-reels-en.mp4" hidden>
+<p class="meta"><span>34 saniye</span><span>1080×1350</span><span>19 MB</span></p>
+<a class="dl" href="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-reels-en.mp4" download>Videoyu indir<span class="sr"> (İngilizce)</span></a>
+<div class="cap"><div class="caph"><span>Paylaşım metni, İngilizce</span><button type="button" class="cp" data-t="g9EN">Metni kopyala</button></div>
+<pre id="g9EN">Non-slip backed rugs by Akik Halı 🧶
+
+✅ 900 grams, durable and high quality
+✅ Rolls produced in any size you need
+✅ Wide range of designs and colors
+✅ Wholesale &amp; export
+
+Don&#x27;t buy before you get our price!
+📲 Orders &amp; info on WhatsApp: +90 544 536 10 33
+📍 Başpınar OSB, Vali Muammer Güler Blvd. Zone 2 No:28/A, Şehitkamil / Gaziantep, Türkiye
+
+#akikhali #carpet #rugwholesale #carpetexport #turkishcarpet</pre></div></div><div class="pl" data-g="g9" data-l="AR" data-src="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-reels-ar.mp4" hidden>
+<p class="meta"><span>38 saniye</span><span>1080×1350</span><span>21 MB</span></p>
+<a class="dl" href="https://github.com/yusufsecilmis27-code/sandcodetr/releases/download/akik-hali-videolar/akik-hali-reels-ar.mp4" download>Videoyu indir<span class="sr"> (Arapça)</span></a>
+<div class="cap"><div class="caph"><span>Paylaşım metni, Arapça</span><button type="button" class="cp" data-t="g9AR">Metni kopyala</button></div>
+<pre id="g9AR" dir="rtl" lang="ar">سجاد بقاعدة مانعة للانزلاق من أكيك للسجاد 🧶
+
+✅ بوزن 900 غرام، متين وعالي الجودة
+✅ إنتاج لفّات بالمقاس الذي تريدونه
+✅ تشكيلة واسعة من التصاميم والألوان
+✅ البيع بالجملة والتصدير
+
+لا تشتروا قبل أن تحصلوا على سعرنا!
+📲 للطلب والاستفسار عبر واتساب: ‎+90 544 536 10 33
+📍 Başpınar OSB, Vali Muammer Güler Blvd. Zone 2 No:28/A, Şehitkamil / Gaziantep, Türkiye
+
+#اكيك_للسجاد #سجاد #سجاد_تركي #سجاد_بالجملة #تصدير_سجاد</pre></div></div></div>
+</article>
+</section>
 </main>
-<footer class="wrap">Hazırlayan: <a href="/">Sand.Code</a></footer>
+<footer class="wrap"><span>Akik Halı San. ve Tic. Ltd. Şti. için hazırlandı</span><a href="/">Sand.Code</a></footer>
+<div class="band" aria-hidden="true"></div>
 <script>
 document.addEventListener('click',function(ev){
-  var b=ev.target.closest('.play');
-  if(b){var v=document.createElement('video');v.src=b.dataset.src;v.controls=true;v.autoplay=true;v.playsInline=true;v.preload='auto';v.style.aspectRatio=b.style.aspectRatio;
-    document.querySelectorAll('.card video').forEach(function(o){o.pause();});
-    b.replaceWith(v);v.play().catch(function(){});return;}
-  var c=ev.target.closest('.cp');
-  if(c){var t=document.getElementById(c.dataset.for).innerText;
-    var done=function(){c.textContent='Kopyalandı';c.classList.add('ok');setTimeout(function(){c.textContent='Kopyala';c.classList.remove('ok');},1600);};
-    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,function(){fb(t);done();});}else{fb(t);done();}}
+ var t=ev.target.closest('button');if(!t)return;
+ if(t.classList.contains('lb')){var g=t.dataset.g,l=t.dataset.l;
+  document.querySelectorAll('.lb[data-g="'+g+'"]').forEach(function(b){b.setAttribute('aria-pressed',b===t?'true':'false')});
+  document.querySelectorAll('.pl[data-g="'+g+'"]').forEach(function(p){p.hidden=p.dataset.l!==l});
+  var v=document.querySelector('video[data-g="'+g+'"]');if(v){var p=document.querySelector('.pl[data-g="'+g+'"][data-l="'+l+'"]');v.src=p.dataset.src;v.play().catch(function(){})}
+  return}
+ if(t.classList.contains('play')){var g2=t.dataset.g,p2=document.querySelector('.pl[data-g="'+g2+'"]:not([hidden])');
+  document.querySelectorAll('.media video').forEach(function(o){o.pause()});
+  var v2=document.createElement('video');v2.src=p2.dataset.src;v2.controls=true;v2.playsInline=true;v2.autoplay=true;v2.dataset.g=g2;v2.style.aspectRatio=t.style.aspectRatio;
+  t.replaceWith(v2);v2.play().catch(function(){});return}
+ if(t.classList.contains('cp')){var s=document.getElementById(t.dataset.t).textContent;
+  var ok=function(){t.textContent='Kopyalandı';t.classList.add('ok');setTimeout(function(){t.textContent='Metni kopyala';t.classList.remove('ok')},1800)};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(s).then(ok,function(){fb(s);ok()})}else{fb(s);ok()}}
 });
-function fb(t){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');}catch(e){}a.remove();}
+function fb(s){var a=document.createElement('textarea');a.value=s;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove()}
 </script>
 </body>
 </html>
